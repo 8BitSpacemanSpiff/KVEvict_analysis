@@ -23,12 +23,14 @@ from poscluster.longbench.prompts import prompt_token_spans, PROMPT_TEMPLATE_SHA
 
 MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
 MODEL_REV = "0e9e39f249a16976918f6564b8830bc894c89659"
+LONGBENCH_REV = "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"   # pinned (reviewer #2)
 DATASETS = ["narrativeqa", "qasper", "multifieldqa_en", "hotpotqa", "2wikimqa", "musique"]
 STRATA = {"4k": (3000, 6000), "16k": (12000, 20000)}
 PER_STRATUM = 16
 DATA_DIR = "data/longbench"
 MANIFEST = "data_manifests/g1_longbench_v1.json"
-SELECT_SEED = 20260711
+# Selection is a DETERMINISTIC ID-ORDERED subset (sort by stable _id, round-robin
+# across datasets) — NOT a random sample; there is no RNG in the selection.
 
 
 def _h(s: str) -> str:
@@ -38,16 +40,12 @@ def _h(s: str) -> str:
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REV)
-    from huggingface_hub import dataset_info
-    try:
-        lb_rev = dataset_info("THUDM/LongBench").sha
-    except Exception:
-        lb_rev = "unknown"
+    lb_rev = LONGBENCH_REV
 
     # collect qualifying examples per (stratum, dataset), sorted by stable _id
     pool = {s: {d: [] for d in DATASETS} for s in STRATA}
     for d in DATASETS:
-        ds = load_dataset("THUDM/LongBench", d, split="test", trust_remote_code=True)
+        ds = load_dataset("THUDM/LongBench", d, split="test", revision=LONGBENCH_REV, trust_remote_code=True)
         for i, r in enumerate(ds):
             # cheap char pre-filter (token ~ char/3.5) before tokenizing
             clen = len(r["context"]) + len(r["input"])
@@ -65,7 +63,6 @@ def main():
         for s in STRATA:
             pool[s][d].sort(key=lambda x: x[0])  # stable by _id
 
-    rng = np.random.default_rng(SELECT_SEED)
     documents = []
     for s in STRATA:
         # round-robin across datasets for balance; deterministic
@@ -105,7 +102,7 @@ def main():
                 "amendment": "docs/AMENDMENT_G1_longbench.md",
                 "dataset": "THUDM/LongBench", "source_dataset_revision": lb_rev,
                 "datasets": DATASETS, "strata": {k: list(v) for k, v in STRATA.items()},
-                "per_stratum": PER_STRATUM, "select_seed": SELECT_SEED,
+                "per_stratum": PER_STRATUM, "selection": "deterministic_id_ordered_roundrobin",
                 "prompt_template_sha256": PROMPT_TEMPLATE_SHA256,
                 "model_id": MODEL_ID, "model_revision": MODEL_REV,
                 "tokenizer": MODEL_ID, "tokenizer_revision": MODEL_REV,

@@ -13,6 +13,7 @@ import torch
 pytestmark = pytest.mark.gpu
 
 MID = "meta-llama/Llama-3.1-8B-Instruct"
+MODEL_REV = "0e9e39f249a16976918f6564b8830bc894c89659"
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not os.environ.get("HF_TOKEN"),
@@ -22,9 +23,9 @@ def test_grouping_scope_is_context_span_only():
     from poscluster.longbench.prompts import prompt_token_spans, build_prompt
     from poscluster.oracle.decode_oracle import decode_oracle_example
 
-    tok = AutoTokenizer.from_pretrained(MID)
+    tok = AutoTokenizer.from_pretrained(MID, revision=MODEL_REV)
     model = AutoModelForCausalLM.from_pretrained(
-        MID, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
+        MID, revision=MODEL_REV, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
     context = "Paris is the capital of France. The Eiffel Tower is in Paris. " * 8
     question = "What is the capital of France?"
     sp = prompt_token_spans(tok, "hotpotqa", context, question)

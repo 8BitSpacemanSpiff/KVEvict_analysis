@@ -35,6 +35,16 @@ across datasets. Revised bands, if needed for supply, are documented and frozen
 before capture. `passage_retrieval_en` / RULER / NIAH are a separate later
 controlled positional experiment.
 
+**Selection:** a **deterministic ID-ordered subset** (examples sorted by stable
+`_id`, round-robin across datasets); there is no random sampling. LongBench is
+pinned to revision `5e628be450b7e67fb7ae6e201bd6d8f7056f7672`.
+
+**Interpretation caveat:** the task composition differs between the 4K and 16K
+strata (e.g. narrativeqa/musique appear only at 16K because their prompts are
+long). Therefore **4K-vs-16K differences are descriptive robustness results, not a
+pure causal effect of context length.** The pooled G1 comparison across all
+examples remains the primary result.
+
 ## Amendment Log entry (append to protocol §10)
 
 | Date | Section | Change | Reason | Data affected? |

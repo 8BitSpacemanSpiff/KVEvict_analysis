@@ -14,6 +14,7 @@ import torch
 pytestmark = pytest.mark.gpu
 
 MID = "meta-llama/Llama-3.1-8B-Instruct"
+MODEL_REV = "0e9e39f249a16976918f6564b8830bc894c89659"
 LAYERS = [15]
 
 
@@ -70,9 +71,9 @@ def test_parity_full_and_early_eos():
     from poscluster.longbench.prompts import prompt_token_spans
     from poscluster.oracle.decode_oracle import prefill_prompt
 
-    tok = AutoTokenizer.from_pretrained(MID)
+    tok = AutoTokenizer.from_pretrained(MID, revision=MODEL_REV)
     model = AutoModelForCausalLM.from_pretrained(
-        MID, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
+        MID, revision=MODEL_REV, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
     context = "Paris is the capital of France. The Eiffel Tower is in Paris. " * 6
     sp = prompt_token_spans(tok, "hotpotqa", context, "What is the capital of France?")
     full = torch.tensor([sp["input_ids"]], device="cuda")

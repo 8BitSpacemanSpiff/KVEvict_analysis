@@ -12,6 +12,7 @@ import torch
 pytestmark = pytest.mark.gpu
 
 MID = "meta-llama/Llama-3.1-8B-Instruct"
+MODEL_REV = "0e9e39f249a16976918f6564b8830bc894c89659"
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not os.environ.get("HF_TOKEN"),
@@ -23,9 +24,9 @@ def test_t12_question_change_fixed_context():
     from poscluster.groupings.learned_clusters import learned_clusters
     from poscluster.metrics.clustering_metrics import ari
 
-    tok = AutoTokenizer.from_pretrained(MID)
+    tok = AutoTokenizer.from_pretrained(MID, revision=MODEL_REV)
     model = AutoModelForCausalLM.from_pretrained(
-        MID, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
+        MID, revision=MODEL_REV, torch_dtype=torch.bfloat16, attn_implementation="eager").cuda().eval()
     context = ("Passage 1: Paris is the capital of France and home to the Eiffel Tower. "
                "Passage 2: Berlin is the capital of Germany. " * 10)
     layers, heads = [15], [0, 4]

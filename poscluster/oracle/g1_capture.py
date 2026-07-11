@@ -65,7 +65,12 @@ def run(config_path: str) -> dict:
     model = AutoModelForCausalLM.from_pretrained(
         model_id, revision=model_rev, torch_dtype=dtype,
         attn_implementation=cfg["model"].get("attention_backend", "eager")).to("cuda").eval()
-    assert getattr(model.config, "_commit_hash", model_rev) in (model_rev, None) or True
+    # REAL revision check (reviewer #1): fail on mismatch; if transformers does not
+    # expose the resolved commit, the pinned revision= arg + token-ID hashes stand.
+    resolved_model_rev = getattr(model.config, "_commit_hash", None)
+    if resolved_model_rev is not None and resolved_model_rev != model_rev:
+        raise RuntimeError(f"Resolved model revision {resolved_model_rev} != pinned {model_rev}")
+    resolved_tok_rev = getattr(tok, "_commit_hash", None) or getattr(getattr(tok, "init_kwargs", {}), "get", lambda *_: None)("revision")
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_root = os.path.join(cfg["output_dir"], run_id)
@@ -78,9 +83,11 @@ def run(config_path: str) -> dict:
     captured = []
     for doc in docs:
         ex = json.load(open(doc["local_example_path"]))
-        # verify frozen example content
+        # verify frozen example content (context, question, ANSWERS — reviewer #3)
         assert sha256_text(ex["context"]) == doc["context_sha256"], doc["document_id"]
         assert sha256_text(ex["input"]) == doc["question_sha256"], doc["document_id"]
+        assert sha256_text(json.dumps(ex["answers"], sort_keys=True)) == doc["answers_sha256"], \
+            f"answers hash mismatch {doc['document_id']}"
         sp = prompt_token_spans(tok, doc["dataset"], ex["context"], ex["input"])
         assert sp["prompt_template_sha256"] == doc["prompt_template_sha256"]
         assert _sha_ids(sp["input_ids"]) == doc["example_token_ids_sha256"], \
@@ -141,6 +148,7 @@ def run(config_path: str) -> dict:
         "source_dataset_revision": manifest["source_dataset_revision"],
         "prompt_template_sha256": PROMPT_TEMPLATE_SHA256,
         "model_id": model_id, "model_revision": model_rev,
+        "resolved_model_revision": resolved_model_rev, "resolved_tokenizer_revision": resolved_tok_rev,
         "attn_implementation": cfg["model"].get("attention_backend", "eager"),
         "transformers": transformers.__version__, "oracle": "decode_longbench", "k_max": kmax,
         "temperature": temp, "n_documents": len(captured), **stamp,
