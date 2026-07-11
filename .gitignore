@@ -32,3 +32,4 @@ venv/
 
 # raw G0 corpus text (hashes recorded in manifest; not redistributed)
 /data/
+.gh_token
