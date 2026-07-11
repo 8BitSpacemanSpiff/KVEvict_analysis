@@ -1,0 +1,28 @@
+{
+  "document_id": "tec_16k_eva_04",
+  "domain": "technical",
+  "stratum": "16k",
+  "split": "eval",
+  "actual_token_count": 16384,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV ExpectedAttentionPress(epsilon=0.02); sum primary, max diagnostic",
+  "attn_implementation": "eager",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "4454f8d1afaed2bafb8f813b6e166bf4916f6d1f7fd07cdc55952b1d081491c4",
+  "token_ids_sha256": "a03e4b7ba0ac2f63ea72a5657c298031927f31df38701569d82814b62785e502",
+  "git_commit": "47bd0acc7407be6179afc702a6b8f1fe8ec1c942",
+  "config_hash": "910b8d1385f3d5a468abd67beb59023d55f41da4512255658e79ad8805eecb3b"
+}

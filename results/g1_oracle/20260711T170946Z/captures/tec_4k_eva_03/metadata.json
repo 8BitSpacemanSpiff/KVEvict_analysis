@@ -1,0 +1,28 @@
+{
+  "document_id": "tec_4k_eva_03",
+  "domain": "technical",
+  "stratum": "4k",
+  "split": "eval",
+  "actual_token_count": 4096,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV ExpectedAttentionPress(epsilon=0.02); sum primary, max diagnostic",
+  "attn_implementation": "eager",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "957492ae3e1fe06f9e5dd22c7448e6c63dbc366de9cd72f2e97268b78a7d574d",
+  "token_ids_sha256": "ca5b8ff118d3d59e379a823e30696882ccdb5d97d13dafd74b4727b88688d53d",
+  "git_commit": "47bd0acc7407be6179afc702a6b8f1fe8ec1c942",
+  "config_hash": "910b8d1385f3d5a468abd67beb59023d55f41da4512255658e79ad8805eecb3b"
+}
