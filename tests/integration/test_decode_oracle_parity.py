@@ -65,7 +65,7 @@ def _check(model, tok, full, vnorm, ctx_len, seed, max_new, eos):
         k = max(1, ctx_len // 5)
         assert torch.equal(rec.running[l].sum(0).topk(k).indices.sort().values,
                            ref[l].sum(0).topk(k).indices.sort().values)  # top-k ranking agrees
-    return len(cand_tokens)
+    return cand_tokens
 
 
 @pytest.mark.skipif(not torch.cuda.is_available() or not os.environ.get("HF_TOKEN"),
@@ -85,9 +85,12 @@ def test_parity_full_and_early_eos():
             add_special_tokens=False)["input_ids"].cuda()
     full = torch.cat([ctx, q], dim=1)
 
-    # (a) full-length generation (real EOS unlikely within 12 tokens)
-    n_full = _check(model, tok, full, vnorm, ctx_len, seed=7, max_new=12, eos=tok.eos_token_id)
-    # (b) early-EOS: stop at the first period token -> generation ends early
+    # (a) full-length generation: reaches max_new_tokens (EOS unlikely within 12)
+    full_tokens = _check(model, tok, full, vnorm, ctx_len, seed=7, max_new=12, eos=tok.eos_token_id)
+    assert len(full_tokens) == 12                     # actually reached max_new_tokens
+
+    # (b) early-EOS: stop at the first period token -> generation ends BEFORE max_new
     period = tok(".", add_special_tokens=False)["input_ids"][-1]
-    n_early = _check(model, tok, full, vnorm, ctx_len, seed=7, max_new=40, eos=period)
-    assert n_early <= 40
+    early_tokens = _check(model, tok, full, vnorm, ctx_len, seed=7, max_new=40, eos=period)
+    assert len(early_tokens) < 40                     # stopped early
+    assert early_tokens[-1] == period                 # ended on the selected EOS token

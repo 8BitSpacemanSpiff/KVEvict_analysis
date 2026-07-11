@@ -72,20 +72,18 @@ def test_bootstrap_ci_point_within_interval():
 
 
 def _synthetic_recs(headroom_sign):
-    """Build minimal validation records with a controlled headroom sign."""
+    """Build minimal SEED-COLLAPSED validation records with a controlled headroom
+    sign across all three C values (so the 2-of-3-C rule can be exercised)."""
     recs = []
     rng = np.random.default_rng(0)
     for d in range(6):
         for lh in range(4):
-            base = 1.0
-            # cluster vs random gap = headroom_sign * 0.1 (+ noise)
-            fc = 0.9 + rng.normal(0, 0.005)
-            frand = fc - headroom_sign * 0.1
-            recs.append({"doc": f"d{d}", "budget_frac": 0.25, "C": 16,
-                         "U_none": base, "U_cluster": fc, "U_position": fc - 0.01,
-                         "U_rand_cluster": frand, "U_rand_position": frand,
-                         "f_cluster": fc, "f_position": fc - 0.01,
-                         "f_rand_cluster": frand, "f_rand_position": frand})
+            for C in (8, 16, 32):
+                fc = 0.9 + rng.normal(0, 0.005)
+                frand = fc - headroom_sign * 0.1
+                recs.append({"doc": f"d{d}", "budget_frac": 0.25, "C": C,
+                             "f_cluster": fc, "f_position": fc - 0.01,
+                             "f_rand_cluster": frand, "f_rand_position": frand})
     return recs
 
 

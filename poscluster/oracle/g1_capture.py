@@ -54,6 +54,14 @@ def run(config_path: str) -> dict:
     temp = cfg["oracle"].get("temperature", 0.7)
     dtype = torch.bfloat16 if cfg["model"]["dtype"] == "bfloat16" else torch.float32
 
+    # validate the question manifest BEFORE loading the model (reviewer #2) — fail
+    # fast, before any GPU time. Uses the tokenizer only.
+    from transformers import AutoTokenizer
+    from .question_validator import validate_questions_manifest
+    tok = AutoTokenizer.from_pretrained(cfg["model"]["id"])
+    validate_questions_manifest(questions_manifest, manifest, tok, cfg["model"]["id"],
+                                split=cfg["data"]["split"])
+
     model, tok = load_model_and_tokenizer(
         cfg["model"]["id"], dtype=dtype, device="cuda",
         attn_implementation=cfg["model"].get("attention_backend", "eager"))
@@ -85,15 +93,9 @@ def run(config_path: str) -> dict:
         ctx_ids_cpu = context_ids[0].detach().to("cpu").to(torch.int64)
         assert sha256_tensor(ctx_ids_cpu) == doc["token_ids_sha256"], \
             f"context token_ids hash mismatch for {doc['document_id']}"
+        # (question approval + evidence-span integrity already enforced up-front by
+        # validate_questions_manifest before the model was loaded — reviewer #2)
         questions = questions_manifest["documents"][doc["document_id"]]
-        # enforce human approval + in-context evidence span (reviewer #1)
-        ctx_len_guess = context_ids.shape[1]
-        for q in questions:
-            assert q.get("human_review_status") == "approved", \
-                f"question {q.get('question_index')} for {doc['document_id']} not approved"
-            es, ee = q.get("evidence_token_start"), q.get("evidence_token_end")
-            assert es is not None and 0 <= es <= ee < ctx_len_guess, \
-                f"out-of-context evidence span for {doc['document_id']} q{q.get('question_index')}"
         keys, osum, omax, generated, ctx_len = decode_oracle_document(
             model, tok, context_ids, questions, layers, heads,
             max_new_tokens=kmax, temperature=temp, chunk=chunk)
@@ -119,7 +121,8 @@ def run(config_path: str) -> dict:
             "document_id": doc["document_id"], "domain": doc["domain"],
             "stratum": doc["stratum"], "split": doc["split"], "actual_token_count": ctx_len,
             "layers": layers, "kv_heads": heads,
-            "oracle": "LU-KV DECODE oracle: max over %d decode steps of A[t,h,j]*norm||v_j W_O^(h)||; "
+            "oracle": "LU-KV DECODE oracle: up to %d generated tokens; oracle = max over the "
+                      "recorded single-token (q_len==1) decode queries of A[t,h,j]*norm||v_j W_O^(h)||; "
                       "%d frozen questions/doc; sum primary, max diagnostic; no sink padding" % (kmax, len(questions)),
             "k_max": kmax, "temperature": temp, "n_questions": len(questions), "n_q_stored": n_q,
             "per_question_vectors": True, "generation": "model.generate(do_sample,temp,max_new_tokens)",

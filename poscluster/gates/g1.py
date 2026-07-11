@@ -88,15 +88,16 @@ def _score_pair(doc_id, split, stratum, l, h, keys, imp_perq, C_list, seeds, bud
 
         for C in C_list:
             pb_labels, pb_occ = position_bins(seq, C)
+            # position quantities are INDEPENDENT of the clustering seed -> compute once
+            # per (C, budget); rand_position seeds exclude the clustering seed (reviewer #4).
+            f_position, U_position = frac_mean(pb_labels)
+            rp_seeds = [_unit_seed(doc_id, l, h, C, budget, "rand_position", i) for i in range(n_draws)]
+            f_rp = float(np.median([frac_mean(random_matched(pb_occ, s)[0])[0] for s in rp_seeds]))
             for seed in seeds:
                 cl_labels, cl_occ = learned_clusters(keys, C, seed)
                 f_cluster, U_cluster = frac_mean(cl_labels)
-                f_position, U_position = frac_mean(pb_labels)
                 rc_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_cluster", i) for i in range(n_draws)]
-                rp_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_position", i) for i in range(n_draws)]
-                # random control: median over draws of the question-averaged FRACTION
                 f_rc = float(np.median([frac_mean(random_matched(cl_occ, s)[0])[0] for s in rc_seeds]))
-                f_rp = float(np.median([frac_mean(random_matched(pb_occ, s)[0])[0] for s in rp_seeds]))
                 recs.append({"doc": doc_id, "split": split, "stratum": stratum, "layer": l, "head": h,
                              "C": C, "seed": seed, "budget_frac": frac, "budget": budget, "n_questions": n_q,
                              # fraction-of-ceiling (average-of-ratios) — used by the gate:
@@ -188,12 +189,29 @@ def run_validation(cfg, recs, out_dir):
                 "delta_exceeds_noise": bool(delta is not None and delta > noise_k * H_C["bootstrap_sd"]),
             }
 
-    all_positive = all(v["cluster_headroom_status"] == "positive" for v in per_config.values())
-    all_delta_noise = all(v["delta_exceeds_noise"] for v in per_config.values())
-    delta_frozen = bool(all_positive and all_delta_noise)
-    statuses = {v["cluster_headroom_status"] for v in per_config.values()}
-    overall = ("positive_cluster_headroom" if statuses == {"positive"} else
-               "negative_cluster_headroom" if statuses == {"negative"} else "mixed")
+    # Protocol §3.7 / §3.1: the interpretation must hold for >=2 of the 3 C values
+    # (all C reported); decide PER BUDGET (reviewer #5), not all-six.
+    per_budget = {}
+    for frac in budgets:
+        cs = [v for v in per_config.values() if v["budget_frac"] == frac]
+        pos = [v for v in cs if v["cluster_headroom_status"] == "positive"]
+        neg = [v for v in cs if v["cluster_headroom_status"] == "negative"]
+        pos_noise = [v for v in pos if v["delta_exceeds_noise"]]
+        per_budget[f"budget{frac}"] = {
+            "budget_frac": frac, "n_C": len(cs),
+            "positive_HC_C": sorted(v["C"] for v in pos),
+            "negative_HC_C": sorted(v["C"] for v in neg),
+            "interpretation_positive_2of3": bool(len(pos) >= 2),
+            "interpretation_negative_2of3": bool(len(neg) >= 2),
+            "delta_freezable_2of3": bool(len(pos_noise) >= 2),
+        }
+    delta_frozen = bool(all(v["delta_freezable_2of3"] for v in per_budget.values()))
+    if all(v["interpretation_positive_2of3"] for v in per_budget.values()):
+        overall = "positive_cluster_headroom_2of3_all_budgets"
+    elif all(v["interpretation_negative_2of3"] for v in per_budget.values()):
+        overall = "negative_cluster_headroom_2of3_all_budgets"
+    else:
+        overall = "mixed_across_budgets"
 
     record = {
         "gate": "G1-delta-validation", "protocol_version": "1.3", "split": "validation",
@@ -206,6 +224,7 @@ def run_validation(cfg, recs, out_dir):
                         "H_P=position-randposition, G_PC=position-cluster; delta=gamma*H_C frozen "
                         "only if H_C CI>0."),
         "gamma": gamma, "n_validation_docs": len(docs), "per_config": per_config,
+        "per_budget_2of3": per_budget,
         "validation_complete": True, "delta_frozen": delta_frozen, "status": overall,
         "eval_authorized": delta_frozen,
         "config_hash": sha256_json(cfg), "capture_run": cfg["capture_run"],
