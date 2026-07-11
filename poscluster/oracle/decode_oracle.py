@@ -82,18 +82,22 @@ def decode_oracle_document(model, tok, context_ids, questions, layers, heads,
     osum = {(l, h): torch.zeros(nq, ctx_len) for l in layers for h in heads}
     omax = {(l, h): torch.zeros(nq, ctx_len) for l in layers for h in heads}
     generated = []
+    q_text_key = "question" if questions and "question" in questions[0] else "text"
     for qi, q in enumerate(questions):
-        q_ids = tok(q["text"] + " Answer:", return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
+        q_ids = tok(q[q_text_key] + " Answer:", return_tensors="pt",
+                    add_special_tokens=False)["input_ids"].to(model.device)
         full = torch.cat([context_ids, q_ids], dim=1)
         attn_mask = torch.ones_like(full)
         recorder.reset()
-        recorder.active = True
         torch.manual_seed(q.get("seed", qi))
-        with recording_attention(recorder, chunk):
-            out = model.generate(input_ids=full, attention_mask=attn_mask, do_sample=True,
-                                 temperature=temperature, max_new_tokens=max_new_tokens,
-                                 pad_token_id=eos, use_cache=True, return_dict_in_generate=True)
-        recorder.active = False
+        try:
+            recorder.active = True
+            with recording_attention(recorder, chunk):
+                out = model.generate(input_ids=full, attention_mask=attn_mask, do_sample=True,
+                                     temperature=temperature, max_new_tokens=max_new_tokens,
+                                     pad_token_id=eos, use_cache=True, return_dict_in_generate=True)
+        finally:
+            recorder.active = False   # never leave the recorder armed on failure
         gen_ids = out.sequences[0, full.shape[1]:].tolist()
         for l in layers:
             s = _aggregate(recorder.running[l], n_groups, "sum").to("cpu")   # [n_kv, ctx]
@@ -103,5 +107,6 @@ def decode_oracle_document(model, tok, context_ids, questions, layers, heads,
                 omax[(l, h)][qi] = m[h]
         generated.append({"question_index": qi, "seed": q.get("seed", qi),
                           "token_ids": gen_ids, "answer_text": tok.decode(gen_ids),
-                          "decode_queries": recorder.decode_queries})
+                          "num_generated_tokens": len(gen_ids),          # distinct from...
+                          "recorded_decode_queries": recorder.recorded_decode_queries})  # ...q_len==1 forwards
     return keys_by_lh, osum, omax, generated, ctx_len

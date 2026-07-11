@@ -20,5 +20,7 @@ oracle:
 data:
   manifest: data_manifests/g1_holdout_v1.json
   questions: data_manifests/g1_questions_v1.json
+  split: validation          # canonical G1 capture is validation-only (reviewer #3)
+  expected_n_docs: 8
 
 output_dir: results/g1_decode_capture

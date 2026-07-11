@@ -63,7 +63,15 @@ def run(config_path: str) -> dict:
     os.makedirs(out_root, exist_ok=True)
     git_commit = _git_commit()
 
-    docs = manifest["documents"]
+    # split filter: capture EXACTLY the requested split (reviewer #3)
+    split = cfg["data"]["split"]
+    docs = [d for d in manifest["documents"] if d.get("split") == split]
+    assert split == "validation", f"canonical G1 capture is validation-only; got split={split!r}"
+    assert docs, "no documents for split=validation"
+    assert all(d["split"] == "validation" for d in docs)
+    expected_n = cfg["data"].get("expected_n_docs")
+    if expected_n is not None:
+        assert len(docs) == expected_n, f"expected {expected_n} validation docs, got {len(docs)}"
     if cfg.get("dry_run_docs"):
         docs = docs[: cfg["dry_run_docs"]]
 
@@ -73,7 +81,19 @@ def run(config_path: str) -> dict:
         assert sha256_text(text) == doc["text_sha256"], doc["document_id"]
         context_ids = tok(text, return_tensors="pt", truncation=True,
                           max_length=doc["target_tokens"])["input_ids"].to(model.device)
+        # assert the frozen context token-ID hash (reviewer: verify tokenized input)
+        ctx_ids_cpu = context_ids[0].detach().to("cpu").to(torch.int64)
+        assert sha256_tensor(ctx_ids_cpu) == doc["token_ids_sha256"], \
+            f"context token_ids hash mismatch for {doc['document_id']}"
         questions = questions_manifest["documents"][doc["document_id"]]
+        # enforce human approval + in-context evidence span (reviewer #1)
+        ctx_len_guess = context_ids.shape[1]
+        for q in questions:
+            assert q.get("human_review_status") == "approved", \
+                f"question {q.get('question_index')} for {doc['document_id']} not approved"
+            es, ee = q.get("evidence_token_start"), q.get("evidence_token_end")
+            assert es is not None and 0 <= es <= ee < ctx_len_guess, \
+                f"out-of-context evidence span for {doc['document_id']} q{q.get('question_index')}"
         keys, osum, omax, generated, ctx_len = decode_oracle_document(
             model, tok, context_ids, questions, layers, heads,
             max_new_tokens=kmax, temperature=temp, chunk=chunk)

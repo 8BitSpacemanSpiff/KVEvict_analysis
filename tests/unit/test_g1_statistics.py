@@ -32,6 +32,26 @@ def test_score_pair_rejects_invalid_importance():
         _score_pair("d", "validation", "4k", 2, 0, keys, imp2, [4], [1], [0.25], 3)
 
 
+def test_average_of_ratios_not_ratio_of_means():
+    from poscluster.groupings.learned_clusters import learned_clusters
+    from poscluster.groupings.no_grouping import no_grouping
+    from poscluster.metrics.utility import grouping_utility
+    rng = np.random.default_rng(5)
+    keys = rng.standard_normal((20, 8))
+    q0 = rng.random(20) * 100.0    # large ceiling
+    q1 = rng.random(20) * 0.5      # small ceiling
+    imp = np.stack([q0, q1])
+    r = _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.5], 3)[0]
+    budget = r["budget"]
+    cl = learned_clusters(keys, 4, 1)[0]
+    Un = [grouping_utility(no_grouping(20)[0], imp[q], budget)[0] for q in range(2)]
+    Uc = [grouping_utility(cl, imp[q], budget)[0] for q in range(2)]
+    avg_of_ratios = float(np.mean([Uc[q] / Un[q] for q in range(2)]))
+    ratio_of_means = float(np.mean(Uc) / np.mean(Un))
+    assert abs(r["f_cluster"] - avg_of_ratios) < 1e-9        # implements average-of-ratios
+    assert abs(avg_of_ratios - ratio_of_means) > 1e-3        # and it genuinely differs
+
+
 def test_score_pair_per_question_select_then_average():
     # two questions with disjoint high-importance tokens: select-then-average must
     # value BOTH tokens' regions, unlike average-then-select.

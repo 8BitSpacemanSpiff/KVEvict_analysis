@@ -37,12 +37,12 @@ class DecodeRecorder:
         self.running = {l: torch.zeros(n_heads, context_len, device=device, dtype=torch.float32)
                         for l in self.target}
         self.active = False
-        self.decode_queries = 0
+        self.recorded_decode_queries = 0
 
     def reset(self):
         for l in self.target:
             self.running[l].zero_()
-        self.decode_queries = 0
+        self.recorded_decode_queries = 0
 
     def record(self, layer_idx, attn_weights):
         # attn_weights: [b, n_heads, 1, kv_len] for a single decode query
@@ -52,7 +52,7 @@ class DecodeRecorder:
         weighted = a * self.vnorm[layer_idx]
         self.running[layer_idx] = torch.maximum(self.running[layer_idx], weighted)
         if layer_idx == min(self.target):
-            self.decode_queries += 1
+            self.recorded_decode_queries += 1
 
 
 def _chunked_prefill_attention(module, query, key, value, attention_mask, scaling, chunk):

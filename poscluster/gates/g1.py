@@ -73,30 +73,38 @@ def _score_pair(doc_id, split, stratum, l, h, keys, imp_perq, C_list, seeds, bud
         raise ValueError(f"negative oracle importance: {doc_id} L{l}H{h}")
     n_q, seq = imp_perq.shape
 
-    def mean_over_q(labels, budget):
-        return float(np.mean([grouping_utility(labels, imp_perq[q], budget)[0] for q in range(n_q)]))
-
     recs = []
     for frac in budgets_frac:
         budget = int(round(frac * seq))
-        U_none = mean_over_q(no_grouping(seq)[0], budget)
-        if not np.isfinite(U_none) or U_none <= 0:
-            raise ValueError(f"invalid no-grouping ceiling U_none={U_none}: {doc_id} L{l}H{h} b{frac}")
+        # per-question ceilings; NORMALIZE per question, then average the fractions
+        # (average-of-ratios, NOT ratio-of-means) — reviewer #4.
+        U_none_q = np.array([grouping_utility(no_grouping(seq)[0], imp_perq[q], budget)[0] for q in range(n_q)])
+        if not np.all(np.isfinite(U_none_q)) or np.any(U_none_q <= 0):
+            raise ValueError(f"invalid per-question ceiling: {doc_id} L{l}H{h} b{frac} U_none_q={U_none_q}")
+
+        def frac_mean(labels):
+            uq = np.array([grouping_utility(labels, imp_perq[q], budget)[0] for q in range(n_q)])
+            return float(np.mean(uq / U_none_q)), float(np.mean(uq))
+
         for C in C_list:
             pb_labels, pb_occ = position_bins(seq, C)
             for seed in seeds:
                 cl_labels, cl_occ = learned_clusters(keys, C, seed)
-                U_cluster = mean_over_q(cl_labels, budget)
-                U_position = mean_over_q(pb_labels, budget)
+                f_cluster, U_cluster = frac_mean(cl_labels)
+                f_position, U_position = frac_mean(pb_labels)
                 rc_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_cluster", i) for i in range(n_draws)]
                 rp_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_position", i) for i in range(n_draws)]
-                # random control: median over draws of the question-averaged utility
-                U_rc = float(np.median([mean_over_q(random_matched(cl_occ, s)[0], budget) for s in rc_seeds]))
-                U_rp = float(np.median([mean_over_q(random_matched(pb_occ, s)[0], budget) for s in rp_seeds]))
+                # random control: median over draws of the question-averaged FRACTION
+                f_rc = float(np.median([frac_mean(random_matched(cl_occ, s)[0])[0] for s in rc_seeds]))
+                f_rp = float(np.median([frac_mean(random_matched(pb_occ, s)[0])[0] for s in rp_seeds]))
                 recs.append({"doc": doc_id, "split": split, "stratum": stratum, "layer": l, "head": h,
                              "C": C, "seed": seed, "budget_frac": frac, "budget": budget, "n_questions": n_q,
-                             "U_none": U_none, "U_cluster": U_cluster,
-                             "U_position": U_position, "U_rand_cluster": U_rc, "U_rand_position": U_rp})
+                             # fraction-of-ceiling (average-of-ratios) — used by the gate:
+                             "f_cluster": f_cluster, "f_position": f_position,
+                             "f_rand_cluster": f_rc, "f_rand_position": f_rp,
+                             # raw question-mean utilities (audit only):
+                             "U_cluster": U_cluster, "U_position": U_position,
+                             "U_none_q_mean": float(U_none_q.mean())})
     return recs
 
 
@@ -117,32 +125,24 @@ def score_documents(docs, layers, heads, C_list, seeds, budgets_frac, n_draws, n
 
 
 def _collapse_seeds(recs):
-    """Collapse the clustering-seed repetitions by MEDIAN within
-    (doc, layer, head, C, budget) (protocol §3.1: 'seed-level results enter as
-    medians, with ranges reported'). Returns one record per unit with the median
-    utilities, the seed range, and fraction-of-ceiling columns."""
+    """Collapse clustering-seed repetitions by MEDIAN within
+    (doc, layer, head, C, budget) (protocol §3.1). Records already carry per-unit
+    fraction-of-ceiling columns (average-of-ratios); we median THOSE fractions and
+    report the seed range."""
     groups = defaultdict(list)
     for r in recs:
         groups[(r["doc"], r["layer"], r["head"], r["C"], r["budget_frac"])].append(r)
     out = []
     for (doc, l, h, C, frac), rs in groups.items():
-        U_none = rs[0]["U_none"]  # seed-independent ceiling
         def med(key):
             return float(np.median([x[key] for x in rs]))
         def rng(key):
             vals = [x[key] for x in rs]
             return [float(min(vals)), float(max(vals))]
-        rec = {"doc": doc, "layer": l, "head": h, "C": C, "budget_frac": frac,
-               "U_none": U_none,
-               "U_cluster": med("U_cluster"), "U_position": med("U_position"),
-               "U_rand_cluster": med("U_rand_cluster"), "U_rand_position": med("U_rand_position"),
-               "seed_range_U_cluster": rng("U_cluster")}
-        c = U_none
-        rec["f_cluster"] = rec["U_cluster"] / c
-        rec["f_position"] = rec["U_position"] / c
-        rec["f_rand_cluster"] = rec["U_rand_cluster"] / c
-        rec["f_rand_position"] = rec["U_rand_position"] / c
-        out.append(rec)
+        out.append({"doc": doc, "layer": l, "head": h, "C": C, "budget_frac": frac,
+                    "f_cluster": med("f_cluster"), "f_position": med("f_position"),
+                    "f_rand_cluster": med("f_rand_cluster"), "f_rand_position": med("f_rand_position"),
+                    "seed_range_f_cluster": rng("f_cluster")})
     return out
 
 
@@ -199,12 +199,12 @@ def run_validation(cfg, recs, out_dir):
         "gate": "G1-delta-validation", "protocol_version": "1.3", "split": "validation",
         "validated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "importance_key": cfg["importance_key"],
-        "methodology": ("U normalized to per-unit no-grouping ceiling; clustering seeds "
-                        "COLLAPSED BY MEDIAN within (doc,layer,head,C,budget) with ranges; "
-                        "THREE clustered-document bootstraps with percentile CIs: "
-                        "H_C=cluster-randcluster, H_P=position-randposition, G_PC=position-cluster; "
-                        "delta=gamma*H_C frozen only if H_C CI>0. Per-question oracle averaged "
-                        "within document at capture time."),
+        "methodology": ("Per question: U_g(q)/U_none(q) (average-of-ratios); averaged over "
+                        "questions within (doc,layer,head,C,seed); clustering seeds COLLAPSED "
+                        "BY MEDIAN within (doc,layer,head,C,budget) with ranges; THREE "
+                        "clustered-document bootstraps with percentile CIs: H_C=cluster-randcluster, "
+                        "H_P=position-randposition, G_PC=position-cluster; delta=gamma*H_C frozen "
+                        "only if H_C CI>0."),
         "gamma": gamma, "n_validation_docs": len(docs), "per_config": per_config,
         "validation_complete": True, "delta_frozen": delta_frozen, "status": overall,
         "eval_authorized": delta_frozen,

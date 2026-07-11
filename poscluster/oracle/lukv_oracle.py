@@ -1,4 +1,11 @@
-"""True LU-KV oracle importance (Eq. 4), the ground-truth utility π* (§3.4, §3.6).
+"""SUPPLEMENTARY remaining-prefill projected-attention diagnostic — NOT the gate
+oracle. The canonical G1 oracle is the DECODE-based oracle in decode_oracle.py
+(K_max=64 generated tokens). This module is retained because (a) its
+`projected_value_norm` helper is reused by the decode oracle, and (b) the
+remaining-prefill variant is a documented mechanistic diagnostic
+(docs/G1_PREFILL_DIAGNOSTIC.md). Do not use `lukv_oracle_importance` for the gate.
+
+Remaining-prefill importance (diagnostic form of Eq. 4).
 
     I_{l,h,j} = max_{k in future queries} ( A_{l,h,k,j} · || v_{l,h,j} W_O^{(l,h)} || )
 
