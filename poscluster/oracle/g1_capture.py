@@ -97,9 +97,10 @@ def run(config_path: str) -> dict:
 
         prompt_ids = torch.tensor([sp["input_ids"]], device="cuda")
         cs, ce = sp["context_token_start"], sp["context_token_end"]
+        ex_seed = int(__import__("hashlib").sha256(doc["document_id"].encode()).hexdigest()[:8], 16)
         keys, osum, omax, generated, n_ctx = decode_oracle_example(
             model, tok, prompt_ids, cs, ce, layers, heads,
-            max_new_tokens=kmax, temperature=temp, chunk=chunk, seed=doc.get("select_seed", 0) or 0)
+            max_new_tokens=kmax, temperature=temp, chunk=chunk, seed=ex_seed)
 
         flat = {}
         for l in layers:
