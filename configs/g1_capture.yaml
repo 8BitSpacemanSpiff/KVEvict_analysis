@@ -1,0 +1,22 @@
+# G1 oracle capture config (protocol §3.3-§3.4). Held-out docs, disjoint from G0.
+experiment: g1_oracle_capture
+protocol_version: "1.3"
+seed: 0
+
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  dtype: bfloat16
+  attention_backend: eager        # frozen (query-chunked for 16k)
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+  attn_chunk_size: 2048
+
+oracle:
+  epsilon: 2.0e-2                  # matches lu_ea = ExpectedAttentionPress(epsilon=2e-2)
+
+data:
+  manifest: data_manifests/g1_holdout_v1.json
+
+output_dir: results/g1_oracle
