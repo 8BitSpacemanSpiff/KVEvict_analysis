@@ -64,44 +64,51 @@ def _clustered_bootstrap_ci(gap_by_doc, docs, n_boot, seed, ci=(2.5, 97.5)):
             "bootstrap_sd": float(stats.std())}
 
 
-def _score_pair(doc_id, split, stratum, l, h, keys, imp, C_list, seeds, budgets_frac, n_draws):
-    if not np.all(np.isfinite(imp)):
+def _score_pair(doc_id, split, stratum, l, h, keys, imp_perq, C_list, seeds, budgets_frac, n_draws):
+    """imp_perq: [n_q, ctx] per-question oracle vectors. Utility is computed PER
+    QUESTION and averaged within the document (select-then-average, reviewer #1)."""
+    if not np.all(np.isfinite(imp_perq)):
         raise ValueError(f"non-finite oracle importance: {doc_id} L{l}H{h}")
-    if np.any(imp < 0):
+    if np.any(imp_perq < 0):
         raise ValueError(f"negative oracle importance: {doc_id} L{l}H{h}")
-    seq = len(imp)
+    n_q, seq = imp_perq.shape
+
+    def mean_over_q(labels, budget):
+        return float(np.mean([grouping_utility(labels, imp_perq[q], budget)[0] for q in range(n_q)]))
+
     recs = []
     for frac in budgets_frac:
         budget = int(round(frac * seq))
-        U_none, _ = grouping_utility(no_grouping(seq)[0], imp, budget)
+        U_none = mean_over_q(no_grouping(seq)[0], budget)
         if not np.isfinite(U_none) or U_none <= 0:
             raise ValueError(f"invalid no-grouping ceiling U_none={U_none}: {doc_id} L{l}H{h} b{frac}")
         for C in C_list:
             pb_labels, pb_occ = position_bins(seq, C)
             for seed in seeds:
                 cl_labels, cl_occ = learned_clusters(keys, C, seed)
-                U_cluster, _ = grouping_utility(cl_labels, imp, budget)
-                U_position, _ = grouping_utility(pb_labels, imp, budget)
+                U_cluster = mean_over_q(cl_labels, budget)
+                U_position = mean_over_q(pb_labels, budget)
                 rc_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_cluster", i) for i in range(n_draws)]
                 rp_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_position", i) for i in range(n_draws)]
-                U_rc = float(np.median([grouping_utility(random_matched(cl_occ, s)[0], imp, budget)[0] for s in rc_seeds]))
-                U_rp = float(np.median([grouping_utility(random_matched(pb_occ, s)[0], imp, budget)[0] for s in rp_seeds]))
+                # random control: median over draws of the question-averaged utility
+                U_rc = float(np.median([mean_over_q(random_matched(cl_occ, s)[0], budget) for s in rc_seeds]))
+                U_rp = float(np.median([mean_over_q(random_matched(pb_occ, s)[0], budget) for s in rp_seeds]))
                 recs.append({"doc": doc_id, "split": split, "stratum": stratum, "layer": l, "head": h,
-                             "C": C, "seed": seed, "budget_frac": frac, "budget": budget,
-                             "U_none": float(U_none), "U_cluster": float(U_cluster),
-                             "U_position": float(U_position), "U_rand_cluster": U_rc, "U_rand_position": U_rp,
-                             "rand_cluster_seeds": rc_seeds, "rand_position_seeds": rp_seeds})
+                             "C": C, "seed": seed, "budget_frac": frac, "budget": budget, "n_questions": n_q,
+                             "U_none": U_none, "U_cluster": U_cluster,
+                             "U_position": U_position, "U_rand_cluster": U_rc, "U_rand_position": U_rp})
     return recs
 
 
 def score_documents(docs, layers, heads, C_list, seeds, budgets_frac, n_draws, n_jobs, importance_key):
     tasks = []
+    perq_key = importance_key + "_perq"
     for d in docs:
         t = load_file(os.path.join(d["dir"], "g1.safetensors"))
         for l in layers:
             for h in heads:
                 keys = t[f"layer_{l:02d}/head_{h:02d}/post_rope"].float().numpy()
-                imp = t[f"layer_{l:02d}/head_{h:02d}/{importance_key}"].numpy().astype(np.float64)
+                imp = t[f"layer_{l:02d}/head_{h:02d}/{perq_key}"].numpy().astype(np.float64)  # [n_q, ctx]
                 tasks.append((d["document_id"], d["split"], d["stratum"], l, h, keys, imp))
     out = Parallel(n_jobs=n_jobs, backend="loky")(
         delayed(_score_pair)(doc, sp, st, l, h, keys, imp, C_list, seeds, budgets_frac, n_draws)
@@ -201,7 +208,8 @@ def run_validation(cfg, recs, out_dir):
         "gamma": gamma, "n_validation_docs": len(docs), "per_config": per_config,
         "validation_complete": True, "delta_frozen": delta_frozen, "status": overall,
         "eval_authorized": delta_frozen,
-        "config_hash": sha256_json(cfg), "git_commit": _git_commit(), "capture_run": cfg["capture_run"],
+        "config_hash": sha256_json(cfg), "capture_run": cfg["capture_run"],
+        "provenance": cfg.get("_git_stamp", {"git_commit": _git_commit()}),
     }
     json.dump(record, open(os.path.join(out_dir, "g1_delta_validation.json"), "w"), indent=2)
     with open(os.path.join(out_dir, "validation_utilities_seedcollapsed.jsonl"), "w") as f:
@@ -213,6 +221,10 @@ def run_validation(cfg, recs, out_dir):
 def run(config_path: str) -> dict:
     cfg = yaml.safe_load(open(config_path))
     mode = cfg["mode"]
+    from ..utils.provenance import require_clean_tree, git_stamp
+    allow_dirty = cfg.get("allow_dirty", False)
+    require_clean_tree(allow_dirty)   # canonical gate runs must be from a clean tree (reviewer #4)
+    cfg["_git_stamp"] = git_stamp(allow_dirty)
     capture_run = cfg["capture_run"]
     summary = json.load(open(os.path.join(capture_run, "summary.json")))
     importance_key = cfg.get("importance_key", "oracle_sum")

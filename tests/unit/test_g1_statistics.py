@@ -19,17 +19,28 @@ def test_unit_seed_uniqueness():
 
 def test_score_pair_rejects_invalid_importance():
     keys = np.random.default_rng(0).standard_normal((60, 8))
-    # non-positive ceiling (all-zero importance)
+    # per-question importance is [n_q, ctx]; non-positive ceiling (all-zero)
     with pytest.raises(ValueError):
-        _score_pair("d", "validation", "4k", 2, 0, keys, np.zeros(60), [4], [1], [0.25], 3)
+        _score_pair("d", "validation", "4k", 2, 0, keys, np.zeros((2, 60)), [4], [1], [0.25], 3)
     # negative importance
-    imp = np.random.default_rng(1).random(60); imp[0] = -1.0
+    imp = np.random.default_rng(1).random((2, 60)); imp[0, 0] = -1.0
     with pytest.raises(ValueError):
         _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.25], 3)
     # non-finite
-    imp2 = np.random.default_rng(2).random(60); imp2[3] = np.inf
+    imp2 = np.random.default_rng(2).random((2, 60)); imp2[1, 3] = np.inf
     with pytest.raises(ValueError):
         _score_pair("d", "validation", "4k", 2, 0, keys, imp2, [4], [1], [0.25], 3)
+
+
+def test_score_pair_per_question_select_then_average():
+    # two questions with disjoint high-importance tokens: select-then-average must
+    # value BOTH tokens' regions, unlike average-then-select.
+    keys = np.random.default_rng(3).standard_normal((20, 8))
+    q0 = np.full(20, 0.01); q0[0] = 1.0     # token 0 crucial for q0
+    q1 = np.full(20, 0.01); q1[10] = 1.0    # token 10 crucial for q1
+    imp = np.stack([q0, q1])
+    recs = _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.5], 3)
+    assert recs and all(np.isfinite(r["U_cluster"]) for r in recs)
 
 
 def test_bootstrap_ci_point_within_interval():

@@ -39,6 +39,10 @@ def run(config_path: str) -> dict:
     cfg = yaml.safe_load(open(config_path))
     config_hash = sha256_json(cfg)
     seed_everything(cfg.get("seed", 0))
+    from ..utils.provenance import require_clean_tree, git_stamp
+    allow_dirty = cfg.get("allow_dirty", False)
+    require_clean_tree(allow_dirty)          # canonical runs must be from a clean tree (reviewer #4)
+    stamp = git_stamp(allow_dirty)
 
     manifest = json.load(open(cfg["data"]["manifest"]))
     manifest_hash = sha256_file(cfg["data"]["manifest"])
@@ -74,12 +78,14 @@ def run(config_path: str) -> dict:
             model, tok, context_ids, questions, layers, heads,
             max_new_tokens=kmax, temperature=temp, chunk=chunk)
 
+        # per-question oracle vectors kept separate (select-then-average, reviewer #1)
         flat = {}
+        n_q = osum[(layers[0], heads[0])].shape[0]
         for l in layers:
             for h in heads:
                 flat[f"layer_{l:02d}/head_{h:02d}/post_rope"] = keys[(l, h)].contiguous()
-                flat[f"layer_{l:02d}/head_{h:02d}/oracle_sum"] = osum[(l, h)].contiguous()
-                flat[f"layer_{l:02d}/head_{h:02d}/oracle_max"] = omax[(l, h)].contiguous()
+                flat[f"layer_{l:02d}/head_{h:02d}/oracle_sum_perq"] = osum[(l, h)].contiguous()  # [n_q, ctx]
+                flat[f"layer_{l:02d}/head_{h:02d}/oracle_max_perq"] = omax[(l, h)].contiguous()
         flat["position_ids"] = torch.arange(ctx_len, dtype=torch.int64)
         flat["token_ids"] = context_ids[0].detach().to("cpu").to(torch.int64)
 
@@ -95,12 +101,13 @@ def run(config_path: str) -> dict:
             "layers": layers, "kv_heads": heads,
             "oracle": "LU-KV DECODE oracle: max over %d decode steps of A[t,h,j]*norm||v_j W_O^(h)||; "
                       "%d frozen questions/doc; sum primary, max diagnostic; no sink padding" % (kmax, len(questions)),
-            "k_max": kmax, "temperature": temp, "n_questions": len(questions),
+            "k_max": kmax, "temperature": temp, "n_questions": len(questions), "n_q_stored": n_q,
+            "per_question_vectors": True, "generation": "model.generate(do_sample,temp,max_new_tokens)",
             "attn_implementation": cfg["model"].get("attention_backend", "eager"),
             "dtype": "bfloat16", "analysis_dtype": "float32",
             "tensor_sha256": sha256_file(tensor_path),
             "token_ids_sha256": sha256_tensor(flat["token_ids"]),
-            "git_commit": git_commit, "config_hash": config_hash,
+            "config_hash": config_hash, **stamp,
         }
         json.dump(meta, open(os.path.join(cap_dir, "metadata.json"), "w"), indent=2)
         captured.append({"document_id": doc["document_id"], "split": doc["split"],
@@ -113,11 +120,12 @@ def run(config_path: str) -> dict:
         "run_id": run_id, "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "config_hash": config_hash, "data_manifest": cfg["data"]["manifest"],
         "data_manifest_hash": manifest_hash, "questions_manifest": cfg["data"]["questions"],
-        "questions_manifest_hash": questions_hash, "git_commit": git_commit,
+        "questions_manifest_hash": questions_hash,
         "model_id": cfg["model"]["id"], "model_revision": resolved_revision(model),
         "attn_implementation": cfg["model"].get("attention_backend", "eager"),
         "transformers": transformers.__version__, "oracle": "decode", "k_max": kmax,
         "temperature": temp, "n_documents": len(captured),
+        "generation": "model.generate", "per_question_vectors": True, **stamp,
     }
     json.dump(provenance, open(os.path.join(out_root, "provenance.json"), "w"), indent=2)
     json.dump({"run_id": run_id, "captured": captured},
