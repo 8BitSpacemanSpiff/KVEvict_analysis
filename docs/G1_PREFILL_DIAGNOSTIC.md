@@ -1,12 +1,13 @@
-# G1 δ-margin validation — TRUE LU-KV oracle (equivalence test MOOT)
+# G1 remaining-prefill projected-attention DIAGNOSTIC (NOT the LU-KV oracle)
 
-**Supersedes the earlier Expected-Attention proxy finding.** After the code review,
-the oracle was reimplemented as the true LU-KV Eq. 4 importance and all blocking
-issues were fixed (see `docs/REVIEW_RESPONSE.md`). This is the re-run on the
-validation split with the correct oracle. **δ NOT frozen; eval NOT authorized.**
+**SUPPLEMENTARY DIAGNOSTIC — superseded for the gate by the decode oracle.** The
+second code review established this used the wrong future-query horizon
+(remaining-prefill `k>j`, not a decode window `K_max=64`), so it is NOT the LU-KV
+oracle. Retained as a mechanistic diagnostic. The gate uses the decode oracle
+(`docs/G1_DECODE_ORACLE_FINDING.md`). **δ NOT frozen; eval NOT authorized.**
 
-- Oracle: `oracle_sum` = LU-KV Eq. 4, `I_j = max_{k>j} A_{k,j} · ‖v_j W_O^{(h)}‖`,
-  actual future attention, W_O-projected value, GQA sum aggregation.
+- Oracle: `oracle_sum` = LU-KV Eq. 4, `I_j = max_{k>j, in-prompt} A_{k,j}·‖v_j W_O^{(h)}‖`,
+  REMAINING-PREFILL attention (not decode), W_O-projected value, GQA sum aggregation.
 - Capture: `results/g1_capture/20260711T181514Z` (8 validation docs, disjoint from G0).
 - Record: `results/g1_validation/20260711T181721Z/g1_delta_validation.json`.
 
@@ -26,7 +27,11 @@ validation split with the correct oracle. **δ NOT frozen; eval NOT authorized.*
   random partitions.
 - **Position−cluster CIs are entirely above zero in all 6 configs** — equal-width
   position bins robustly beat learned clusters.
-- Ordering under the true oracle: **position ≥ random ≥ cluster**.
+- Position beats cluster (G_PC>0) and cluster is below its OWN matched random
+  (H_C<0). The cross-comparison position-vs-**cluster-matched** random is NOT the
+  right control (position must be compared to its OWN matched random, H_P); that
+  is added in the decode-oracle rerun. The earlier 'position ≥ random ≥ cluster'
+  statement was unsupported and is withdrawn.
 
 ## Consequence
 

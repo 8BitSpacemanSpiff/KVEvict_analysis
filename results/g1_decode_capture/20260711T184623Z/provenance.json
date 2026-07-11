@@ -1,0 +1,18 @@
+{
+  "run_id": "20260711T184623Z",
+  "created_at": "2026-07-11T18:52:34Z",
+  "config_hash": "dc63471bbdf74039c628d0b0d1ebf68d2afe7e08c97bb09ada5ecf13e3e31db1",
+  "data_manifest": "data_manifests/g1_holdout_v1.json",
+  "data_manifest_hash": "3c828a169db696543a63db92f317bff7a8ec783e4fe97b8464ca43bb95e107b7",
+  "questions_manifest": "data_manifests/g1_questions_v1.json",
+  "questions_manifest_hash": "5775ec4d90ad88471338208c8b80f66375cc11f93cd2a155231d88a2241a9c1e",
+  "git_commit": "7ff4ebc6528771ce4cd1193c249976af5f8ee20a",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "attn_implementation": "eager",
+  "transformers": "4.53.0",
+  "oracle": "decode",
+  "k_max": 64,
+  "temperature": 0.7,
+  "n_documents": 16
+}

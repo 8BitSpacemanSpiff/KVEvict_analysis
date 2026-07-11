@@ -1,0 +1,941 @@
+{
+  "manifest_version": "1.0",
+  "protocol_version": "1.3",
+  "tokenizer": "meta-llama/Llama-3.1-8B-Instruct",
+  "k_max_decode_tokens": 64,
+  "temperature": 0.7,
+  "questions_per_doc": 8,
+  "per_quartile": 2,
+  "snippet_tokens": 12,
+  "note": "2 questions per document quartile, grounded in a quartile snippet; decode oracle only (keys/grouping captured before questions).",
+  "documents": {
+    "enc_4k_val_01": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "evolution of the notion of alms (and by extension of",
+        "text": "According to the passage, what does it say about: \"evolution of the notion of alms (and by extension of\"?",
+        "seed": 3899219338
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "evolution of the notion of alms (and by extension of",
+        "text": "Explain the part of the text concerning: \"evolution of the notion of alms (and by extension of\".",
+        "seed": 2398254957
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "valuable potential partner. It may also signal interactive and cooperative intentions",
+        "text": "According to the passage, what does it say about: \"valuable potential partner. It may also signal interactive and cooperative intentions\"?",
+        "seed": 1525141988
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "valuable potential partner. It may also signal interactive and cooperative intentions",
+        "text": "Explain the part of the text concerning: \"valuable potential partner. It may also signal interactive and cooperative intentions\".",
+        "seed": 3495805553
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "tractive, to non-competitors than competitors, and to",
+        "text": "According to the passage, what does it say about: \"tractive, to non-competitors than competitors, and to\"?",
+        "seed": 1866247457
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "tractive, to non-competitors than competitors, and to",
+        "text": "Explain the part of the text concerning: \"tractive, to non-competitors than competitors, and to\".",
+        "seed": 1438298155
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "number of bystanders witnessing pain or suffering affects the likelihood of",
+        "text": "According to the passage, what does it say about: \"number of bystanders witnessing pain or suffering affects the likelihood of\"?",
+        "seed": 2464954295
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "number of bystanders witnessing pain or suffering affects the likelihood of",
+        "text": "Explain the part of the text concerning: \"number of bystanders witnessing pain or suffering affects the likelihood of\".",
+        "seed": 2225174045
+      }
+    ],
+    "enc_4k_val_02": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "in June 1921, she returned with her family to",
+        "text": "According to the passage, what does it say about: \"in June 1921, she returned with her family to\"?",
+        "seed": 3579099650
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "in June 1921, she returned with her family to",
+        "text": "Explain the part of the text concerning: \"in June 1921, she returned with her family to\".",
+        "seed": 3168766603
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "she was so exhausted that her doctor ordered two weeks' rest",
+        "text": "According to the passage, what does it say about: \"she was so exhausted that her doctor ordered two weeks' rest\"?",
+        "seed": 3821078625
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "she was so exhausted that her doctor ordered two weeks' rest",
+        "text": "Explain the part of the text concerning: \"she was so exhausted that her doctor ordered two weeks' rest\".",
+        "seed": 29667426
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "Yom Kippur War of 1973 against a",
+        "text": "According to the passage, what does it say about: \"Yom Kippur War of 1973 against a\"?",
+        "seed": 3016735517
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "Yom Kippur War of 1973 against a",
+        "text": "Explain the part of the text concerning: \"Yom Kippur War of 1973 against a\".",
+        "seed": 2128918764
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "other positive reviews, but Rand dismissed most of them for either",
+        "text": "According to the passage, what does it say about: \"other positive reviews, but Rand dismissed most of them for either\"?",
+        "seed": 2501980623
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "other positive reviews, but Rand dismissed most of them for either",
+        "text": "Explain the part of the text concerning: \"other positive reviews, but Rand dismissed most of them for either\".",
+        "seed": 3198767392
+      }
+    ],
+    "enc_4k_eva_03": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "Henry (known as 'Hank') Rearden is",
+        "text": "According to the passage, what does it say about: \"Henry (known as 'Hank') Rearden is\"?",
+        "seed": 476441083
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "Henry (known as 'Hank') Rearden is",
+        "text": "Explain the part of the text concerning: \"Henry (known as 'Hank') Rearden is\".",
+        "seed": 1946902245
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "conia, John Galt and Ragnar Danneskj\u00f6",
+        "text": "According to the passage, what does it say about: \"conia, John Galt and Ragnar Danneskj\u00f6\"?",
+        "seed": 2632762786
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "conia, John Galt and Ragnar Danneskj\u00f6",
+        "text": "Explain the part of the text concerning: \"conia, John Galt and Ragnar Danneskj\u00f6\".",
+        "seed": 3993906639
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "As a result, the year's wheat crop from Minnesota never",
+        "text": "According to the passage, what does it say about: \"As a result, the year's wheat crop from Minnesota never\"?",
+        "seed": 4174512757
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "As a result, the year's wheat crop from Minnesota never",
+        "text": "Explain the part of the text concerning: \"As a result, the year's wheat crop from Minnesota never\".",
+        "seed": 1667099660
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": ", 'for no reason that either of them could discover';",
+        "text": "According to the passage, what does it say about: \", 'for no reason that either of them could discover';\"?",
+        "seed": 1312576886
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": ", 'for no reason that either of them could discover';",
+        "text": "Explain the part of the text concerning: \", 'for no reason that either of them could discover';\".",
+        "seed": 3749281558
+      }
+    ],
+    "enc_4k_eva_04": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "1843, a break-away group of the Aborigines",
+        "text": "According to the passage, what does it say about: \"1843, a break-away group of the Aborigines\"?",
+        "seed": 3910530811
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "1843, a break-away group of the Aborigines",
+        "text": "Explain the part of the text concerning: \"1843, a break-away group of the Aborigines\".",
+        "seed": 243218232
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "into existence. Anthropology has diversified from a few major subdivisions",
+        "text": "According to the passage, what does it say about: \"into existence. Anthropology has diversified from a few major subdivisions\"?",
+        "seed": 1089454688
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "into existence. Anthropology has diversified from a few major subdivisions",
+        "text": "Explain the part of the text concerning: \"into existence. Anthropology has diversified from a few major subdivisions\".",
+        "seed": 3477003177
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "an emic (conceptual, vs. etic,",
+        "text": "According to the passage, what does it say about: \"an emic (conceptual, vs. etic,\"?",
+        "seed": 2494214198
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "an emic (conceptual, vs. etic,",
+        "text": "Explain the part of the text concerning: \"an emic (conceptual, vs. etic,\".",
+        "seed": 172030677
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "can be used in a wide variety of fields, such as",
+        "text": "According to the passage, what does it say about: \"can be used in a wide variety of fields, such as\"?",
+        "seed": 2342177893
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "can be used in a wide variety of fields, such as",
+        "text": "Explain the part of the text concerning: \"can be used in a wide variety of fields, such as\".",
+        "seed": 266423116
+      }
+    ],
+    "enc_16k_val_01": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "and availability in significant amounts of several micrograms, to make",
+        "text": "According to the passage, what does it say about: \"and availability in significant amounts of several micrograms, to make\"?",
+        "seed": 3211781537
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "and availability in significant amounts of several micrograms, to make",
+        "text": "Explain the part of the text concerning: \"and availability in significant amounts of several micrograms, to make\".",
+        "seed": 3297332002
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "otope rubidium-87.  Caesium-137,",
+        "text": "According to the passage, what does it say about: \"otope rubidium-87.  Caesium-137,\"?",
+        "seed": 1274090416
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "otope rubidium-87.  Caesium-137,",
+        "text": "Explain the part of the text concerning: \"otope rubidium-87.  Caesium-137,\".",
+        "seed": 1529565648
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "ids the existence of rubidium or caesium nitride",
+        "text": "According to the passage, what does it say about: \"ids the existence of rubidium or caesium nitride\"?",
+        "seed": 3042830765
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "ids the existence of rubidium or caesium nitride",
+        "text": "Explain the part of the text concerning: \"ids the existence of rubidium or caesium nitride\".",
+        "seed": 4195686449
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "1/8S8 \u2192 Na2S2...",
+        "text": "According to the passage, what does it say about: \"1/8S8 \u2192 Na2S2...\"?",
+        "seed": 2385163029
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "1/8S8 \u2192 Na2S2...",
+        "text": "Explain the part of the text concerning: \"1/8S8 \u2192 Na2S2...\".",
+        "seed": 1857823123
+      }
+    ],
+    "enc_16k_val_02": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "critical success. Arthur attended lectures by the prominent post-Kant",
+        "text": "According to the passage, what does it say about: \"critical success. Arthur attended lectures by the prominent post-Kant\"?",
+        "seed": 3943593983
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "critical success. Arthur attended lectures by the prominent post-Kant",
+        "text": "Explain the part of the text concerning: \"critical success. Arthur attended lectures by the prominent post-Kant\".",
+        "seed": 3036915949
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "youth and he developed problems with rheumatism. He remained",
+        "text": "According to the passage, what does it say about: \"youth and he developed problems with rheumatism. He remained\"?",
+        "seed": 889571360
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "youth and he developed problems with rheumatism. He remained",
+        "text": "Explain the part of the text concerning: \"youth and he developed problems with rheumatism. He remained\".",
+        "seed": 40871528
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "sprung from the womb of nature, and that thus there is",
+        "text": "According to the passage, what does it say about: \"sprung from the womb of nature, and that thus there is\"?",
+        "seed": 151386588
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "sprung from the womb of nature, and that thus there is",
+        "text": "Explain the part of the text concerning: \"sprung from the womb of nature, and that thus there is\".",
+        "seed": 784938215
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "in an unfinished poem he dedicated to Kant (included in volume",
+        "text": "According to the passage, what does it say about: \"in an unfinished poem he dedicated to Kant (included in volume\"?",
+        "seed": 1447538396
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "in an unfinished poem he dedicated to Kant (included in volume",
+        "text": "Explain the part of the text concerning: \"in an unfinished poem he dedicated to Kant (included in volume\".",
+        "seed": 3245918705
+      }
+    ],
+    "enc_16k_eva_03": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "married in January 1903. In May 1904",
+        "text": "According to the passage, what does it say about: \"married in January 1903. In May 1904\"?",
+        "seed": 2387530597
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "married in January 1903. In May 1904",
+        "text": "Explain the part of the text concerning: \"married in January 1903. In May 1904\".",
+        "seed": 279079134
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "recalled his 'modest little flat' and the piano at",
+        "text": "According to the passage, what does it say about: \"recalled his 'modest little flat' and the piano at\"?",
+        "seed": 2956146052
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "recalled his 'modest little flat' and the piano at",
+        "text": "Explain the part of the text concerning: \"recalled his 'modest little flat' and the piano at\".",
+        "seed": 1952532735
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "the end.  During the autopsy, the pathologist Thomas St",
+        "text": "According to the passage, what does it say about: \"the end.  During the autopsy, the pathologist Thomas St\"?",
+        "seed": 2908732353
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "the end.  During the autopsy, the pathologist Thomas St",
+        "text": "Explain the part of the text concerning: \"the end.  During the autopsy, the pathologist Thomas St\".",
+        "seed": 3787789349
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "of its founders. Their debates are remembered because of their importance",
+        "text": "According to the passage, what does it say about: \"of its founders. Their debates are remembered because of their importance\"?",
+        "seed": 2738025864
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "of its founders. Their debates are remembered because of their importance",
+        "text": "Explain the part of the text concerning: \"of its founders. Their debates are remembered because of their importance\".",
+        "seed": 3725769523
+      }
+    ],
+    "enc_16k_eva_04": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "Greco-Buddhism, Ancient Iranian religions, Hindu",
+        "text": "According to the passage, what does it say about: \"Greco-Buddhism, Ancient Iranian religions, Hindu\"?",
+        "seed": 1683279950
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "Greco-Buddhism, Ancient Iranian religions, Hindu",
+        "text": "Explain the part of the text concerning: \"Greco-Buddhism, Ancient Iranian religions, Hindu\".",
+        "seed": 2822701710
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "went missing. Displeased with Amin's government,",
+        "text": "According to the passage, what does it say about: \"went missing. Displeased with Amin's government,\"?",
+        "seed": 252343665
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "went missing. Displeased with Amin's government,",
+        "text": "Explain the part of the text concerning: \"went missing. Displeased with Amin's government,\".",
+        "seed": 1971362402
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "speak or understand Hindustani (Urdu-Hindi),",
+        "text": "According to the passage, what does it say about: \"speak or understand Hindustani (Urdu-Hindi),\"?",
+        "seed": 3015434642
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "speak or understand Hindustani (Urdu-Hindi),",
+        "text": "Explain the part of the text concerning: \"speak or understand Hindustani (Urdu-Hindi),\".",
+        "seed": 2146800015
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": ".  Mining   The country's natural resources include: coal,",
+        "text": "According to the passage, what does it say about: \".  Mining   The country's natural resources include: coal,\"?",
+        "seed": 4214318381
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": ".  Mining   The country's natural resources include: coal,",
+        "text": "Explain the part of the text concerning: \".  Mining   The country's natural resources include: coal,\".",
+        "seed": 3292465003
+      }
+    ],
+    "tec_4k_val_01": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "math18, e.g. in the krein - ly",
+        "text": "According to the passage, what does it say about: \"math18, e.g. in the krein - ly\"?",
+        "seed": 307674114
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "math18, e.g. in the krein - ly",
+        "text": "Explain the part of the text concerning: \"math18, e.g. in the krein - ly\".",
+        "seed": 1359158527
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "involves finding sharp bounds on the first few coefficients @xmath",
+        "text": "According to the passage, what does it say about: \"involves finding sharp bounds on the first few coefficients @xmath\"?",
+        "seed": 2691316712
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "involves finding sharp bounds on the first few coefficients @xmath",
+        "text": "Explain the part of the text concerning: \"involves finding sharp bounds on the first few coefficients @xmath\".",
+        "seed": 2293728308
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "let @xmath141 by virtue of lemma  [ mult",
+        "text": "According to the passage, what does it say about: \"let @xmath141 by virtue of lemma  [ mult\"?",
+        "seed": 2393273043
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "let @xmath141 by virtue of lemma  [ mult",
+        "text": "Explain the part of the text concerning: \"let @xmath141 by virtue of lemma  [ mult\".",
+        "seed": 4140092587
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "or @xmath210, we have @xmath211",
+        "text": "According to the passage, what does it say about: \"or @xmath210, we have @xmath211\"?",
+        "seed": 219302467
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "or @xmath210, we have @xmath211",
+        "text": "Explain the part of the text concerning: \"or @xmath210, we have @xmath211\".",
+        "seed": 1008291438
+      }
+    ],
+    "tec_4k_val_02": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "s. ; cai,  w. ; jun",
+        "text": "According to the passage, what does it say about: \"s. ; cai,  w. ; jun\"?",
+        "seed": 983061625
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "s. ; cai,  w. ; jun",
+        "text": "Explain the part of the text concerning: \"s. ; cai,  w. ; jun\".",
+        "seed": 3241114012
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "dwell,  j.  d. ; kret",
+        "text": "According to the passage, what does it say about: \"dwell,  j.  d. ; kret\"?",
+        "seed": 2517618171
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "dwell,  j.  d. ; kret",
+        "text": "Explain the part of the text concerning: \"dwell,  j.  d. ; kret\".",
+        "seed": 2409358903
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "_, 081101,  a. ; razd",
+        "text": "According to the passage, what does it say about: \"_, 081101,  a. ; razd\"?",
+        "seed": 2414391790
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "_, 081101,  a. ; razd",
+        "text": "Explain the part of the text concerning: \"_, 081101,  a. ; razd\".",
+        "seed": 3814593806
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": ". nonlocal nonlinear magneto - optical response of a magnet",
+        "text": "According to the passage, what does it say about: \". nonlocal nonlinear magneto - optical response of a magnet\"?",
+        "seed": 1793092281
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": ". nonlocal nonlinear magneto - optical response of a magnet",
+        "text": "Explain the part of the text concerning: \". nonlocal nonlinear magneto - optical response of a magnet\".",
+        "seed": 2117754237
+      }
+    ],
+    "tec_4k_eva_03": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "ity changes and ultimately undergo long - term plasticity conditionally",
+        "text": "According to the passage, what does it say about: \"ity changes and ultimately undergo long - term plasticity conditionally\"?",
+        "seed": 3541774089
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "ity changes and ultimately undergo long - term plasticity conditionally",
+        "text": "Explain the part of the text concerning: \"ity changes and ultimately undergo long - term plasticity conditionally\".",
+        "seed": 2988810920
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "shown in fig.   [ drawing2](a ) where",
+        "text": "According to the passage, what does it say about: \"shown in fig.   [ drawing2](a ) where\"?",
+        "seed": 4194165222
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "shown in fig.   [ drawing2](a ) where",
+        "text": "Explain the part of the text concerning: \"shown in fig.   [ drawing2](a ) where\".",
+        "seed": 2183074028
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "](b ) and ( c ) illustrates the competition between memory",
+        "text": "According to the passage, what does it say about: \"](b ) and ( c ) illustrates the competition between memory\"?",
+        "seed": 3202061551
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "](b ) and ( c ) illustrates the competition between memory",
+        "text": "Explain the part of the text concerning: \"](b ) and ( c ) illustrates the competition between memory\".",
+        "seed": 1294590269
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "8.(ieee world congress on computational intelligence ).   ieee",
+        "text": "According to the passage, what does it say about: \"8.(ieee world congress on computational intelligence ).   ieee\"?",
+        "seed": 3704104893
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "8.(ieee world congress on computational intelligence ).   ieee",
+        "text": "Explain the part of the text concerning: \"8.(ieee world congress on computational intelligence ).   ieee\".",
+        "seed": 3302703809
+      }
+    ],
+    "tec_4k_eva_04": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "in inclination between the orbital planes of the planetary and stellar companion",
+        "text": "According to the passage, what does it say about: \"in inclination between the orbital planes of the planetary and stellar companion\"?",
+        "seed": 2988272330
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "in inclination between the orbital planes of the planetary and stellar companion",
+        "text": "Explain the part of the text concerning: \"in inclination between the orbital planes of the planetary and stellar companion\".",
+        "seed": 3467941952
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "with the existing planet, which had the effect of confining",
+        "text": "According to the passage, what does it say about: \"with the existing planet, which had the effect of confining\"?",
+        "seed": 2509186235
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "with the existing planet, which had the effect of confining",
+        "text": "Explain the part of the text concerning: \"with the existing planet, which had the effect of confining\".",
+        "seed": 1374497478
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "- 7 of radial - velocity `` jitter '' in quadr",
+        "text": "According to the passage, what does it say about: \"- 7 of radial - velocity `` jitter '' in quadr\"?",
+        "seed": 1073402333
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "- 7 of radial - velocity `` jitter '' in quadr",
+        "text": "Explain the part of the text concerning: \"- 7 of radial - velocity `` jitter '' in quadr\".",
+        "seed": 2566330534
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "low - mass, short period planets.   no evidence was",
+        "text": "According to the passage, what does it say about: \"low - mass, short period planets.   no evidence was\"?",
+        "seed": 4009171649
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "low - mass, short period planets.   no evidence was",
+        "text": "Explain the part of the text concerning: \"low - mass, short period planets.   no evidence was\".",
+        "seed": 1983020586
+      }
+    ],
+    "tec_16k_val_01": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "\\ensuremath{{\\sf f}}}\\mapsto z",
+        "text": "According to the passage, what does it say about: \"\\ensuremath{{\\sf f}}}\\mapsto z\"?",
+        "seed": 3507840310
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "\\ensuremath{{\\sf f}}}\\mapsto z",
+        "text": "Explain the part of the text concerning: \"\\ensuremath{{\\sf f}}}\\mapsto z\".",
+        "seed": 1927020650
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "statement at the @xmath16-position will not be evaluated",
+        "text": "According to the passage, what does it say about: \"statement at the @xmath16-position will not be evaluated\"?",
+        "seed": 1916999165
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "statement at the @xmath16-position will not be evaluated",
+        "text": "Explain the part of the text concerning: \"statement at the @xmath16-position will not be evaluated\".",
+        "seed": 16500356
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "@xmath334 and @xmath335 are cr -",
+        "text": "According to the passage, what does it say about: \"@xmath334 and @xmath335 are cr -\"?",
+        "seed": 3466318378
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "@xmath334 and @xmath335 are cr -",
+        "text": "Explain the part of the text concerning: \"@xmath334 and @xmath335 are cr -\".",
+        "seed": 2179802007
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "xmath499.   by lemma  [ la:2",
+        "text": "According to the passage, what does it say about: \"xmath499.   by lemma  [ la:2\"?",
+        "seed": 733687936
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "xmath499.   by lemma  [ la:2",
+        "text": "Explain the part of the text concerning: \"xmath499.   by lemma  [ la:2\".",
+        "seed": 1022335550
+      }
+    ],
+    "tec_16k_val_02": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "satisfies the keane s property, and hence is minimal.",
+        "text": "According to the passage, what does it say about: \"satisfies the keane s property, and hence is minimal.\"?",
+        "seed": 3509961256
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "satisfies the keane s property, and hence is minimal.",
+        "text": "Explain the part of the text concerning: \"satisfies the keane s property, and hence is minimal.\".",
+        "seed": 1366714257
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "such that @xmath154  . then there exists @",
+        "text": "According to the passage, what does it say about: \"such that @xmath154  . then there exists @\"?",
+        "seed": 1913157268
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "such that @xmath154  . then there exists @",
+        "text": "Explain the part of the text concerning: \"such that @xmath154  . then there exists @\".",
+        "seed": 90450380
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "and : @xmath334 @xmath315 otherwise @",
+        "text": "According to the passage, what does it say about: \"and : @xmath334 @xmath315 otherwise @\"?",
+        "seed": 2481618164
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "and : @xmath334 @xmath315 otherwise @",
+        "text": "Explain the part of the text concerning: \"and : @xmath334 @xmath315 otherwise @\".",
+        "seed": 2429861174
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "over @xmath3.   furthermore, we have :",
+        "text": "According to the passage, what does it say about: \"over @xmath3.   furthermore, we have :\"?",
+        "seed": 945958012
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "over @xmath3.   furthermore, we have :",
+        "text": "Explain the part of the text concerning: \"over @xmath3.   furthermore, we have :\".",
+        "seed": 2716539133
+      }
+    ],
+    "tec_16k_eva_03": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "the byers - yang paradox by stating that ab oscillations",
+        "text": "According to the passage, what does it say about: \"the byers - yang paradox by stating that ab oscillations\"?",
+        "seed": 3540355131
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "the byers - yang paradox by stating that ab oscillations",
+        "text": "Explain the part of the text concerning: \"the byers - yang paradox by stating that ab oscillations\".",
+        "seed": 3422152914
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "efficient method in the analysis of qh states.@xcite",
+        "text": "According to the passage, what does it say about: \"efficient method in the analysis of qh states.@xcite\"?",
+        "seed": 199245272
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "efficient method in the analysis of qh states.@xcite",
+        "text": "Explain the part of the text concerning: \"efficient method in the analysis of qh states.@xcite\".",
+        "seed": 1430544249
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "expression ( [ free - en ] ) for the logarithm",
+        "text": "According to the passage, what does it say about: \"expression ( [ free - en ] ) for the logarithm\"?",
+        "seed": 2758523055
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "expression ( [ free - en ] ) for the logarithm",
+        "text": "Explain the part of the text concerning: \"expression ( [ free - en ] ) for the logarithm\".",
+        "seed": 4283475824
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "@xmath42 caused by the variation of the quantum numbers",
+        "text": "According to the passage, what does it say about: \"@xmath42 caused by the variation of the quantum numbers\"?",
+        "seed": 1913948210
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "@xmath42 caused by the variation of the quantum numbers",
+        "text": "Explain the part of the text concerning: \"@xmath42 caused by the variation of the quantum numbers\".",
+        "seed": 2678948759
+      }
+    ],
+    "tec_16k_eva_04": [
+      {
+        "question_index": 0,
+        "quartile": 0,
+        "snippet": "calculating cross sections, for example, in lhc experiments.",
+        "text": "According to the passage, what does it say about: \"calculating cross sections, for example, in lhc experiments.\"?",
+        "seed": 2024535611
+      },
+      {
+        "question_index": 1,
+        "quartile": 0,
+        "snippet": "calculating cross sections, for example, in lhc experiments.",
+        "text": "Explain the part of the text concerning: \"calculating cross sections, for example, in lhc experiments.\".",
+        "seed": 3544296451
+      },
+      {
+        "question_index": 2,
+        "quartile": 1,
+        "snippet": "further reduced in the current nlo analysis.    according to",
+        "text": "According to the passage, what does it say about: \"further reduced in the current nlo analysis.    according to\"?",
+        "seed": 2104403598
+      },
+      {
+        "question_index": 3,
+        "quartile": 1,
+        "snippet": "further reduced in the current nlo analysis.    according to",
+        "text": "Explain the part of the text concerning: \"further reduced in the current nlo analysis.    according to\".",
+        "seed": 128094793
+      },
+      {
+        "question_index": 4,
+        "quartile": 2,
+        "snippet": "the similar energy region, there is also the gsi - fair",
+        "text": "According to the passage, what does it say about: \"the similar energy region, there is also the gsi - fair\"?",
+        "seed": 3524542342
+      },
+      {
+        "question_index": 5,
+        "quartile": 2,
+        "snippet": "the similar energy region, there is also the gsi - fair",
+        "text": "Explain the part of the text concerning: \"the similar energy region, there is also the gsi - fair\".",
+        "seed": 526547192
+      },
+      {
+        "question_index": 6,
+        "quartile": 3,
+        "snippet": "distributions are also determined at @xmath3 ; however,",
+        "text": "According to the passage, what does it say about: \"distributions are also determined at @xmath3 ; however,\"?",
+        "seed": 2646354536
+      },
+      {
+        "question_index": 7,
+        "quartile": 3,
+        "snippet": "distributions are also determined at @xmath3 ; however,",
+        "text": "Explain the part of the text concerning: \"distributions are also determined at @xmath3 ; however,\".",
+        "seed": 2205344463
+      }
+    ]
+  }
+}

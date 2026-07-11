@@ -1,0 +1,31 @@
+{
+  "document_id": "enc_4k_val_01",
+  "domain": "encyclopedic",
+  "stratum": "4k",
+  "split": "validation",
+  "actual_token_count": 4096,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV DECODE oracle: max over 64 decode steps of A[t,h,j]*norm||v_j W_O^(h)||; 8 frozen questions/doc; sum primary, max diagnostic; no sink padding",
+  "k_max": 64,
+  "temperature": 0.7,
+  "n_questions": 8,
+  "attn_implementation": "eager",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "3f3ca150f60bed396c0caa5a1d6c3813170b0da975a896bb68160d0cac2fb7df",
+  "token_ids_sha256": "5b558859bedb1c66b1fad464ff3f706961cb30bcefade26d3b2ff13ab33f2dc7",
+  "git_commit": "7ff4ebc6528771ce4cd1193c249976af5f8ee20a",
+  "config_hash": "dc63471bbdf74039c628d0b0d1ebf68d2afe7e08c97bb09ada5ecf13e3e31db1"
+}

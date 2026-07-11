@@ -1,0 +1,31 @@
+{
+  "document_id": "tec_4k_eva_03",
+  "domain": "technical",
+  "stratum": "4k",
+  "split": "eval",
+  "actual_token_count": 4096,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV DECODE oracle: max over 64 decode steps of A[t,h,j]*norm||v_j W_O^(h)||; 8 frozen questions/doc; sum primary, max diagnostic; no sink padding",
+  "k_max": 64,
+  "temperature": 0.7,
+  "n_questions": 8,
+  "attn_implementation": "eager",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "2c6fd4a79134e1dd99b8792b373ee43a75ad551263a86eca913ccc6de9b9acd1",
+  "token_ids_sha256": "ca5b8ff118d3d59e379a823e30696882ccdb5d97d13dafd74b4727b88688d53d",
+  "git_commit": "7ff4ebc6528771ce4cd1193c249976af5f8ee20a",
+  "config_hash": "dc63471bbdf74039c628d0b0d1ebf68d2afe7e08c97bb09ada5ecf13e3e31db1"
+}

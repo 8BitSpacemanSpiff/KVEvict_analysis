@@ -1,0 +1,193 @@
+{
+  "gate": "G1-delta-validation",
+  "protocol_version": "1.3",
+  "split": "validation",
+  "validated_at": "2026-07-11T18:53:50Z",
+  "importance_key": "oracle_sum",
+  "methodology": "U normalized to per-unit no-grouping ceiling; clustering seeds COLLAPSED BY MEDIAN within (doc,layer,head,C,budget) with ranges; THREE clustered-document bootstraps with percentile CIs: H_C=cluster-randcluster, H_P=position-randposition, G_PC=position-cluster; delta=gamma*H_C frozen only if H_C CI>0. Per-question oracle averaged within document at capture time.",
+  "gamma": 0.2,
+  "n_validation_docs": 8,
+  "per_config": {
+    "budget0.125_C8": {
+      "budget_frac": 0.125,
+      "C": 8,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.06045698325144805,
+        "ci_low": -0.07162953873751407,
+        "ci_high": -0.0478273017752547,
+        "bootstrap_sd": 0.0061460536793498085,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.05935180845739185,
+        "ci_low": -0.06932206679498051,
+        "ci_high": -0.04997845147378731,
+        "bootstrap_sd": 0.004979125616497882,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.0010933905012289718,
+        "ci_low": -0.009892313038462329,
+        "ci_high": 0.015293895642172154,
+        "bootstrap_sd": 0.006630581268140709,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C16": {
+      "budget_frac": 0.125,
+      "C": 16,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.0911986704482296,
+        "ci_low": -0.09985839209611638,
+        "ci_high": -0.08257228993160265,
+        "bootstrap_sd": 0.00445240988337078,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.08156478824288879,
+        "ci_low": -0.08691872836720994,
+        "ci_high": -0.0762083734745784,
+        "bootstrap_sd": 0.0027253643366610507,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.009659646121309406,
+        "ci_low": -0.0004887376933906673,
+        "ci_high": 0.02101353234601783,
+        "bootstrap_sd": 0.005612554004134337,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C32": {
+      "budget_frac": 0.125,
+      "C": 32,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.13342988414405849,
+        "ci_low": -0.14416773802311206,
+        "ci_high": -0.12319127378622456,
+        "bootstrap_sd": 0.005324398644952348,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.11386749135269447,
+        "ci_low": -0.12232856571512205,
+        "ci_high": -0.10546705012472535,
+        "bootstrap_sd": 0.004332876270002373,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.01960791544390215,
+        "ci_low": 0.009845220005890987,
+        "ci_high": 0.030639771003936493,
+        "bootstrap_sd": 0.005371358094842135,
+        "status": "positive"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C8": {
+      "budget_frac": 0.25,
+      "C": 8,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.03802400870698029,
+        "ci_low": -0.04519165437562176,
+        "ci_high": -0.029853541353405785,
+        "bootstrap_sd": 0.00394093694904048,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.03957021496437452,
+        "ci_low": -0.04736685640416908,
+        "ci_high": -0.03211599325913964,
+        "bootstrap_sd": 0.0039203279780306004,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": -0.0015430454060221463,
+        "ci_low": -0.009738648901624042,
+        "ci_high": 0.008668029824662969,
+        "bootstrap_sd": 0.004845202906422022,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C16": {
+      "budget_frac": 0.25,
+      "C": 16,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.05667787043963411,
+        "ci_low": -0.0626445826882467,
+        "ci_high": -0.050335583748137805,
+        "bootstrap_sd": 0.003150911170783184,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.053522564604218156,
+        "ci_low": -0.058319110940261695,
+        "ci_high": -0.04863471787201372,
+        "bootstrap_sd": 0.002462857549650922,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.0031465176581861815,
+        "ci_low": -0.005457366439202115,
+        "ci_high": 0.012539048394479368,
+        "bootstrap_sd": 0.00466436720283763,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C32": {
+      "budget_frac": 0.25,
+      "C": 32,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.08278222987457068,
+        "ci_low": -0.09001138895954928,
+        "ci_high": -0.07631045434142694,
+        "bootstrap_sd": 0.0035033339154118917,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.0730603017266533,
+        "ci_low": -0.07749455703453455,
+        "ci_high": -0.06842979323757194,
+        "bootstrap_sd": 0.0023409645492659553,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.009748710908483307,
+        "ci_low": 0.0019849475059159705,
+        "ci_high": 0.01841182461534956,
+        "bootstrap_sd": 0.004244050028497203,
+        "status": "positive"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    }
+  },
+  "validation_complete": true,
+  "delta_frozen": false,
+  "status": "negative_cluster_headroom",
+  "eval_authorized": false,
+  "config_hash": "0d677e5c1d1ec0f5e107856ee3a55105e3867704e2f9667265029288f9c9e2f2",
+  "git_commit": "7ff4ebc6528771ce4cd1193c249976af5f8ee20a",
+  "capture_run": "results/g1_decode_capture/20260711T184623Z"
+}

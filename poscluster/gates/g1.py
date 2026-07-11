@@ -109,17 +109,46 @@ def score_documents(docs, layers, heads, C_list, seeds, budgets_frac, n_draws, n
     return [r for chunk in out for r in chunk]
 
 
-def _add_fracs(recs):
+def _collapse_seeds(recs):
+    """Collapse the clustering-seed repetitions by MEDIAN within
+    (doc, layer, head, C, budget) (protocol §3.1: 'seed-level results enter as
+    medians, with ranges reported'). Returns one record per unit with the median
+    utilities, the seed range, and fraction-of-ceiling columns."""
+    groups = defaultdict(list)
     for r in recs:
-        c = r["U_none"]  # already asserted > 0 and finite
-        r["f_cluster"] = r["U_cluster"] / c
-        r["f_position"] = r["U_position"] / c
-        r["f_rand_cluster"] = r["U_rand_cluster"] / c
-        r["f_rand_position"] = r["U_rand_position"] / c
-    return recs
+        groups[(r["doc"], r["layer"], r["head"], r["C"], r["budget_frac"])].append(r)
+    out = []
+    for (doc, l, h, C, frac), rs in groups.items():
+        U_none = rs[0]["U_none"]  # seed-independent ceiling
+        def med(key):
+            return float(np.median([x[key] for x in rs]))
+        def rng(key):
+            vals = [x[key] for x in rs]
+            return [float(min(vals)), float(max(vals))]
+        rec = {"doc": doc, "layer": l, "head": h, "C": C, "budget_frac": frac,
+               "U_none": U_none,
+               "U_cluster": med("U_cluster"), "U_position": med("U_position"),
+               "U_rand_cluster": med("U_rand_cluster"), "U_rand_position": med("U_rand_position"),
+               "seed_range_U_cluster": rng("U_cluster")}
+        c = U_none
+        rec["f_cluster"] = rec["U_cluster"] / c
+        rec["f_position"] = rec["U_position"] / c
+        rec["f_rand_cluster"] = rec["U_rand_cluster"] / c
+        rec["f_rand_position"] = rec["U_rand_position"] / c
+        out.append(rec)
+    return out
+
+
+def _classify(ci):
+    if ci["ci_low"] > 0:
+        return "positive"
+    if ci["ci_high"] < 0:
+        return "negative"
+    return "indeterminate"
 
 
 def run_validation(cfg, recs, out_dir):
+    """recs are already seed-collapsed (one per doc,layer,head,C,budget)."""
     gamma = cfg["equivalence"]["gamma"]
     n_boot = cfg["equivalence"].get("bootstrap_replicates", 10000)
     bseed = cfg["equivalence"].get("bootstrap_seed", 0)
@@ -132,58 +161,50 @@ def run_validation(cfg, recs, out_dir):
     for frac in budgets:
         for C in C_list:
             sub = [r for r in recs if r["budget_frac"] == frac and r["C"] == C]
-            headroom_by_doc = defaultdict(list)
-            posgap_by_doc = defaultdict(list)
+            # THREE paired estimands, each a clustered-document bootstrap (reviewer #3)
+            hc_by_doc, hp_by_doc, gpc_by_doc = (defaultdict(list) for _ in range(3))
             for r in sub:
-                headroom_by_doc[r["doc"]].append(r["f_cluster"] - r["f_rand_cluster"])
-                posgap_by_doc[r["doc"]].append(r["f_position"] - r["f_cluster"])
-            # TWO separate clustered bootstraps (R5)
-            head_ci = _clustered_bootstrap_ci(headroom_by_doc, docs, n_boot, bseed)
-            pos_ci = _clustered_bootstrap_ci(posgap_by_doc, docs, n_boot, bseed + 1)
-            # 3-way classification from the headroom CI (R5)
-            if head_ci["ci_low"] > 0:
-                status = "positive_headroom"
-            elif head_ci["ci_high"] < 0:
-                status = "negative_headroom"
-            else:
-                status = "indeterminate_or_near_zero"
-            delta = gamma * head_ci["point"] if status == "positive_headroom" else None
+                hc_by_doc[r["doc"]].append(r["f_cluster"] - r["f_rand_cluster"])       # H_C
+                hp_by_doc[r["doc"]].append(r["f_position"] - r["f_rand_position"])      # H_P
+                gpc_by_doc[r["doc"]].append(r["f_position"] - r["f_cluster"])           # G_PC
+            H_C = _clustered_bootstrap_ci(hc_by_doc, docs, n_boot, bseed)
+            H_P = _clustered_bootstrap_ci(hp_by_doc, docs, n_boot, bseed + 1)
+            G_PC = _clustered_bootstrap_ci(gpc_by_doc, docs, n_boot, bseed + 2)
+            status = _classify(H_C)  # cluster headroom drives the equivalence-margin decision
+            delta = gamma * H_C["point"] if status == "positive" else None
             per_config[f"budget{frac}_C{C}"] = {
                 "budget_frac": frac, "C": C,
-                "headroom": head_ci, "position_gap": pos_ci,
-                "status": status, "gamma": gamma, "delta": delta,
-                "delta_exceeds_noise": bool(delta is not None and delta > noise_k * pos_ci["bootstrap_sd"]),
+                "H_C_cluster_vs_randcluster": {**H_C, "status": _classify(H_C)},
+                "H_P_position_vs_randposition": {**H_P, "status": _classify(H_P)},
+                "G_PC_position_vs_cluster": {**G_PC, "status": _classify(G_PC)},
+                "cluster_headroom_status": status, "gamma": gamma, "delta": delta,
+                "delta_exceeds_noise": bool(delta is not None and delta > noise_k * H_C["bootstrap_sd"]),
             }
 
-    all_positive = all(v["status"] == "positive_headroom" for v in per_config.values())
+    all_positive = all(v["cluster_headroom_status"] == "positive" for v in per_config.values())
     all_delta_noise = all(v["delta_exceeds_noise"] for v in per_config.values())
     delta_frozen = bool(all_positive and all_delta_noise)
-    overall_status = ("positive_headroom" if all_positive else
-                      "negative_headroom" if all(v["status"] == "negative_headroom" for v in per_config.values())
-                      else "mixed_or_indeterminate")
+    statuses = {v["cluster_headroom_status"] for v in per_config.values()}
+    overall = ("positive_cluster_headroom" if statuses == {"positive"} else
+               "negative_cluster_headroom" if statuses == {"negative"} else "mixed")
 
     record = {
-        "gate": "G1-delta-validation",
-        "protocol_version": "1.3",
-        "split": "validation",
+        "gate": "G1-delta-validation", "protocol_version": "1.3", "split": "validation",
         "validated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "importance_key": cfg["importance_key"],
-        "methodology": ("U normalized to per-unit no-grouping ceiling; mean over "
-                        "(doc,layer,head,seed); TWO clustered-document bootstraps "
-                        "(headroom=cluster-random, position_gap=position-cluster), "
-                        "percentile CIs; delta=gamma*headroom frozen only if headroom CI>0."),
-        "gamma": gamma, "n_validation_docs": len(docs),
-        "per_config": per_config,
-        # frozen-status schema (R6)
-        "validation_complete": True,
-        "delta_frozen": delta_frozen,
-        "status": overall_status,
+        "methodology": ("U normalized to per-unit no-grouping ceiling; clustering seeds "
+                        "COLLAPSED BY MEDIAN within (doc,layer,head,C,budget) with ranges; "
+                        "THREE clustered-document bootstraps with percentile CIs: "
+                        "H_C=cluster-randcluster, H_P=position-randposition, G_PC=position-cluster; "
+                        "delta=gamma*H_C frozen only if H_C CI>0. Per-question oracle averaged "
+                        "within document at capture time."),
+        "gamma": gamma, "n_validation_docs": len(docs), "per_config": per_config,
+        "validation_complete": True, "delta_frozen": delta_frozen, "status": overall,
         "eval_authorized": delta_frozen,
-        "config_hash": sha256_json(cfg), "git_commit": _git_commit(),
-        "capture_run": cfg["capture_run"],
+        "config_hash": sha256_json(cfg), "git_commit": _git_commit(), "capture_run": cfg["capture_run"],
     }
     json.dump(record, open(os.path.join(out_dir, "g1_delta_validation.json"), "w"), indent=2)
-    with open(os.path.join(out_dir, "validation_utilities.jsonl"), "w") as f:
+    with open(os.path.join(out_dir, "validation_utilities_seedcollapsed.jsonl"), "w") as f:
         for r in recs:
             f.write(json.dumps(r) + "\n")
     return record
@@ -221,15 +242,16 @@ def run(config_path: str) -> dict:
                            cfg["clustering"]["cluster_counts"], cfg["clustering"]["seeds"],
                            cfg["budgets_frac"], cfg["random_draws"], cfg.get("n_jobs", 20),
                            importance_key)
-    recs = _add_fracs(recs)
+    recs = _collapse_seeds(recs)   # seed-median collapse (protocol §3.1)
 
     if mode == "validation":
         record = run_validation(cfg, recs, out_dir)
         print(f"G1 δ-validation -> {out_dir}/g1_delta_validation.json  (importance={importance_key})")
         for k, v in record["per_config"].items():
-            hc = v["headroom"]
-            print(f"  {k}: headroom={hc['point']:+.4f} CI[{hc['ci_low']:+.4f},{hc['ci_high']:+.4f}] "
-                  f"status={v['status']} delta={v['delta']}")
+            hc, hp, g = v["H_C_cluster_vs_randcluster"], v["H_P_position_vs_randposition"], v["G_PC_position_vs_cluster"]
+            print(f"  {k}: H_C={hc['point']:+.4f}[{hc['ci_low']:+.4f},{hc['ci_high']:+.4f}]({hc['status']}) "
+                  f"H_P={hp['point']:+.4f}[{hp['ci_low']:+.4f},{hp['ci_high']:+.4f}]({hp['status']}) "
+                  f"G_PC={g['point']:+.4f}[{g['ci_low']:+.4f},{g['ci_high']:+.4f}]({g['status']})")
         print(f"  delta_frozen={record['delta_frozen']} status={record['status']} "
               f"eval_authorized={record['eval_authorized']}")
         return record

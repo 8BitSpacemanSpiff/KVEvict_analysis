@@ -67,7 +67,7 @@ def _cfg():
 def test_positive_headroom_freezes_delta(tmp_path):
     rec = run_validation(_cfg(), _synthetic_recs(+1), str(tmp_path))
     v = rec["per_config"]["budget0.25_C16"]
-    assert v["status"] == "positive_headroom"
+    assert v["cluster_headroom_status"] == "positive"
     assert rec["delta_frozen"] is True and rec["eval_authorized"] is True
     assert v["delta"] is not None and v["delta"] > 0
 
@@ -75,6 +75,9 @@ def test_positive_headroom_freezes_delta(tmp_path):
 def test_negative_headroom_never_freezes_delta(tmp_path):
     rec = run_validation(_cfg(), _synthetic_recs(-1), str(tmp_path))
     v = rec["per_config"]["budget0.25_C16"]
-    assert v["status"] == "negative_headroom"
+    assert v["cluster_headroom_status"] == "negative"
     assert rec["delta_frozen"] is False and rec["eval_authorized"] is False
     assert v["delta"] is None
+    # three estimands are all present
+    for key in ("H_C_cluster_vs_randcluster", "H_P_position_vs_randposition", "G_PC_position_vs_cluster"):
+        assert key in v and "ci_low" in v[key] and "status" in v[key]
