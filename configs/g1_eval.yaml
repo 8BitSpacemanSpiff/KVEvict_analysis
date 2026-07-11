@@ -1,0 +1,27 @@
+# G1 evaluation config (protocol §3.5). REFUSES to run unless the referenced
+# validation record froze delta (delta_frozen=true) or a signed amendment
+# authorizes a confirmatory test. Scores the EVAL split only.
+experiment: g1_eval
+protocol_version: "1.3"
+mode: eval
+
+capture_run: results/g1_capture/PLACEHOLDER
+importance_key: oracle_sum
+
+eval_requires:
+  frozen_validation: results/g1_validation/PLACEHOLDER/g1_delta_validation.json
+  amendment_authorization: null   # set to a signed amendment id to override a non-frozen delta
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+
+clustering:
+  cluster_counts: [8, 16, 32]
+  seeds: [101, 202, 303]
+
+budgets_frac: [0.25, 0.125]
+random_draws: 20
+
+n_jobs: 24
+output_dir: results/g1_eval
