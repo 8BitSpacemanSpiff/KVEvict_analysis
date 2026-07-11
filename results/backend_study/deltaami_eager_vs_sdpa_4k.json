@@ -1,0 +1,172 @@
+{
+  "doc": "enc_4k_01",
+  "seq": 4096,
+  "C": 16,
+  "seed": 101,
+  "rows": [
+    {
+      "layer": 2,
+      "head": 0,
+      "dAMI_eager": 0.13533564601557543,
+      "dAMI_sdpa": 0.15013941109006906,
+      "abs_diff": 0.01480376507449363,
+      "sign_agree": true
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "dAMI_eager": 0.12643616904690916,
+      "dAMI_sdpa": 0.13360103468012713,
+      "abs_diff": 0.0071648656332179705,
+      "sign_agree": true
+    },
+    {
+      "layer": 2,
+      "head": 4,
+      "dAMI_eager": 0.7322471468598989,
+      "dAMI_sdpa": 0.7285856361891263,
+      "abs_diff": 0.003661510670772583,
+      "sign_agree": true
+    },
+    {
+      "layer": 2,
+      "head": 6,
+      "dAMI_eager": 0.2236870811483555,
+      "dAMI_sdpa": 0.17160735452842024,
+      "abs_diff": 0.05207972661993526,
+      "sign_agree": true
+    },
+    {
+      "layer": 8,
+      "head": 0,
+      "dAMI_eager": 0.6920668230629334,
+      "dAMI_sdpa": 0.6880510816675476,
+      "abs_diff": 0.004015741395385852,
+      "sign_agree": true
+    },
+    {
+      "layer": 8,
+      "head": 2,
+      "dAMI_eager": 0.2885917733280919,
+      "dAMI_sdpa": 0.36652218229356315,
+      "abs_diff": 0.07793040896547127,
+      "sign_agree": true
+    },
+    {
+      "layer": 8,
+      "head": 4,
+      "dAMI_eager": 0.7523788080442989,
+      "dAMI_sdpa": 0.7846940832473052,
+      "abs_diff": 0.032315275203006255,
+      "sign_agree": true
+    },
+    {
+      "layer": 8,
+      "head": 6,
+      "dAMI_eager": 0.6575493722866503,
+      "dAMI_sdpa": 0.6736597588031694,
+      "abs_diff": 0.016110386516519082,
+      "sign_agree": true
+    },
+    {
+      "layer": 15,
+      "head": 0,
+      "dAMI_eager": 0.6041345644257784,
+      "dAMI_sdpa": 0.5824241715093504,
+      "abs_diff": 0.021710392916427956,
+      "sign_agree": true
+    },
+    {
+      "layer": 15,
+      "head": 2,
+      "dAMI_eager": 0.5523503701366294,
+      "dAMI_sdpa": 0.5488549246778058,
+      "abs_diff": 0.0034954454588235206,
+      "sign_agree": true
+    },
+    {
+      "layer": 15,
+      "head": 4,
+      "dAMI_eager": 0.6795856187441923,
+      "dAMI_sdpa": 0.6519234320029317,
+      "abs_diff": 0.02766218674126064,
+      "sign_agree": true
+    },
+    {
+      "layer": 15,
+      "head": 6,
+      "dAMI_eager": 0.5477302401166502,
+      "dAMI_sdpa": 0.5374584129760026,
+      "abs_diff": 0.01027182714064756,
+      "sign_agree": true
+    },
+    {
+      "layer": 22,
+      "head": 0,
+      "dAMI_eager": 0.6619120220439348,
+      "dAMI_sdpa": 0.6487018591103201,
+      "abs_diff": 0.013210162933614766,
+      "sign_agree": true
+    },
+    {
+      "layer": 22,
+      "head": 2,
+      "dAMI_eager": 0.5824893889227867,
+      "dAMI_sdpa": 0.5822410190005016,
+      "abs_diff": 0.00024836992228505217,
+      "sign_agree": true
+    },
+    {
+      "layer": 22,
+      "head": 4,
+      "dAMI_eager": 0.5708850695509676,
+      "dAMI_sdpa": 0.6550910183932025,
+      "abs_diff": 0.08420594884223487,
+      "sign_agree": true
+    },
+    {
+      "layer": 22,
+      "head": 6,
+      "dAMI_eager": 0.666777564919608,
+      "dAMI_sdpa": 0.6259921705222348,
+      "abs_diff": 0.040785394397373276,
+      "sign_agree": true
+    },
+    {
+      "layer": 29,
+      "head": 0,
+      "dAMI_eager": 0.7494967959374558,
+      "dAMI_sdpa": 0.7682362619570451,
+      "abs_diff": 0.018739466019589313,
+      "sign_agree": true
+    },
+    {
+      "layer": 29,
+      "head": 2,
+      "dAMI_eager": 0.47901976930045304,
+      "dAMI_sdpa": 0.5283273705827802,
+      "abs_diff": 0.049307601282327196,
+      "sign_agree": true
+    },
+    {
+      "layer": 29,
+      "head": 4,
+      "dAMI_eager": 0.7342403328564072,
+      "dAMI_sdpa": 0.8065946367098046,
+      "abs_diff": 0.07235430385339736,
+      "sign_agree": true
+    },
+    {
+      "layer": 29,
+      "head": 6,
+      "dAMI_eager": -0.03608080696223777,
+      "dAMI_sdpa": -0.03332169373125177,
+      "abs_diff": 0.0027591132309860017,
+      "sign_agree": true
+    }
+  ],
+  "mean_abs_diff": 0.027641594640888473,
+  "max_abs_diff": 0.08420594884223487,
+  "p1_sign_agree": 20,
+  "n_pairs": 20
+}
