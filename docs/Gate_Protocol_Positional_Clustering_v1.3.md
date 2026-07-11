@@ -1,6 +1,6 @@
 # Gate Protocol: Positional Structure in Key-Space Clustering for KV-Cache Eviction
 
-**Status:** DRAFT v1.3 — becomes FROZEN upon capture of the first key tensor. (v1.1: P1/P3 thresholds ≥14/20; prediction baselines; δ as practical equivalence. v1.2: per-pair median reduction; clustered document bootstrap; all-C/all-seed G1; occupancy-specific random controls. v1.3: synthetic interventions restricted to changes in relative rotary geometry; global-offset invariance added as a negative control; P3 tests reproduction within real-positive pairs; P4 replaced by layer-coverage; held-out position prediction and bootstrap recomputation clarified.)
+**Status:** FROZEN v1.3 — frozen 2026-07-11 (researcher GO after F1). This document and the pre-freeze clarifications in the Amendment Log (§10) are now immutable; the accompanying document manifest, T3 spec, and environment are pinned. (v1.1: P1/P3 thresholds ≥14/20; prediction baselines; δ as practical equivalence. v1.2: per-pair median reduction; clustered document bootstrap; all-C/all-seed G1; occupancy-specific random controls. v1.3: synthetic interventions restricted to changes in relative rotary geometry; global-offset invariance added as a negative control; P3 tests reproduction within real-positive pairs; P4 replaced by layer-coverage; held-out position prediction and bootstrap recomputation clarified.)
 **Freeze policy:** Once frozen, this document is immutable. Any change requires an entry in the Amendment Log (§10) stating what changed, why, and whether any already-collected data is affected. Amendments made after seeing results must be labeled post-hoc in any eventual writeup.
 
 ---
@@ -248,6 +248,12 @@ G0 (geometry gate, ~weekend)
 
 ## 10. Amendment Log
 
+All entries below are **pre-freeze clarifications** — decided and applied before
+any G0 key tensor was captured, so no already-collected data is affected. Not
+post-hoc.
+
 | Date | Section | Change | Reason | Data affected? |
 |------|---------|--------|--------|----------------|
-| —    | —       | —      | —      | —              |
+| 2026-07-11 | §9.1 / handoff §9.1 | T3 acceptance made dtype-aware (see `docs/SPEC_T3_rope_reconstruction.md`): removed fixed BF16 abs threshold (5e-3); Gate A = FP32 `assert_close(atol=5e-6, rtol=1e-5)`; Gate B = native-BF16 cosine ≥ 0.99999 (abs informational); Gate C = capture/execute BF16, cast FP32 for analysis. | Transformers 4.53.0 casts cos/sin to activation dtype; a fixed FP32-scale abs residual is inappropriate for native BF16 output. Approved by researcher. | None (pre-freeze) |
+| 2026-07-11 | §2.1 capture / handoff §7 | Attention backend frozen to `attn_implementation="eager"` for all scientific captures (G0/G1/decomposition/relocation). 16k stratum uses a query-chunked eager implementation that is bit-identical to full eager (validated). | eager OOMs on 16k under full-matrix softmax; captured keys are backend-dependent past layer 0, so one backend must be pinned. Approved by researcher (`docs/REVIEW_G0_backend_decision.md`). | None (pre-freeze) |
+| 2026-07-11 | §2.5 diagnostic | Fixed-centroid reassignment uses Euclidean nearest-centroid (matches sklearn KMeans), making the global-offset ARI=1 self-test provably exact. | Implementation correctness; cosine-to-renormalized-centroid disagreed with KMeans assignment. | None (pre-freeze) |

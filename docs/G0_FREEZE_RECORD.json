@@ -1,0 +1,24 @@
+{
+  "freeze": "g0-protocol-freeze-v1.3",
+  "frozen_at": "2026-07-11",
+  "protocol_status": "FROZEN v1.3",
+  "git_commit_at_freeze_prep": "285be283d86c958368b29f96e87d2983be054dda",
+  "lukv_commit": "ea6d7fa37bc461694d1a62aee8be25cdb86fe882",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "attn_implementation": "eager",
+  "attn_note": "query-chunked eager (bit-identical to full eager) for 16k stratum",
+  "capture_dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "hashes": {
+    "protocol_v1.3_sha256": "9d73ef7fd9b3f2890d827940e236019d6d6436f8f91e90e3fb7a2ee174a316b0",
+    "handoff_sha256": "6488f826260e4d921d3eb04ef31832fc879a33ba186bcc8ddd8fe7afefec6aa4",
+    "T3_spec_sha256": "5664bb4cb0c2105f21beb4669c8e63a4bc5b9fac5aa21f478f42369c20d0daf8",
+    "g0_document_manifest_sha256": "8064f472b43b38ed01baf9f19eb6b8f3f17493a28f42040e77352a076565250e",
+    "g0_capture_config_sha256": "9d74d2687428fd2dc3a1c7b92dab5affa445ac459133ba0099450727af2faa92",
+    "e0_report_sha256_file": "fdfe30443d23ceb3946f82d9a637fa653911a1b307fea4a77e6a838b0b5ab368",
+    "e0_report_internal_hash": "987d5b43138adbaf7841b3f460efbf3245a61e7afc2b5602b89c2b60c6fd5eaa",
+    "e0_all_passed": true
+  }
+}
