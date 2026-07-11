@@ -1,0 +1,139 @@
+{
+  "gate": "G1-delta-validation",
+  "protocol_version": "1.3",
+  "split": "validation",
+  "validated_at": "2026-07-11T18:17:57Z",
+  "importance_key": "oracle_sum",
+  "methodology": "U normalized to per-unit no-grouping ceiling; mean over (doc,layer,head,seed); TWO clustered-document bootstraps (headroom=cluster-random, position_gap=position-cluster), percentile CIs; delta=gamma*headroom frozen only if headroom CI>0.",
+  "gamma": 0.2,
+  "n_validation_docs": 8,
+  "per_config": {
+    "budget0.125_C8": {
+      "budget_frac": 0.125,
+      "C": 8,
+      "headroom": {
+        "point": -0.03715252896799203,
+        "ci_low": -0.052267754108885935,
+        "ci_high": -0.02322032920037352,
+        "bootstrap_sd": 0.007457769884517732
+      },
+      "position_gap": {
+        "point": 0.025865815362153984,
+        "ci_low": 0.013438670500525347,
+        "ci_high": 0.03964718063776715,
+        "bootstrap_sd": 0.006708399413594255
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C16": {
+      "budget_frac": 0.125,
+      "C": 16,
+      "headroom": {
+        "point": -0.04969982299548622,
+        "ci_low": -0.0655672680892572,
+        "ci_high": -0.03389603747701457,
+        "bootstrap_sd": 0.008146185670325464
+      },
+      "position_gap": {
+        "point": 0.0349106829874915,
+        "ci_low": 0.02158660733282584,
+        "ci_high": 0.04862537177209562,
+        "bootstrap_sd": 0.00689400880233825
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C32": {
+      "budget_frac": 0.125,
+      "C": 32,
+      "headroom": {
+        "point": -0.05705501686542656,
+        "ci_low": -0.07378400270124008,
+        "ci_high": -0.04045008157953025,
+        "bootstrap_sd": 0.008543990004124608
+      },
+      "position_gap": {
+        "point": 0.03710058287244393,
+        "ci_low": 0.024027868022301727,
+        "ci_high": 0.050657347052823876,
+        "bootstrap_sd": 0.0067595520916549625
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C8": {
+      "budget_frac": 0.25,
+      "C": 8,
+      "headroom": {
+        "point": -0.02680878787784261,
+        "ci_low": -0.0389644579694161,
+        "ci_high": -0.015755457135083514,
+        "bootstrap_sd": 0.005965268009650898
+      },
+      "position_gap": {
+        "point": 0.0183665475241253,
+        "ci_low": 0.008410860899489206,
+        "ci_high": 0.02964121194146479,
+        "bootstrap_sd": 0.005445710549261536
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C16": {
+      "budget_frac": 0.25,
+      "C": 16,
+      "headroom": {
+        "point": -0.03609776298382998,
+        "ci_low": -0.049367612278905175,
+        "ci_high": -0.022978211753286775,
+        "bootstrap_sd": 0.006770108803554261
+      },
+      "position_gap": {
+        "point": 0.02540723525995284,
+        "ci_low": 0.014192392898388952,
+        "ci_high": 0.03742674449433392,
+        "bootstrap_sd": 0.005907610078115791
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C32": {
+      "budget_frac": 0.25,
+      "C": 32,
+      "headroom": {
+        "point": -0.04189719934245577,
+        "ci_low": -0.0560576281672801,
+        "ci_high": -0.027722536134230757,
+        "bootstrap_sd": 0.0072549800674193785
+      },
+      "position_gap": {
+        "point": 0.027485363641595838,
+        "ci_low": 0.016285785690916602,
+        "ci_high": 0.03943700550440123,
+        "bootstrap_sd": 0.005901913888880133
+      },
+      "status": "negative_headroom",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    }
+  },
+  "validation_complete": true,
+  "delta_frozen": false,
+  "status": "negative_headroom",
+  "eval_authorized": false,
+  "config_hash": "86823645100f80437eebc1d6ca431076651de468872c6488c2e2fadc2d2b3cbc",
+  "git_commit": "00727e876e50884e74a97a931baf721c385c36e7",
+  "capture_run": "results/g1_capture/20260711T181514Z"
+}
