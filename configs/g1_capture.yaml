@@ -14,9 +14,13 @@ capture:
   attn_chunk_size: 2048
 
 oracle:
-  epsilon: 2.0e-2                  # matches lu_ea = ExpectedAttentionPress(epsilon=2e-2)
+  # TRUE LU-KV Eq.4 oracle: max_{k>j} A[k,j] * ||v_j W_O^(h)||
+  query_chunk: 2048               # query-chunked future-attention (16k memory)
+  future_window: null             # null = all remaining-prefill queries (k>j)
+  # deployable Expected-Attention heuristic arm (NOT the oracle)
+  expected_attention_epsilon: 2.0e-2   # matches lu_ea inner press
 
 data:
   manifest: data_manifests/g1_holdout_v1.json
 
-output_dir: results/g1_oracle
+output_dir: results/g1_capture
