@@ -35,6 +35,6 @@
   "text_sha256": "ac5ab19b8f2d3c10cb97c4e45382ae8c11b53d04105b0fc0ee20cd7465e7ec9d",
   "token_ids_sha256": "3f637a7f423ac713f8c59083b39d5de7b4625a7acddf116be95066152041a992",
   "tensor_sha256": "91cd9f216449afc0e58bc80e9bed78c869c0b61317f3695e0784bd76712459d9",
-  "git_commit": "e9debba6fbdba9d217e50e98cca0fc6455ea6512",
-  "config_hash": "d66418bf0dabc8a989e380047afbcb3091429c7a1f9adb181c2c60e7f4d555ba"
+  "git_commit": "3f1b25bb4e112be94446ce1af2415a492b6708aa",
+  "config_hash": "d2ca74e293f9202a72a618e7df04501b454bd200e0c6e5dc5642b0ffe081fa08"
 }

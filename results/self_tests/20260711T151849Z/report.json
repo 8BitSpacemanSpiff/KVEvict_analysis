@@ -1,0 +1,358 @@
+{
+  "run_id": "20260711T151849Z",
+  "e0_partial": true,
+  "note": "E0 (T1-T11). Only T12 (leakage separation) deferred to a later milestone (needs oracle/selector).",
+  "protocol_version": "1.3",
+  "frozen": false,
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_is_scientific_target": true,
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "seq_len": 768,
+  "git_commit": "3f1b25bb4e112be94446ce1af2415a492b6708aa",
+  "config_hash": "d2ca74e293f9202a72a618e7df04501b454bd200e0c6e5dc5642b0ffe081fa08",
+  "tests": [
+    {
+      "test": "E0-T1_shapes",
+      "passed": true,
+      "detail": {
+        "expected": [
+          1,
+          8,
+          768,
+          128
+        ],
+        "num_key_value_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "test": "E0-T2_position_ids",
+      "passed": true,
+      "detail": {
+        "first5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seq": 768
+      }
+    },
+    {
+      "test": "E0-T3_rope_reconstruction",
+      "passed": true,
+      "detail": {
+        "rule": "FROZEN (docs/SPEC_T3_rope_reconstruction.md)",
+        "gate_A_fp32_correctness": {
+          "passed": true,
+          "atol": 5e-06,
+          "rtol": 1e-05,
+          "n_pairs": 20,
+          "worst_case_max_abs": 1.9073486328125e-06,
+          "worst_case_mean_abs": 1.4873339848620048e-08,
+          "minimum_cosine_similarity": 1.0
+        },
+        "gate_B_bf16_fidelity": {
+          "passed": true,
+          "minimum_cosine_similarity": 1.0,
+          "min_cosine_required": 0.99999,
+          "max_abs_informational": 0.0,
+          "mean_abs_informational": 0.0
+        },
+        "per_pair": [
+          {
+            "layer": 2,
+            "head": 0,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.586614750692661e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 2,
+            "head": 2,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.681159034205848e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 2,
+            "head": 4,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 4.76837158203125e-07,
+            "fp32_mean_abs": 1.532080950994441e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 2,
+            "head": 6,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.3744152482786376e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 8,
+            "head": 0,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.7920966044471243e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 8,
+            "head": 2,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 1.9073486328125e-06,
+            "fp32_mean_abs": 1.539424054897154e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 8,
+            "head": 4,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.6111480150016178e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 8,
+            "head": 6,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.6020148763118414e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 15,
+            "head": 0,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.6432629479368188e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 15,
+            "head": 2,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.4544530024807045e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 15,
+            "head": 4,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.1538752175965783e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 15,
+            "head": 6,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.2897082513063651e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 22,
+            "head": 0,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.1921556186678117e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 22,
+            "head": 2,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.421643514021298e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 22,
+            "head": 4,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.5599779246144863e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 22,
+            "head": 6,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 1.9073486328125e-06,
+            "fp32_mean_abs": 1.3889246197607008e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 29,
+            "head": 0,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 1.9073486328125e-06,
+            "fp32_mean_abs": 1.4562292705022628e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 29,
+            "head": 2,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.3231127304891288e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 29,
+            "head": 4,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 9.5367431640625e-07,
+            "fp32_mean_abs": 1.318521114512805e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          },
+          {
+            "layer": 29,
+            "head": 6,
+            "bf16_max_abs": 0.0,
+            "bf16_mean_abs": 0.0,
+            "bf16_cos": 1.0,
+            "fp32_max_abs": 1.9073486328125e-06,
+            "fp32_mean_abs": 1.825861950521812e-08,
+            "fp32_cos": 1.0,
+            "fp32_assert_close_pass": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "E0-T4_serialization",
+      "passed": true,
+      "detail": {
+        "tensor": "layer_02/head_00/pre_rope"
+      }
+    },
+    {
+      "test": "E0-T5_determinism",
+      "passed": true,
+      "detail": {
+        "labels_equal": true,
+        "hash_equal": true,
+        "converged": true
+      }
+    },
+    {
+      "test": "E0-T6_global_offset_cosine",
+      "passed": true,
+      "detail": {
+        "max_pairwise_cosine_diff": 3.4316064110306854e-06
+      }
+    },
+    {
+      "test": "E0-T7_global_offset_ari",
+      "passed": true,
+      "detail": {
+        "ari": 1.0
+      }
+    },
+    {
+      "test": "E0-T8_global_offset_ami",
+      "passed": true,
+      "detail": {
+        "ami_orig": 0.42070460070253757,
+        "ami_offset": 0.42070460070253757,
+        "ami_diff": 0.0
+      }
+    },
+    {
+      "test": "E0-T9_permutation",
+      "passed": true,
+      "detail": {
+        "geometry_changed": true,
+        "multiset_preserved": true,
+        "permutation_sha256": "e3a33fde3fb83e46",
+        "reproducible": true
+      }
+    },
+    {
+      "test": "E0-T10_scaling",
+      "passed": true,
+      "detail": {
+        "geometry_changed": true,
+        "positions_correct": true,
+        "max_scaled_position": 1534,
+        "max_position_embeddings": 131072
+      }
+    },
+    {
+      "test": "E0-T11_gqa_mapping",
+      "passed": true,
+      "detail": {
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "query_heads_per_kv": 4
+      }
+    }
+  ],
+  "all_passed": true,
+  "report_hash": "987d5b43138adbaf7841b3f460efbf3245a61e7afc2b5602b89c2b60c6fd5eaa"
+}

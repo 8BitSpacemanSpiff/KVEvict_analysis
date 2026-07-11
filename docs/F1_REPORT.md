@@ -75,8 +75,8 @@ kv-heads {0,2,4,6}:
 |------|--------|-----------|
 | E0-T1 shapes / native KV heads | PASS | `[1, 8, 768, 128]` |
 | E0-T2 position IDs | PASS | contiguous 0…767 |
-| E0-T3 RoPE reconstruction (fp32 gate) | PASS | max_abs `1.9e-6`, cos `1.0` (llama3 scaling) |
-| E0-T3 bf16 storage residual (informational) | recorded | cos `0.9999979`, within bf16 ulp |
+| E0-T3 RoPE reconstruction — Gate A (FP32 correctness) | PASS | **worst-case max_abs `1.9073e-6`** across all 20 pairs, min cos `1.0` (assert_close atol 5e-6/rtol 1e-5; llama3 scaling) |
+| E0-T3 — Gate B (native BF16 fidelity) | PASS | min cos `1.0`; BF16 path reproduces model bit-for-bit (max_abs `0.0`) |
 | E0-T4 serialization round-trip | PASS | exact tensor equality |
 | E0-T5 determinism | PASS | identical labels + hash |
 | E0-T6 global-offset cosine invariance | PASS | max Δcos `< 1e-4` |
@@ -103,38 +103,54 @@ In transformers 4.53.0 `LlamaAttention.forward`, keys pass through exactly one
 Capture taps this one function (context-managed monkeypatch, restored on exit);
 no model numerics are modified. Llama has no k-norm.
 
-## Decisions needed before freeze (do not proceed without these)
+## Decisions (both resolved)
 
 1. ~~**HF access to the gated scientific target.**~~ **RESOLVED.** Token provided
    (account `PseudoHunt`, access granted). Untouched KeyDiff smoke and the full
-   E0 suite (T1–T11) now pass on `meta-llama/Llama-3.1-8B-Instruct`
+   E0 suite (T1–T11) pass on `meta-llama/Llama-3.1-8B-Instruct`
    (rev `0e9e39f2`); the llama3 rope-scaling path reconstructs exactly
-   (fp32 max_abs `1.9e-6`, cos `1.0`). Token stored only in gitignored `.hf_token`.
-2. **T3 dtype-aware tolerance (handoff §9.1, §9 open item).** *(still open)* The suggested bf16
-   abs criteria (max_abs 5e-3) are unmeetable: the model computes post-RoPE in
-   bf16, so the stored reference carries a bf16-ulp floor (~2⁻⁸·|key| ≈ 0.04–0.13
-   max-abs) while direction stays cos ≥ 0.99999. Adopted design: **gate T3 on an
-   fp32 correctness check** (proves the RoPE math exact: max_abs 9.5e-7) and
-   record the bf16 storage residual as an informational dtype-aware metric with a
-   cosine gate. This is stricter on correctness, not a loosening — **please
-   confirm** so it can be recorded as the frozen T3 acceptance rule.
+   (worst-case FP32 max_abs `1.9073e-6`, cos `1.0`). Token stored only in
+   gitignored `.hf_token`.
+2. ~~**T3 dtype-aware tolerance.**~~ **APPROVED & FROZEN** — see
+   `docs/SPEC_T3_rope_reconstruction.md`. The fixed BF16 absolute threshold is
+   removed. Gate A (FP32 correctness): `torch.testing.assert_close(atol=5e-6,
+   rtol=1e-5)` per tensor — passes with worst-case max_abs `1.9073e-6`. Gate B
+   (native BF16 fidelity): min cosine ≥ 0.99999 — passes at `1.0` (BF16 path
+   reproduces the model bit-for-bit). Gate C: capture/execute in BF16, cast to
+   FP32 before normalization/clustering/AMI.
+
+## Deferred (not blockers for G0)
+
+- **T12 leakage separation:** `DEFERRED — mandatory precondition for G1, not
+  G0.` G0 has no oracle-derived ranking, no selector, and no future-attention
+  labels, so leakage separation cannot apply until the oracle/selector lands.
+- **Torch 2.11 / CUDA 13.0 stack parity:** not a blocker for G0 (all G0
+  conditions run in the same pinned environment and compare representations
+  produced within it). It remains a risk for reproducing published LU-KV
+  numbers. Before G1 / downstream baselines, run either a small parity check
+  against LU-KV's originally tested stack or an official-table reproduction
+  under the current stack. Do **not** claim reproduction equivalence from the
+  smoke test alone.
 
 ## Environment note
 
 `transformers` was pinned to **4.53.0** in an isolated venv (base env had 5.7.0,
-whose Llama attention is rewritten). System `torch 2.11.0+cu130` reused; not the
-version LU-KV was originally tested against — flagged as a risk to re-verify once
-the gated model runs (handoff §20: CUDA/PyTorch stack).
+whose Llama attention is rewritten). System `torch 2.11.0+cu130` reused (see the
+parity caveat above).
 
-## Next proposed task
+## Go/no-go
 
-Real-target smoke + E0 (T1–T11) are green. Remaining before frozen G0, **each
-requiring explicit researcher approval** (handoff §19, §21):
-1. Confirm decision (2) — the dtype-aware T3 acceptance rule — so it can be frozen.
-2. Fix the exact G0 document set (§9 open item): ≥20 natural documents, ≥2 domains,
-   ~4k & ~16k length strata, IDs committed to a data manifest.
-3. Add T12 leakage-separation self-test once the oracle/selector interface lands.
-4. Re-verify the torch 2.11/cu130 vs upstream-tested stack on the real model
-   (no anomalies seen so far).
-Then, on approval, flip protocol status to FROZEN and run the one-and-only G0
-capture. **Do not proceed to frozen G0 capture without that approval.**
+**GO for G0** (researcher, post-F1) after: T3 rule committed, canonical F1 report
+reissued, G0 document manifest committed, full hashes recorded, protocol flipped
+to FROZEN, and the annotated freeze tag `g0-protocol-freeze-v1.3` created. No
+further architecture/methodology review required before the first capture.
+
+Remaining execution steps (in progress):
+1. ✅ Commit approved T3 wording to the spec (`docs/SPEC_T3_rope_reconstruction.md`).
+2. ✅ Reissue this canonical F1 report with the single worst-case FP32 number.
+3. Commit the exact G0 document manifest (ID+source, domain, 4K/16K stratum,
+   post-tokenization token count, file SHA-256, dev-prompt exclusion).
+4. Record full (unabbreviated) commit and artifact hashes in machine-readable JSON.
+5. Flip protocol status to FROZEN.
+6. Create annotated tag `g0-protocol-freeze-v1.3`.
+7. Run the one frozen G0 capture.

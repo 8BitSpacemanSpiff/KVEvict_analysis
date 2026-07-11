@@ -124,48 +124,76 @@ def run(config_path: str) -> dict:
     pos_ok = np.array_equal(pos_saved, positions)
     add("E0-T2_position_ids", pos_ok, {"first5": pos_saved[:5].tolist(), "seq": seq})
 
-    # ---- E0-T3 RoPE reconstruction ----
+    # ---- E0-T3 RoPE reconstruction (FROZEN rule: docs/SPEC_T3_rope_reconstruction.md) ----
     tol = cfg["rope_reconstruction_tolerance"]
     pos_t = torch.arange(seq, dtype=torch.float32)
+    per_pair: dict[tuple[int, int], dict] = {}
 
-    def _recon_stats(pre_caps, post_caps):
-        max_abs, sum_abs, min_cos, npairs, key_absmax = 0.0, 0.0, 1.0, 0, 0.0
-        for l in layers:
-            pre = pre_caps[l]["pre"][0].to(torch.float32)
-            post = post_caps[l]["post"][0].to(torch.float32)
-            for h in heads:
-                recon = apply_rope(pre[h], pos_t, rc)
-                diff = (recon - post[h]).abs()
-                max_abs = max(max_abs, float(diff.max()))
-                sum_abs += float(diff.mean())
-                cos = torch.nn.functional.cosine_similarity(recon, post[h], dim=-1)
-                min_cos = min(min_cos, float(cos.mean()))
-                key_absmax = max(key_absmax, float(pre[h].abs().max()))
-                npairs += 1
-        return {"max_abs_error": max_abs, "mean_abs_error": sum_abs / npairs,
-                "min_mean_cosine": min_cos, "key_absmax": key_absmax}
+    # Gate B — native BF16 fidelity: reconstruct through the model's BF16 path.
+    bf16_min_cos = 1.0
+    for l in layers:
+        pre_bf16 = caps[l]["pre"][0]     # bf16 native
+        post_bf16 = caps[l]["post"][0]   # bf16 native
+        for h in heads:
+            recon_bf16 = apply_rope(pre_bf16[h], pos_t, rc)  # apply_rope casts cos/sin to bf16
+            rf = recon_bf16.to(torch.float32)
+            pf = post_bf16[h].to(torch.float32)
+            d = (rf - pf).abs()
+            cos = float(torch.nn.functional.cosine_similarity(rf, pf, dim=-1).mean())
+            bf16_min_cos = min(bf16_min_cos, cos)
+            per_pair[(l, h)] = {"layer": l, "head": h, "bf16_max_abs": float(d.max()),
+                                "bf16_mean_abs": float(d.mean()), "bf16_cos": cos}
+    bf16_ok = bf16_min_cos >= tol["bf16_fidelity"]["min_cosine_similarity"]
 
-    # bf16 storage-path residual (from the primary bf16 capture) — informational
-    bf16 = _recon_stats(caps, caps)
-    ulp_bound = tol["bf16_storage"]["max_abs_rel_ulp_multiple"] * (2 ** -8) * bf16["key_absmax"]
-    bf16_ok = (bf16["min_mean_cosine"] >= tol["bf16_storage"]["min_mean_cosine_similarity"]
-               and bf16["max_abs_error"] <= ulp_bound)
-
-    # fp32 math-correctness (PRIMARY gate): reconstruct from an fp32 model copy
+    # Gate A — FP32 correctness oracle: reconstruct from an FP32 model copy and
+    # torch.testing.assert_close(atol, rtol) per tensor.
+    atol = float(tol["fp32_correctness"]["atol"])
+    rtol = float(tol["fp32_correctness"]["rtol"])
     fp32_model, _ = load_model_and_tokenizer(cfg["model"]["id"], dtype=torch.float32, device=device)
     with capture_keys_ctx(fp32_model, layers) as fcaps:
         fp32_model(input_ids=torch.tensor([saved["token_ids"].tolist()], device=device),
                    position_ids=torch.arange(seq, device=device).unsqueeze(0), use_cache=False)
-    fp32 = _recon_stats(fcaps, fcaps)
     del fp32_model
     torch.cuda.empty_cache()
-    ftol = tol["fp32"]
-    t3_ok = (fp32["max_abs_error"] <= ftol["max_abs_error"]
-             and fp32["mean_abs_error"] <= ftol["mean_abs_error"]
-             and fp32["min_mean_cosine"] >= ftol["min_mean_cosine_similarity"])
-    add("E0-T3_rope_reconstruction", t3_ok,
-        {"fp32_gate": fp32, "fp32_tol": ftol,
-         "bf16_storage_informational": {**bf16, "abs_ulp_bound": ulp_bound, "passed": bf16_ok}})
+
+    fp32_ok = True
+    fp32_worst_max_abs, fp32_sum_abs, fp32_min_cos, npairs = 0.0, 0.0, 1.0, 0
+    for l in layers:
+        pre = fcaps[l]["pre"][0].to(torch.float32)
+        post = fcaps[l]["post"][0].to(torch.float32)
+        for h in heads:
+            recon = apply_rope(pre[h], pos_t, rc)
+            ref = post[h]
+            try:
+                torch.testing.assert_close(recon, ref, atol=atol, rtol=rtol)
+                pair_ok = True
+            except AssertionError:
+                pair_ok = False
+                fp32_ok = False
+            d = (recon - ref).abs()
+            cos = float(torch.nn.functional.cosine_similarity(recon, ref, dim=-1).mean())
+            fp32_worst_max_abs = max(fp32_worst_max_abs, float(d.max()))
+            fp32_sum_abs += float(d.mean())
+            fp32_min_cos = min(fp32_min_cos, cos)
+            npairs += 1
+            per_pair[(l, h)].update({"fp32_max_abs": float(d.max()), "fp32_mean_abs": float(d.mean()),
+                                     "fp32_cos": cos, "fp32_assert_close_pass": pair_ok})
+
+    t3_ok = fp32_ok and bf16_ok
+    add("E0-T3_rope_reconstruction", t3_ok, {
+        "rule": "FROZEN (docs/SPEC_T3_rope_reconstruction.md)",
+        "gate_A_fp32_correctness": {
+            "passed": fp32_ok, "atol": atol, "rtol": rtol, "n_pairs": npairs,
+            "worst_case_max_abs": fp32_worst_max_abs,
+            "worst_case_mean_abs": fp32_sum_abs / npairs,
+            "minimum_cosine_similarity": fp32_min_cos},
+        "gate_B_bf16_fidelity": {
+            "passed": bf16_ok, "minimum_cosine_similarity": bf16_min_cos,
+            "min_cosine_required": tol["bf16_fidelity"]["min_cosine_similarity"],
+            "max_abs_informational": max(p["bf16_max_abs"] for p in per_pair.values()),
+            "mean_abs_informational": sum(p["bf16_mean_abs"] for p in per_pair.values()) / len(per_pair)},
+        "per_pair": list(per_pair.values()),
+    })
 
     # ---- E0-T4 serialization round-trip ----
     l0, h0 = layers[0], heads[0]

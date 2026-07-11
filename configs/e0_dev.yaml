@@ -36,21 +36,11 @@ global_offset_control:
   offset: 257
 
 rope_reconstruction_tolerance:
-  # Dtype-aware criteria (handoff §9.1: "FP32 arithmetic for the check" +
-  # "criteria must be dtype-aware and recorded").
-  # PRIMARY GATE — fp32 math-correctness: reconstruct from an fp32 model copy so
-  # there is no bf16 output-rounding floor. Proves the RoPE reimplementation is
-  # exact. Tighten allowed pre-freeze; do NOT loosen after frozen data w/o amendment.
-  fp32:
-    max_abs_error: 1.0e-4
-    mean_abs_error: 1.0e-5
-    min_mean_cosine_similarity: 0.999999
-  # SECONDARY (informational) — bf16 storage-path fidelity: the actual G0 storage
-  # dtype. Gated on direction (cosine); abs error is dominated by bf16 ulp of the
-  # stored post-RoPE (~2^-8 * |key|) and is recorded, not gated on a fixed abs.
-  bf16_storage:
-    min_mean_cosine_similarity: 0.99999
-    # informational abs bound: a few bf16 ulp times observed max key magnitude
-    max_abs_rel_ulp_multiple: 8
+  # FROZEN T3 rule (docs/SPEC_T3_rope_reconstruction.md).
+  fp32_correctness:      # Gate A: torch.testing.assert_close(atol, rtol)
+    atol: 5.0e-6
+    rtol: 1.0e-5
+  bf16_fidelity:         # Gate B: native BF16 path cosine floor
+    min_cosine_similarity: 0.99999
 
 output_dir: results/self_tests
