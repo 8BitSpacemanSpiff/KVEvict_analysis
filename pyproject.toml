@@ -1,0 +1,35 @@
+[project]
+name = "poscluster"
+version = "0.0.1"
+description = "Positional Structure in Key-Space Clustering for KV-Cache Eviction (gate-protocol experiment harness)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.3.1",
+    "transformers==4.53.0",
+    "safetensors>=0.4.3",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0,<9",
+]
+
+[tool.setuptools.packages.find]
+include = ["poscluster*"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: requires a GPU and gated model weights",
+    "unit: cpu-only unit tests",
+]

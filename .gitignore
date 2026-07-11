@@ -1,0 +1,24 @@
+# upstream is cloned/pinned, not vendored into our history
+/upstream/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# results & captures are large + run-specific (provenance tracked separately)
+/results/*/captures/
+*.safetensors
+
+# caches
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# keep placeholder dirs
+!.gitkeep

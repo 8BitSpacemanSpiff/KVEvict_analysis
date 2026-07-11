@@ -1,0 +1,14 @@
+{
+  "lukv_url": "https://github.com/baidu-baige/LU-KV",
+  "lukv_commit": "ea6d7fa37bc461694d1a62aee8be25cdb86fe882",
+  "kvpress_parent_commit_if_known": null,
+  "kvpress_package_version_in_fork": "0.2.10",
+  "clusterkv_url": "https://github.com/sjtu-zhao-lab/ClusterKV",
+  "clusterkv_commit": null,
+  "created_at": "2026-07-11T14:24:50Z",
+  "created_by": "poscluster-dev (Claude Code, F1)",
+  "protocol_file_sha256": "2cb0745c331e8b21225f046f2161e37561092fa06fbb6f1afd660229cf1a070e",
+  "handoff_file_sha256": "6488f826260e4d921d3eb04ef31832fc879a33ba186bcc8ddd8fe7afefec6aa4",
+  "protocol_status": "DRAFT v1.3 (NOT FROZEN)",
+  "notes": "kvpress_parent_commit left null: LU-KV is a squashed/rehosted fork; package version 0.2.10 recorded instead. clusterkv not cloned in F1 (optional, §3.3)."
+}
