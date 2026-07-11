@@ -1,0 +1,44 @@
+# E0 self-test config on the SCIENTIFIC TARGET (gated Llama-3.1-8B-Instruct).
+# Still a self-test on an EXCLUDED dev prompt — NOT frozen G0 capture. Uses the
+# G0 layer/head grid (§2.2) to exercise the real model's rope_scaling=llama3 path
+# and GQA (32 q / 8 kv heads). Requires HF token (.hf_token / HF_TOKEN).
+experiment: e0_llama31
+protocol_version: "1.3"
+frozen: false
+
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct   # SCIENTIFIC TARGET (gated)
+  revision: null
+  dtype: bfloat16
+  attention_backend: eager
+
+dev_prompt:
+  target_tokens: 768
+  source: synthetic_repeated_technical
+
+capture:
+  layers: [2, 8, 15, 22, 29]     # protocol §2.2
+  kv_heads: [0, 2, 4, 6]         # protocol §2.2 (model has 8 kv heads)
+
+clustering:
+  cluster_counts: [8, 16]
+  seeds: [101, 202, 303]
+  max_iter: 300
+  tolerance: 1.0e-4
+
+position_labels:
+  bins: 16
+
+global_offset_control:
+  offset: 257
+
+rope_reconstruction_tolerance:
+  fp32:
+    max_abs_error: 1.0e-4
+    mean_abs_error: 1.0e-5
+    min_mean_cosine_similarity: 0.999999
+  bf16_storage:
+    min_mean_cosine_similarity: 0.99999
+    max_abs_rel_ulp_multiple: 8
+
+output_dir: results/self_tests

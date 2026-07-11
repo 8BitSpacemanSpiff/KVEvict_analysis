@@ -1,0 +1,10 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "press": "KeyDiffPress(compression_ratio=0.5)",
+  "transformers": "4.53.0",
+  "kvpress_file": "/home/positional-kv-clustering/upstream/LU-KV/kvpress/__init__.py",
+  "pipeline_class": "KVPressTextGenerationPipeline",
+  "question": "What does KeyDiff use to score tokens?",
+  "answer": "KeyDiff uses the cosine distance of each key to the mean key direction to score tokens.",
+  "smoke_ok": true
+}

@@ -22,3 +22,10 @@ venv/
 
 # keep placeholder dirs
 !.gitkeep
+
+# secrets
+.hf_token
+.env
+
+# HF model cache (large, not vendored)
+.hf_cache/

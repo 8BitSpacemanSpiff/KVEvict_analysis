@@ -1,0 +1,138 @@
+{
+  "run_id": "20260711T145759Z",
+  "e0_partial": true,
+  "note": "E0 (T1-T11). Only T12 (leakage separation) deferred to a later milestone (needs oracle/selector).",
+  "protocol_version": "1.3",
+  "frozen": false,
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_is_scientific_target": true,
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "seq_len": 768,
+  "git_commit": "e9debba6fbdba9d217e50e98cca0fc6455ea6512",
+  "config_hash": "d66418bf0dabc8a989e380047afbcb3091429c7a1f9adb181c2c60e7f4d555ba",
+  "tests": [
+    {
+      "test": "E0-T1_shapes",
+      "passed": true,
+      "detail": {
+        "expected": [
+          1,
+          8,
+          768,
+          128
+        ],
+        "num_key_value_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "test": "E0-T2_position_ids",
+      "passed": true,
+      "detail": {
+        "first5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "seq": 768
+      }
+    },
+    {
+      "test": "E0-T3_rope_reconstruction",
+      "passed": true,
+      "detail": {
+        "fp32_gate": {
+          "max_abs_error": 1.9073486328125e-06,
+          "mean_abs_error": 1.4873339848620048e-08,
+          "min_mean_cosine": 1.0,
+          "key_absmax": 34.35699462890625
+        },
+        "fp32_tol": {
+          "max_abs_error": 0.0001,
+          "mean_abs_error": 1e-05,
+          "min_mean_cosine_similarity": 0.999999
+        },
+        "bf16_storage_informational": {
+          "max_abs_error": 0.0811605453491211,
+          "mean_abs_error": 0.0023120619996916504,
+          "min_mean_cosine": 0.9999979138374329,
+          "key_absmax": 34.25,
+          "abs_ulp_bound": 1.0703125,
+          "passed": true
+        }
+      }
+    },
+    {
+      "test": "E0-T4_serialization",
+      "passed": true,
+      "detail": {
+        "tensor": "layer_02/head_00/pre_rope"
+      }
+    },
+    {
+      "test": "E0-T5_determinism",
+      "passed": true,
+      "detail": {
+        "labels_equal": true,
+        "hash_equal": true,
+        "converged": true
+      }
+    },
+    {
+      "test": "E0-T6_global_offset_cosine",
+      "passed": true,
+      "detail": {
+        "max_pairwise_cosine_diff": 3.4316064110306854e-06
+      }
+    },
+    {
+      "test": "E0-T7_global_offset_ari",
+      "passed": true,
+      "detail": {
+        "ari": 1.0
+      }
+    },
+    {
+      "test": "E0-T8_global_offset_ami",
+      "passed": true,
+      "detail": {
+        "ami_orig": 0.42070460070253757,
+        "ami_offset": 0.42070460070253757,
+        "ami_diff": 0.0
+      }
+    },
+    {
+      "test": "E0-T9_permutation",
+      "passed": true,
+      "detail": {
+        "geometry_changed": true,
+        "multiset_preserved": true,
+        "permutation_sha256": "e3a33fde3fb83e46",
+        "reproducible": true
+      }
+    },
+    {
+      "test": "E0-T10_scaling",
+      "passed": true,
+      "detail": {
+        "geometry_changed": true,
+        "positions_correct": true,
+        "max_scaled_position": 1534,
+        "max_position_embeddings": 131072
+      }
+    },
+    {
+      "test": "E0-T11_gqa_mapping",
+      "passed": true,
+      "detail": {
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "query_heads_per_kv": 4
+      }
+    }
+  ],
+  "all_passed": true,
+  "report_hash": "b5580012a985c8cbc51a1db7ef82dafb90b47d329809df9d901ae82ec53f9d40"
+}

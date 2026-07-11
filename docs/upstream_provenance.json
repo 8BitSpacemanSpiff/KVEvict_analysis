@@ -10,5 +10,10 @@
   "protocol_file_sha256": "2cb0745c331e8b21225f046f2161e37561092fa06fbb6f1afd660229cf1a070e",
   "handoff_file_sha256": "6488f826260e4d921d3eb04ef31832fc879a33ba186bcc8ddd8fe7afefec6aa4",
   "protocol_status": "DRAFT v1.3 (NOT FROZEN)",
-  "notes": "kvpress_parent_commit left null: LU-KV is a squashed/rehosted fork; package version 0.2.10 recorded instead. clusterkv not cloned in F1 (optional, §3.3)."
+  "scientific_target_model": "meta-llama/Llama-3.1-8B-Instruct",
+  "scientific_target_model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "scientific_target_smoke": "pass (results/upstream_smoke/smoke_result_llama31.json)",
+  "scientific_target_e0_partial": "pass 11/11 T1-T11 (results/self_tests/20260711T145759Z)",
+  "hf_account": "PseudoHunt",
+  "notes": "kvpress_parent_commit left null: LU-KV is a squashed/rehosted fork; package version 0.2.10 recorded instead. clusterkv not cloned in F1 (optional, §3.3). HF token stored in gitignored .hf_token (never committed)."
 }

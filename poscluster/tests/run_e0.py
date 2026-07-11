@@ -38,6 +38,8 @@ from ..capture.rope import RopeConfig, apply_rope
 from ..capture.schema import tensor_name
 from ..clustering.spherical_kmeans import spherical_kmeans
 from ..interventions.global_offset import check_global_offset_invariance
+from ..interventions.permutation import permute_positions
+from ..interventions.scaling import scale_positions
 from ..utils.hashing import sha256_json
 from ..utils.seeds import seed_everything
 
@@ -193,6 +195,27 @@ def run(config_path: str) -> dict:
     add("E0-T8_global_offset_ami", go["ami_invariant"],
         {"ami_orig": go["ami_orig"], "ami_offset": go["ami_offset"], "ami_diff": go["ami_diff"]})
 
+    # ---- E0-T9 permutation intervention (relative geometry changes) ----
+    pre0_t = caps[l0]["pre"][0][h0].to(torch.float32)
+    post0_real = caps[l0]["post"][0][h0].to(torch.float32)
+    perm_meta = permute_positions(positions, seed)
+    post_perm = apply_rope(pre0_t, torch.as_tensor(perm_meta["new_positions"], dtype=torch.float32), rc)
+    perm_changed = not torch.allclose(post_perm, post0_real, atol=1e-2)
+    perm_repro = permute_positions(positions, seed)["permutation_sha256"] == perm_meta["permutation_sha256"]
+    add("E0-T9_permutation", perm_changed and perm_meta["multiset_preserved"] and perm_repro,
+        {"geometry_changed": perm_changed, "multiset_preserved": perm_meta["multiset_preserved"],
+         "permutation_sha256": perm_meta["permutation_sha256"][:16], "reproducible": perm_repro})
+
+    # ---- E0-T10 scaling intervention (relative geometry changes; positions correct) ----
+    scale_meta = scale_positions(positions, 2, cfgm.max_position_embeddings)
+    post_scaled = apply_rope(pre0_t, torch.as_tensor(scale_meta["new_positions"], dtype=torch.float32), rc)
+    scale_changed = not torch.allclose(post_scaled, post0_real, atol=1e-2)
+    positions_correct = np.array_equal(scale_meta["new_positions"], positions * 2)
+    add("E0-T10_scaling", scale_changed and positions_correct and scale_meta["within_domain"],
+        {"geometry_changed": scale_changed, "positions_correct": positions_correct,
+         "max_scaled_position": scale_meta["max_scaled_position"],
+         "max_position_embeddings": cfgm.max_position_embeddings})
+
     # ---- E0-T11 GQA mapping ----
     n_rep = cfgm.num_attention_heads // cfgm.num_key_value_heads
     heads_valid = all(h < n_kv for h in heads)
@@ -205,7 +228,8 @@ def run(config_path: str) -> dict:
     report = {
         "run_id": run_id,
         "e0_partial": True,
-        "note": "F1 partial E0 (T1-T8, T11). T9/T10/T12 deferred to full E0.",
+        "note": "E0 (T1-T11). Only T12 (leakage separation) deferred to a later "
+                "milestone (needs oracle/selector).",
         "protocol_version": cfg["protocol_version"],
         "frozen": cfg.get("frozen", False),
         "model_id": cfg["model"]["id"],
