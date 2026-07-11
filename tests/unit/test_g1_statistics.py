@@ -19,48 +19,28 @@ def test_unit_seed_uniqueness():
 
 def test_score_pair_rejects_invalid_importance():
     keys = np.random.default_rng(0).standard_normal((60, 8))
-    # per-question importance is [n_q, ctx]; non-positive ceiling (all-zero)
+    # single context-span importance [n_ctx]; non-positive ceiling (all-zero)
     with pytest.raises(ValueError):
-        _score_pair("d", "validation", "4k", 2, 0, keys, np.zeros((2, 60)), [4], [1], [0.25], 3)
-    # negative importance
-    imp = np.random.default_rng(1).random((2, 60)); imp[0, 0] = -1.0
+        _score_pair("d", "validation", "4k", 2, 0, keys, np.zeros(60), [4], [1], [0.25], 3)
+    imp = np.random.default_rng(1).random(60); imp[0] = -1.0
     with pytest.raises(ValueError):
         _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.25], 3)
-    # non-finite
-    imp2 = np.random.default_rng(2).random((2, 60)); imp2[1, 3] = np.inf
+    imp2 = np.random.default_rng(2).random(60); imp2[3] = np.inf
     with pytest.raises(ValueError):
         _score_pair("d", "validation", "4k", 2, 0, keys, imp2, [4], [1], [0.25], 3)
 
 
-def test_average_of_ratios_not_ratio_of_means():
-    from poscluster.groupings.learned_clusters import learned_clusters
-    from poscluster.groupings.no_grouping import no_grouping
-    from poscluster.metrics.utility import grouping_utility
+def test_score_pair_fractions_within_ceiling():
+    # one LongBench example = one vector; f_g = U_g/U_none in (0,1]; grouped <= ceiling.
     rng = np.random.default_rng(5)
-    keys = rng.standard_normal((20, 8))
-    q0 = rng.random(20) * 100.0    # large ceiling
-    q1 = rng.random(20) * 0.5      # small ceiling
-    imp = np.stack([q0, q1])
-    r = _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.5], 3)[0]
-    budget = r["budget"]
-    cl = learned_clusters(keys, 4, 1)[0]
-    Un = [grouping_utility(no_grouping(20)[0], imp[q], budget)[0] for q in range(2)]
-    Uc = [grouping_utility(cl, imp[q], budget)[0] for q in range(2)]
-    avg_of_ratios = float(np.mean([Uc[q] / Un[q] for q in range(2)]))
-    ratio_of_means = float(np.mean(Uc) / np.mean(Un))
-    assert abs(r["f_cluster"] - avg_of_ratios) < 1e-9        # implements average-of-ratios
-    assert abs(avg_of_ratios - ratio_of_means) > 1e-3        # and it genuinely differs
-
-
-def test_score_pair_per_question_select_then_average():
-    # two questions with disjoint high-importance tokens: select-then-average must
-    # value BOTH tokens' regions, unlike average-then-select.
-    keys = np.random.default_rng(3).standard_normal((20, 8))
-    q0 = np.full(20, 0.01); q0[0] = 1.0     # token 0 crucial for q0
-    q1 = np.full(20, 0.01); q1[10] = 1.0    # token 10 crucial for q1
-    imp = np.stack([q0, q1])
-    recs = _score_pair("d", "validation", "4k", 2, 0, keys, imp, [4], [1], [0.5], 3)
-    assert recs and all(np.isfinite(r["U_cluster"]) for r in recs)
+    keys = rng.standard_normal((80, 8))
+    imp = rng.random(80)
+    recs = _score_pair("d", "validation", "4k", 2, 0, keys, imp, [8, 16], [101, 202], [0.25, 0.125], 5)
+    assert recs
+    for r in recs:
+        for k in ("f_cluster", "f_position", "f_rand_cluster", "f_rand_position"):
+            assert 0.0 <= r[k] <= 1.0 + 1e-9
+        assert r["U_cluster"] <= r["U_none"] + 1e-6
 
 
 def test_bootstrap_ci_point_within_interval():

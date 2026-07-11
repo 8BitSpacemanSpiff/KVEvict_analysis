@@ -26,10 +26,13 @@ import transformers.models.llama.modeling_llama as llama
 
 
 class DecodeRecorder:
-    """Holds per-query-head running max over decode steps, per target layer."""
+    """Holds per-query-head running max over decode steps of decode attention to a
+    CONTEXT SPAN [context_start, context_start+context_len), per target layer. The
+    span excludes instruction / question / answer-cue / generated tokens."""
 
-    def __init__(self, context_len, target_layers, vnorm_by_layer, n_heads, device):
-        self.context_len = context_len
+    def __init__(self, context_start, context_len, target_layers, vnorm_by_layer, n_heads, device):
+        self.context_start = int(context_start)
+        self.context_len = int(context_len)
         self.target = set(int(x) for x in target_layers)
         self.vnorm = vnorm_by_layer               # {layer: [n_heads, context_len] fp32}
         self.n_heads = n_heads
@@ -48,7 +51,8 @@ class DecodeRecorder:
         # attn_weights: [b, n_heads, 1, kv_len] for a single decode query
         if not self.active or layer_idx not in self.target:
             return
-        a = attn_weights[0, :, 0, :self.context_len].float()   # [n_heads, ctx]
+        s = self.context_start
+        a = attn_weights[0, :, 0, s:s + self.context_len].float()   # [n_heads, n_ctx]
         weighted = a * self.vnorm[layer_idx]
         self.running[layer_idx] = torch.maximum(self.running[layer_idx], weighted)
         if layer_idx == min(self.target):

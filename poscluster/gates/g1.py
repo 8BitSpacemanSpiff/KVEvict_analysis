@@ -64,60 +64,55 @@ def _clustered_bootstrap_ci(gap_by_doc, docs, n_boot, seed, ci=(2.5, 97.5)):
             "bootstrap_sd": float(stats.std())}
 
 
-def _score_pair(doc_id, split, stratum, l, h, keys, imp_perq, C_list, seeds, budgets_frac, n_draws):
-    """imp_perq: [n_q, ctx] per-question oracle vectors. Utility is computed PER
-    QUESTION and averaged within the document (select-then-average, reviewer #1)."""
-    if not np.all(np.isfinite(imp_perq)):
+def _score_pair(doc_id, split, stratum, l, h, keys, imp, C_list, seeds, budgets_frac, n_draws, tol=1e-9):
+    """imp: [n_ctx] single context-span oracle vector for one LongBench example.
+    One example = one official question, so there is no per-question averaging;
+    f_g = U_g / U_none per example (reviewer #10)."""
+    if not np.all(np.isfinite(imp)):
         raise ValueError(f"non-finite oracle importance: {doc_id} L{l}H{h}")
-    if np.any(imp_perq < 0):
+    if np.any(imp < 0):
         raise ValueError(f"negative oracle importance: {doc_id} L{l}H{h}")
-    n_q, seq = imp_perq.shape
-
+    seq = len(imp)
     recs = []
     for frac in budgets_frac:
         budget = int(round(frac * seq))
-        # per-question ceilings; NORMALIZE per question, then average the fractions
-        # (average-of-ratios, NOT ratio-of-means) — reviewer #4.
-        U_none_q = np.array([grouping_utility(no_grouping(seq)[0], imp_perq[q], budget)[0] for q in range(n_q)])
-        if not np.all(np.isfinite(U_none_q)) or np.any(U_none_q <= 0):
-            raise ValueError(f"invalid per-question ceiling: {doc_id} L{l}H{h} b{frac} U_none_q={U_none_q}")
+        U_none = grouping_utility(no_grouping(seq)[0], imp, budget)[0]
+        if not np.isfinite(U_none) or U_none <= 0:
+            raise ValueError(f"invalid ceiling U_none={U_none}: {doc_id} L{l}H{h} b{frac}")
 
-        def frac_mean(labels):
-            uq = np.array([grouping_utility(labels, imp_perq[q], budget)[0] for q in range(n_q)])
-            return float(np.mean(uq / U_none_q)), float(np.mean(uq))
+        def util(labels):
+            U = grouping_utility(labels, imp, budget)[0]
+            if U > U_none + max(tol, 1e-6 * U_none):        # grouped must not exceed ceiling
+                raise ValueError(f"grouped utility {U} > ceiling {U_none}: {doc_id} L{l}H{h}")
+            return U
 
         for C in C_list:
             pb_labels, pb_occ = position_bins(seq, C)
-            # position quantities are INDEPENDENT of the clustering seed -> compute once
-            # per (C, budget); rand_position seeds exclude the clustering seed (reviewer #4).
-            f_position, U_position = frac_mean(pb_labels)
+            # position quantities are INDEPENDENT of the clustering seed (reviewer #4)
+            U_position = util(pb_labels)
             rp_seeds = [_unit_seed(doc_id, l, h, C, budget, "rand_position", i) for i in range(n_draws)]
-            f_rp = float(np.median([frac_mean(random_matched(pb_occ, s)[0])[0] for s in rp_seeds]))
+            U_rp = float(np.median([util(random_matched(pb_occ, s)[0]) for s in rp_seeds]))
             for seed in seeds:
                 cl_labels, cl_occ = learned_clusters(keys, C, seed)
-                f_cluster, U_cluster = frac_mean(cl_labels)
+                U_cluster = util(cl_labels)
                 rc_seeds = [_unit_seed(doc_id, l, h, C, seed, budget, "rand_cluster", i) for i in range(n_draws)]
-                f_rc = float(np.median([frac_mean(random_matched(cl_occ, s)[0])[0] for s in rc_seeds]))
+                U_rc = float(np.median([util(random_matched(cl_occ, s)[0]) for s in rc_seeds]))
                 recs.append({"doc": doc_id, "split": split, "stratum": stratum, "layer": l, "head": h,
-                             "C": C, "seed": seed, "budget_frac": frac, "budget": budget, "n_questions": n_q,
-                             # fraction-of-ceiling (average-of-ratios) — used by the gate:
-                             "f_cluster": f_cluster, "f_position": f_position,
-                             "f_rand_cluster": f_rc, "f_rand_position": f_rp,
-                             # raw question-mean utilities (audit only):
-                             "U_cluster": U_cluster, "U_position": U_position,
-                             "U_none_q_mean": float(U_none_q.mean())})
+                             "C": C, "seed": seed, "budget_frac": frac, "budget": budget,
+                             "f_cluster": U_cluster / U_none, "f_position": U_position / U_none,
+                             "f_rand_cluster": U_rc / U_none, "f_rand_position": U_rp / U_none,
+                             "U_none": U_none, "U_cluster": U_cluster, "U_position": U_position})
     return recs
 
 
 def score_documents(docs, layers, heads, C_list, seeds, budgets_frac, n_draws, n_jobs, importance_key):
     tasks = []
-    perq_key = importance_key + "_perq"
     for d in docs:
         t = load_file(os.path.join(d["dir"], "g1.safetensors"))
         for l in layers:
             for h in heads:
                 keys = t[f"layer_{l:02d}/head_{h:02d}/post_rope"].float().numpy()
-                imp = t[f"layer_{l:02d}/head_{h:02d}/{perq_key}"].numpy().astype(np.float64)  # [n_q, ctx]
+                imp = t[f"layer_{l:02d}/head_{h:02d}/{importance_key}"].numpy().astype(np.float64)  # [n_ctx]
                 tasks.append((d["document_id"], d["split"], d["stratum"], l, h, keys, imp))
     out = Parallel(n_jobs=n_jobs, backend="loky")(
         delayed(_score_pair)(doc, sp, st, l, h, keys, imp, C_list, seeds, budgets_frac, n_draws)
