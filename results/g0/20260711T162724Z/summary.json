@@ -1,0 +1,166 @@
+{
+  "run_id": "20260711T162724Z",
+  "captured": [
+    {
+      "document_id": "enc_4k_01",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "eca3e91edc8761e744a16190183449d099f2ff15fcc66988836bbc88119de6c4",
+      "dir": "results/g0/20260711T162724Z/captures/enc_4k_01"
+    },
+    {
+      "document_id": "enc_4k_02",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "01abbbc04159276746aee69a8ab47242682867956ff648ca8e9827ade0eb571c",
+      "dir": "results/g0/20260711T162724Z/captures/enc_4k_02"
+    },
+    {
+      "document_id": "enc_16k_01",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "8af3a20bd2214c5438a40c588718f67b65bf797cba51c49b8153137a3f41271f",
+      "dir": "results/g0/20260711T162724Z/captures/enc_16k_01"
+    },
+    {
+      "document_id": "enc_4k_03",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "4d6f5f41db5af627a8c65a0121635085be8330bdfa5342ff77399604c40cf981",
+      "dir": "results/g0/20260711T162724Z/captures/enc_4k_03"
+    },
+    {
+      "document_id": "enc_16k_02",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "07af1b73c8339d1d21939313592a56ee1a6e72bf71883f59e6f2366163d6d38d",
+      "dir": "results/g0/20260711T162724Z/captures/enc_16k_02"
+    },
+    {
+      "document_id": "enc_4k_04",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "5ae1eadd12692755924e580d4462f6b177835161cb1bf7e569f7e2cfdac95d6f",
+      "dir": "results/g0/20260711T162724Z/captures/enc_4k_04"
+    },
+    {
+      "document_id": "enc_4k_05",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "aadc4ad99d05d0d876b10ede985dcdc83b84de2d70a9febb56f3e530c7fe0ed5",
+      "dir": "results/g0/20260711T162724Z/captures/enc_4k_05"
+    },
+    {
+      "document_id": "enc_16k_03",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "9b46a4a6dfebeda13c988aef2592763ed33ae9fd7059aaaf5bf4f91e744c2d18",
+      "dir": "results/g0/20260711T162724Z/captures/enc_16k_03"
+    },
+    {
+      "document_id": "enc_16k_04",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "c4ed9cc8efb583f4cdee91b28cd99d8f95b99461a74b9968d5cfe3b8d1a9df50",
+      "dir": "results/g0/20260711T162724Z/captures/enc_16k_04"
+    },
+    {
+      "document_id": "enc_16k_05",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "e2d0ebfcc3cd0ef07cdd981a6b6769a10cd4e09c139d8b454367936760b91c2a",
+      "dir": "results/g0/20260711T162724Z/captures/enc_16k_05"
+    },
+    {
+      "document_id": "tec_4k_01",
+      "domain": "technical",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "2227442faed9a97ef27462d109fe51b75f4b991184195f7877f39f2a014e799c",
+      "dir": "results/g0/20260711T162724Z/captures/tec_4k_01"
+    },
+    {
+      "document_id": "tec_4k_02",
+      "domain": "technical",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "824b649334b31d653cb4b2e4733e9627297d36ff888e1dde3640c705ff89d5a2",
+      "dir": "results/g0/20260711T162724Z/captures/tec_4k_02"
+    },
+    {
+      "document_id": "tec_4k_03",
+      "domain": "technical",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "08bda23cd31b2e63b43ab9373153ac8d98dcf379af691fba30a41b3d1dbc4358",
+      "dir": "results/g0/20260711T162724Z/captures/tec_4k_03"
+    },
+    {
+      "document_id": "tec_4k_04",
+      "domain": "technical",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "4d5920a2bca3a9710a08e1ddec31fb625daf20bae0a41bf7f10199958aa49c23",
+      "dir": "results/g0/20260711T162724Z/captures/tec_4k_04"
+    },
+    {
+      "document_id": "tec_4k_05",
+      "domain": "technical",
+      "stratum": "4k",
+      "actual_token_count": 4096,
+      "tensor_sha256": "5668fdd551083b462c73a18cec09c6c1a3b930efe31885dc44755ece3b3242f6",
+      "dir": "results/g0/20260711T162724Z/captures/tec_4k_05"
+    },
+    {
+      "document_id": "tec_16k_01",
+      "domain": "technical",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "18e0a042fe2addfcb6fc961114aa9c533ee1308f46b20503e1136f7e1291f43c",
+      "dir": "results/g0/20260711T162724Z/captures/tec_16k_01"
+    },
+    {
+      "document_id": "tec_16k_02",
+      "domain": "technical",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "3434dff9c063e3b12d48b6f20d09b02ea02eb267e6cd5155dbfd4db9210b0b26",
+      "dir": "results/g0/20260711T162724Z/captures/tec_16k_02"
+    },
+    {
+      "document_id": "tec_16k_03",
+      "domain": "technical",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "e56a3564e15eb1946f9a75dd8b8e61e49dcaafbad0558f155f2b657e42b49a70",
+      "dir": "results/g0/20260711T162724Z/captures/tec_16k_03"
+    },
+    {
+      "document_id": "tec_16k_04",
+      "domain": "technical",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "b7da1a2955934f5fea2fe21f59b913d7b5b23b1c60330b52d1f9e96732955c24",
+      "dir": "results/g0/20260711T162724Z/captures/tec_16k_04"
+    },
+    {
+      "document_id": "tec_16k_05",
+      "domain": "technical",
+      "stratum": "16k",
+      "actual_token_count": 16384,
+      "tensor_sha256": "0b6f3bf7a73659d9e659def75b1229eeb517e3614ae2d61731cb9cc05735601e",
+      "dir": "results/g0/20260711T162724Z/captures/tec_16k_05"
+    }
+  ],
+  "failures": []
+}

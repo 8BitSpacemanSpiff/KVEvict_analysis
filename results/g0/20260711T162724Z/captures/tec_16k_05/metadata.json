@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "document_id": "tec_16k_05",
+  "domain": "technical",
+  "requested_length_bucket": "16k",
+  "actual_token_count": 16384,
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "transformers_version": "4.53.0",
+  "dtype": "bfloat16",
+  "attn_implementation": "eager",
+  "analysis_dtype": "float32",
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "rope_theta": 500000.0,
+  "rope_scaling": {
+    "factor": 8.0,
+    "low_freq_factor": 1.0,
+    "high_freq_factor": 4.0,
+    "original_max_position_embeddings": 8192,
+    "rope_type": "llama3"
+  },
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "text_sha256": "fa8e9336464a864df15ffafdbf5b28d41fd67157a70aed40e22ebdffc9abbba1",
+  "token_ids_sha256": "def373d606de3d91d021fb749c91728fd34c50806a2b184dacf8e2f21f3ad1cc",
+  "tensor_sha256": "0b6f3bf7a73659d9e659def75b1229eeb517e3614ae2d61731cb9cc05735601e",
+  "git_commit": "14681918ded8b535c92ba12b32b186bc381caa04",
+  "config_hash": "31c59e006edbb6a4d8d659e75711223ddc870df7a044c314c4099122cc032776"
+}

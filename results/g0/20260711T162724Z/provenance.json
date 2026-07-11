@@ -1,0 +1,18 @@
+{
+  "run_id": "20260711T162724Z",
+  "created_at": "2026-07-11T16:29:00Z",
+  "config_hash": "31c59e006edbb6a4d8d659e75711223ddc870df7a044c314c4099122cc032776",
+  "config_path": "configs/g0_capture.yaml",
+  "data_manifest_hash": "8064f472b43b38ed01baf9f19eb6b8f3f17493a28f42040e77352a076565250e",
+  "protocol_file_hash": "9d73ef7fd9b3f2890d827940e236019d6d6436f8f91e90e3fb7a2ee174a316b0",
+  "protocol_frozen": true,
+  "e0_report_hash": "987d5b43138adbaf7841b3f460efbf3245a61e7afc2b5602b89c2b60c6fd5eaa",
+  "e0_report_path": "results/self_tests/20260711T151849Z/report.json",
+  "git_commit": "14681918ded8b535c92ba12b32b186bc381caa04",
+  "lukv_commit": "ea6d7fa37bc461694d1a62aee8be25cdb86fe882",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dry_run": false,
+  "n_documents": 20,
+  "n_failures": 0
+}

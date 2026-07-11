@@ -1,0 +1,14 @@
+{
+  "python": "3.10.20",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "transformers": "4.53.0",
+  "sklearn": "1.7.2",
+  "safetensors": "0.8.0-rc.0",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "hostname": "dd099475591d",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "attention_backend": "eager"
+}
