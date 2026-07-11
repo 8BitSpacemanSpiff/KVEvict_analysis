@@ -1,0 +1,252 @@
+{
+  "manifest_version": "1.0",
+  "protocol_version": "1.3",
+  "tokenizer": "meta-llama/Llama-3.1-8B-Instruct",
+  "strata": {
+    "4k": 4096,
+    "16k": 16384
+  },
+  "per_stratum_per_domain": 5,
+  "domains": [
+    "encyclopedic",
+    "technical"
+  ],
+  "n_documents": 20,
+  "excluded_dev_prompt_sha256": "ac5ab19b8f2d3c10cb97c4e45382ae8c11b53d04105b0fc0ee20cd7465e7ec9d",
+  "sources": [
+    {
+      "domain": "encyclopedic",
+      "path": "wikimedia/wikipedia",
+      "config": "20231101.en",
+      "license_note": "wikipedia: CC BY-SA; arxiv-summarization: arXiv papers"
+    },
+    {
+      "domain": "technical",
+      "path": "ccdv/arxiv-summarization",
+      "config": null,
+      "license_note": "wikipedia: CC BY-SA; arxiv-summarization: arXiv papers"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "enc_4k_01",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 8709,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=0:id=12:title=Anarchism",
+      "text_path": "data/g0/enc_4k_01.txt",
+      "text_sha256": "cee7181c84f502383be04e01db5c53acc80c78c905b4c359f0e3e5f6655aa909",
+      "token_ids_sha256": "d0cc57712a0ba3b814ad0a317f091dd629160240cacbfb63e5b3597b614735df"
+    },
+    {
+      "document_id": "enc_4k_02",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 5128,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=1:id=39:title=Albedo",
+      "text_path": "data/g0/enc_4k_02.txt",
+      "text_sha256": "cf2cb99bb0a10bfe91eb13df683a423e4b3ab5202cbd0e5aeabc6fbb36566580",
+      "token_ids_sha256": "8f65f1a1a9ffe83c1518dc849c49ec22d8c6d1284d93c3813f39f93212fcf217"
+    },
+    {
+      "document_id": "enc_16k_01",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 16610,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=3:id=303:title=Alabama",
+      "text_path": "data/g0/enc_16k_01.txt",
+      "text_sha256": "75e3893f839f13521b911ee1ef4e2910e70b0a35e8c5e93ebbaeeba1612b6ea7",
+      "token_ids_sha256": "35266c73c2ddf1eb2c053d867074d96ce2d33cc2b4e7575ac59c51a626232047"
+    },
+    {
+      "document_id": "enc_4k_03",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 11003,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=4:id=305:title=Achilles",
+      "text_path": "data/g0/enc_4k_03.txt",
+      "text_sha256": "6e09fad63445eb95ccd01f8614a16a64f1cb1b31f6b4b68fefedbcf05da3d080",
+      "token_ids_sha256": "046b5b96d91f2cf04aef94f4e73b4e264fcfadae2daa32d5d55e8456b8f6e46f"
+    },
+    {
+      "document_id": "enc_16k_02",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 18334,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=5:id=307:title=Abraham Lincoln",
+      "text_path": "data/g0/enc_16k_02.txt",
+      "text_sha256": "4d99eeb437704e99639d608af0213c18282bf420c2f2eda75f695480f976c81b",
+      "token_ids_sha256": "2c3d0014babd26389a3c4980e48e899b51d86010d9a71fbcae071e2cefde0712"
+    },
+    {
+      "document_id": "enc_4k_04",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 13466,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=6:id=308:title=Aristotle",
+      "text_path": "data/g0/enc_4k_04.txt",
+      "text_sha256": "c4da7a8a341ad6562a96a2c98ba86e0f1ebb5d8d7624ea697638d45ebef095ae",
+      "token_ids_sha256": "01a94ad486def711a8db6c1a6cf5ef194e03dd8f7bd607abcdd6e2fb3f67fca9"
+    },
+    {
+      "document_id": "enc_4k_05",
+      "domain": "encyclopedic",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 10690,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=9:id=324:title=Academy Awards",
+      "text_path": "data/g0/enc_4k_05.txt",
+      "text_sha256": "914f777d80234352f0918f930d56f7729c0c41b7c010d815a7cb576e2c0cc719",
+      "token_ids_sha256": "04250e7ca1c6b317d0c0ba4d130e1a13bad4632aa7b24dcbaa876f70a597fa74"
+    },
+    {
+      "document_id": "enc_16k_03",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 16756,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=17:id=358:title=Algeria",
+      "text_path": "data/g0/enc_16k_03.txt",
+      "text_sha256": "9699cbd799389e22654e3c6ef38f6bce35e8cd52d7d8897b683f785598029b3d",
+      "token_ids_sha256": "38fcd0587bafc724fcfa4b988997d8dcfcdefdcde6d30013c723584b44571a70"
+    },
+    {
+      "document_id": "enc_16k_04",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 27816,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=27:id=594:title=Apollo",
+      "text_path": "data/g0/enc_16k_04.txt",
+      "text_sha256": "29a274cee0865f2b68c8b0d08682e788931cb1ed1c8309268d376d810ccf492b",
+      "token_ids_sha256": "f578d672d331c873e20d9adde53ce8e3f8b9e0da6d8f092c2ed83aab72cd5a2d"
+    },
+    {
+      "document_id": "enc_16k_05",
+      "domain": "encyclopedic",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 16507,
+      "source": "wikimedia/wikipedia:20231101.en:train#scanidx=35:id=621:title=Amphibian",
+      "text_path": "data/g0/enc_16k_05.txt",
+      "text_sha256": "233c1a67def260ac4a7419e3f12c9036e833d67d6a2b45807a5e5b0d6efc3b0f",
+      "token_ids_sha256": "1c27d8c4876db8bbb226864f5a2df39f8ac40a9875388775530396c74cf42214"
+    },
+    {
+      "document_id": "tec_4k_01",
+      "domain": "technical",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 6529,
+      "source": "ccdv/arxiv-summarization:train#scanidx=0",
+      "text_path": "data/g0/tec_4k_01.txt",
+      "text_sha256": "e307351c923960f649b1bd8463924e85e4bc46e6ec861d1a0d207129c5a66a5d",
+      "token_ids_sha256": "992b0aae7d94053358bf80af61ba151f746e5e42939de81990d6e7d31dbde9d3"
+    },
+    {
+      "document_id": "tec_4k_02",
+      "domain": "technical",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 4629,
+      "source": "ccdv/arxiv-summarization:train#scanidx=1",
+      "text_path": "data/g0/tec_4k_02.txt",
+      "text_sha256": "deb52342d814a3fc8442b96cc4adcd252a82baa71b33841f0cfc1283447b4dd0",
+      "token_ids_sha256": "473e2e1a766fe1fd2327418f7be4d4444078ea05fd3a3c3257b4392a3b2d5961"
+    },
+    {
+      "document_id": "tec_4k_03",
+      "domain": "technical",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 6518,
+      "source": "ccdv/arxiv-summarization:train#scanidx=2",
+      "text_path": "data/g0/tec_4k_03.txt",
+      "text_sha256": "c36c6cc009a67f0572573febaa37bcab0f62c4c24a968de76a0fb6092755cf52",
+      "token_ids_sha256": "4fbced6c66b55f88f2f0fbd326300f7492edce171b8518f223ace80de276d639"
+    },
+    {
+      "document_id": "tec_4k_04",
+      "domain": "technical",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 5101,
+      "source": "ccdv/arxiv-summarization:train#scanidx=3",
+      "text_path": "data/g0/tec_4k_04.txt",
+      "text_sha256": "443858e75766af3754ed32acb3dec35252b4d66569145f579bcfea81a332b2ca",
+      "token_ids_sha256": "6042d98917e9062e9cdb646248a7c12e86df8bbb49b1054de756fbbdfa7dadee"
+    },
+    {
+      "document_id": "tec_4k_05",
+      "domain": "technical",
+      "stratum": "4k",
+      "target_tokens": 4096,
+      "token_count_full": 13469,
+      "source": "ccdv/arxiv-summarization:train#scanidx=4",
+      "text_path": "data/g0/tec_4k_05.txt",
+      "text_sha256": "26df183e06080513aefac9021fd0efdc693a6eb7090c18439a3db533cd2472d0",
+      "token_ids_sha256": "418378724ce55b2449490cea2b2e9f72b35308efda2b6c96c4569585320a26bf"
+    },
+    {
+      "document_id": "tec_16k_01",
+      "domain": "technical",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 20156,
+      "source": "ccdv/arxiv-summarization:train#scanidx=10",
+      "text_path": "data/g0/tec_16k_01.txt",
+      "text_sha256": "aa3130d2a7e366e248dc04f583fbff73660fc3a9fac02e362c2a30d4a63f408f",
+      "token_ids_sha256": "3dc57b0e9439710ab5a14b39be85749a26a3feaac49b0e65084adcd0b3a7d4d3"
+    },
+    {
+      "document_id": "tec_16k_02",
+      "domain": "technical",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 29069,
+      "source": "ccdv/arxiv-summarization:train#scanidx=12",
+      "text_path": "data/g0/tec_16k_02.txt",
+      "text_sha256": "45d0b9e3805c855fbf77f671e40c199892f501896d9518fff9fdc0ee9125c649",
+      "token_ids_sha256": "14908268d9ed2ef574266a1cf83de28b047f6cb28c4f7e3fd8fbb55ecbb80c99"
+    },
+    {
+      "document_id": "tec_16k_03",
+      "domain": "technical",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 59248,
+      "source": "ccdv/arxiv-summarization:train#scanidx=46",
+      "text_path": "data/g0/tec_16k_03.txt",
+      "text_sha256": "67a35e4a55542b34a8a5560052e61f24ffccbe0d4e8b10d96b38270dbc43e3af",
+      "token_ids_sha256": "68e36ab536e187c545087a419585870cb32ec1015d28125d61c38c885f897982"
+    },
+    {
+      "document_id": "tec_16k_04",
+      "domain": "technical",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 19061,
+      "source": "ccdv/arxiv-summarization:train#scanidx=58",
+      "text_path": "data/g0/tec_16k_04.txt",
+      "text_sha256": "e833d2040a4489ba8e601fe16b8de48be270cfe8f9bf88dfe3702ebb2a4dc583",
+      "token_ids_sha256": "f8f5bf98aa45835bacca4ffbb3364a8e5cff29f2b08494393b6f391bd898ceba"
+    },
+    {
+      "document_id": "tec_16k_05",
+      "domain": "technical",
+      "stratum": "16k",
+      "target_tokens": 16384,
+      "token_count_full": 20813,
+      "source": "ccdv/arxiv-summarization:train#scanidx=63",
+      "text_path": "data/g0/tec_16k_05.txt",
+      "text_sha256": "fa8e9336464a864df15ffafdbf5b28d41fd67157a70aed40e22ebdffc9abbba1",
+      "token_ids_sha256": "def373d606de3d91d021fb749c91728fd34c50806a2b184dacf8e2f21f3ad1cc"
+    }
+  ]
+}

@@ -22,13 +22,22 @@ from .schema import build_metadata
 from .writer import write_capture
 
 
-def load_model_and_tokenizer(model_id: str, dtype=torch.bfloat16, device="cuda", revision=None):
+def load_model_and_tokenizer(model_id: str, dtype=torch.bfloat16, device="cuda", revision=None,
+                             attn_implementation="eager"):
+    """Load model+tokenizer for capture.
+
+    NOTE on attn_implementation: captured keys are NOT backend-invariant beyond
+    layer 0 — deeper-layer keys depend on hidden_states, which accumulate small
+    eager-vs-sdpa numerical differences (amplified by bf16). eager OOMs on long
+    (16k) prompts. The backend for the frozen G0 capture is a researcher decision
+    (see docs/ESCALATION_attention_backend.md); this parameter carries it.
+    """
     tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         torch_dtype=dtype,
         revision=revision,
-        attn_implementation="eager",
+        attn_implementation=attn_implementation,
     ).to(device)
     model.eval()
     return model, tok

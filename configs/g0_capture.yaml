@@ -1,0 +1,27 @@
+# FROZEN G0 capture config (handoff §7, §12.1). Drives the one-and-only G0
+# capture. Requires: protocol FROZEN, committed manifest, and a passing E0 report.
+experiment: g0_capture
+protocol_version: "1.3"
+require_frozen_protocol: true
+seed: 0
+
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: null
+  dtype: bfloat16            # native storage (Gate C: cast to fp32 at analysis)
+  attention_backend: eager
+
+capture:
+  layers: [2, 8, 15, 22, 29]     # protocol §2.2
+  kv_heads: [0, 2, 4, 6]         # protocol §2.2 (4 of 8 kv heads)
+  save_pre_rope: true
+  save_post_rope: true
+
+data:
+  manifest: data_manifests/g0_documents_v1.json
+
+provenance:
+  protocol_file: docs/Gate_Protocol_Positional_Clustering_v1.3.md
+  e0_report: results/self_tests/20260711T151849Z/report.json
+
+output_dir: results/g0
