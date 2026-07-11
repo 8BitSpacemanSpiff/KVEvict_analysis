@@ -49,10 +49,27 @@ def sha256_text(t: str) -> str:
     return hashlib.sha256(t.encode("utf-8")).hexdigest()
 
 
+TRUNCATION_RULE = (
+    "input_ids = tokenizer(text)['input_ids'][:target_tokens]; tokenizer default "
+    "add_special_tokens=True (leading BOS at position 0); source text chosen so "
+    "token_count_full >= target_tokens + 64, so the first-N slice is exact."
+)
+
+
+def _resolve_revision(tok, model_id: str) -> str:
+    # tokenizer + model come from the same repo revision; resolve via hub.
+    try:
+        from huggingface_hub import HfApi
+        return HfApi().model_info(model_id).sha
+    except Exception:
+        return getattr(tok, "name_or_path", model_id)
+
+
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
     tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    tokenizer_revision = _resolve_revision(tok, MODEL_ID)
 
     # dev prompt exclusion hash (rebuild same text as run_e0.build_dev_prompt @768)
     from poscluster.tests.run_e0 import build_dev_prompt
@@ -98,11 +115,14 @@ def main():
                         "domain": src["domain"],
                         "stratum": stratum,
                         "target_tokens": target,
+                        "post_tokenization_length": target,
                         "token_count_full": n,
                         "source": source_ref,
+                        "source_url": f"https://huggingface.co/datasets/{src['path']}",
+                        "dataset_identifier": src["path"] + (f":{src['config']}" if src["config"] else ""),
                         "text_path": text_path,
-                        "text_sha256": sha256_text(text),
-                        "token_ids_sha256": token_ids_sha,
+                        "text_sha256": sha256_text(text),          # raw source-file hash
+                        "token_ids_sha256": token_ids_sha,          # exact tokenized-input hash
                     })
                     needed[stratum] -= 1
                     break
@@ -114,6 +134,8 @@ def main():
         "manifest_version": "1.0",
         "protocol_version": "1.3",
         "tokenizer": MODEL_ID,
+        "tokenizer_revision": tokenizer_revision,
+        "truncation_rule": TRUNCATION_RULE,
         "strata": STRATA,
         "per_stratum_per_domain": PER_STRATUM,
         "domains": sorted({d["domain"] for d in documents}),

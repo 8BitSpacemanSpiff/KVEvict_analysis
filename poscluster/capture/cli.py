@@ -125,6 +125,7 @@ def run(config_path: str, dry_run: bool = False) -> dict:
             length_bucket=doc["stratum"], layers=layers, kv_heads=heads,
             out_dir=cap_dir, git_commit=git_commit, config_hash=config_hash,
             device=device, max_tokens=doc["target_tokens"],
+            attn_chunk_size=cfg["capture"].get("attn_chunk_size", 2048),
         )
         summary["captured"].append({
             "document_id": doc["document_id"], "domain": doc["domain"],

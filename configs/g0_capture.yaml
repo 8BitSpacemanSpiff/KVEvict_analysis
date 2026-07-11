@@ -9,13 +9,16 @@ model:
   id: meta-llama/Llama-3.1-8B-Instruct
   revision: null
   dtype: bfloat16            # native storage (Gate C: cast to fp32 at analysis)
-  attention_backend: eager
+  attention_backend: eager   # FROZEN (researcher decision); query-chunked for 16k
 
 capture:
   layers: [2, 8, 15, 22, 29]     # protocol §2.2
   kv_heads: [0, 2, 4, 6]         # protocol §2.2 (4 of 8 kv heads)
   save_pre_rope: true
   save_post_rope: true
+  # query-chunked eager (bit-identical to full eager) so the 16k stratum fits;
+  # validated in tests/unit/test_chunked_eager.py
+  attn_chunk_size: 2048
 
 data:
   manifest: data_manifests/g0_documents_v1.json

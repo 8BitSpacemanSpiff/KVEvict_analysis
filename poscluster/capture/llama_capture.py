@@ -15,7 +15,10 @@ import torch
 import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+import contextlib
+
 from ..utils.hashing import sha256_json, sha256_tensor, sha256_text
+from .eager_chunked import chunked_eager
 from .hooks import capture_keys
 from .rope import RopeConfig
 from .schema import build_metadata
@@ -63,6 +66,7 @@ def capture_document(
     config_hash: str,
     device: str = "cuda",
     max_tokens: Optional[int] = None,
+    attn_chunk_size: int = 2048,
 ) -> tuple[dict, dict]:
     """Capture and serialize one document. Returns (metadata, raw_captures).
 
@@ -74,7 +78,11 @@ def capture_document(
     seq_len = input_ids.shape[1]
     position_ids = torch.arange(seq_len, device=device).unsqueeze(0)
 
-    with capture_keys(model, layers) as caps:
+    # For eager, use the query-chunked (bit-identical) implementation so long
+    # prompts (16k) fit in memory; other backends run as-is.
+    is_eager = getattr(model.config, "_attn_implementation", "eager") == "eager"
+    attn_ctx = chunked_eager(attn_chunk_size) if is_eager else contextlib.nullcontext()
+    with attn_ctx, capture_keys(model, layers) as caps:
         model(input_ids=input_ids, position_ids=position_ids, use_cache=False)
 
     # extract requested native KV heads: [seq, head_dim] per (layer, head, stage)
@@ -107,6 +115,8 @@ def capture_document(
             model_revision=resolved_revision(model),
             transformers_version=transformers.__version__,
             dtype=str(next(model.parameters()).dtype).replace("torch.", ""),
+            attn_implementation=getattr(cfg, "_attn_implementation", "eager"),
+            analysis_dtype="float32",
             layers=list(layers),
             kv_heads=list(kv_heads),
             rope_theta=rc.rope_theta,

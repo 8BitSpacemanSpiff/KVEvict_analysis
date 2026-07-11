@@ -10,8 +10,10 @@ Built and validated E0 capture + RoPE-intervention infrastructure end-to-end on
 an excluded dev prompt. Untouched upstream LU-KV/KeyDiff runs on the pinned
 environment **and on the real target**. **All 11 E0 self-tests (T1–T11) pass on
 `meta-llama/Llama-3.1-8B-Instruct`** (revision `0e9e39f2`); only T12 (leakage
-separation, needs the oracle/selector) is deferred to a later milestone. One
-decision remains for researcher sign-off before freeze (see **Decisions needed**).
+separation, needs the oracle/selector) is deferred to a later milestone. All
+researcher decisions required for F1 are resolved (T3 rule approved; attention
+backend frozen to `eager`). Remaining work before the G0 freeze is documentary
+and dataset-related.
 
 ## Commits / provenance
 
@@ -51,10 +53,13 @@ python3 -m venv --system-site-packages .venv
 .venv/bin/pip install transformers==4.53.0 safetensors scikit-learn scipy pyyaml \
   cachetools'<6' protobuf'<6' datasets pandas accelerate requests sentencepiece pytest
 .venv/bin/pip install -e upstream/LU-KV --no-deps
-# untouched upstream smoke
-bash scripts/run_upstream_smoke.sh
-# partial E0 self-tests
-python -m poscluster.tests.run_e0 --config configs/e0_dev.yaml
+# untouched upstream smoke (real target)
+MODEL=meta-llama/Llama-3.1-8B-Instruct bash scripts/run_upstream_smoke.sh
+# CANONICAL E0 self-tests on the scientific target (produced the quoted numbers)
+python -m poscluster.tests.run_e0 --config configs/e0_llama31.yaml
+#   -> result: results/self_tests/20260711T151849Z/report.json
+#      (E0-T3 gate_A worst-case FP32 max_abs = 1.9073e-6; report_hash in JSON)
+# (dev-proxy variant, non-canonical: configs/e0_dev.yaml on SmolLM2-135M)
 # unit tests
 python -m pytest tests/unit -q
 ```
@@ -137,6 +142,22 @@ no model numerics are modified. Llama has no k-norm.
 `transformers` was pinned to **4.53.0** in an isolated venv (base env had 5.7.0,
 whose Llama attention is rewritten). System `torch 2.11.0+cu130` reused (see the
 parity caveat above).
+
+## Backend sensitivity (non-gating validation)
+
+On one **excluded 4K development document** (`enc_4k_01`, seq 4096), C=16,
+seed 101, eager and SDPA agreed on the **sign of ΔAMI for all 20/20** sampled
+layer–head pairs; magnitudes were highly correlated but **not identical** (mean
+|Δ| 0.028, max 0.084; 4 pairs differ by >0.05). This is **not** proof of general
+backend invariance — it is a single-document environment-sensitivity check.
+Because captured keys past layer 0 depend on backend-specific attention numerics
+(bf16-amplified), **`eager` is frozen for all scientific captures** (G0, G1
+oracle, semantic-decomposition, text-relocation), and backend equivalence is not
+assumed. See `docs/REVIEW_G0_backend_decision.md` and
+`docs/ESCALATION_attention_backend.md`. eager on the 16k stratum uses a
+query-chunked implementation that is **bit-identical** to full eager
+(`poscluster/capture/eager_chunked.py`, validated in
+`tests/integration/test_chunked_eager.py`).
 
 ## Go/no-go
 
