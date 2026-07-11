@@ -1,0 +1,30 @@
+{
+  "document_id": "enc_16k_val_01",
+  "domain": "encyclopedic",
+  "stratum": "16k",
+  "split": "validation",
+  "actual_token_count": 16384,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV Eq.4: max_{k>j} A[k,j] * ||v_j W_O^(h)||; future=remaining-prefill; sum primary, max diagnostic; no sink padding",
+  "oracle_future_window": null,
+  "expected_attention": "ExpectedAttentionPress(epsilon=0.02) heuristic; sum/max",
+  "attn_implementation": "eager",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "69543fa27de520b794b94b11b2093f3e46d47cac2b124530670c13aedb9ed063",
+  "token_ids_sha256": "c0a6c2df228e3917b456462a29e31f4885e33e61df720fc8b3b56926b545c837",
+  "git_commit": "e220654ed3d0996eaf81c7f2f9e45ad87ad0b9e0",
+  "config_hash": "9bce89c45b868a6c8d950a7acaccd5f61f2cb20e4e87a1063cf93fc92910a8cc"
+}

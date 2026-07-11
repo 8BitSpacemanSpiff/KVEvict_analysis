@@ -4,7 +4,7 @@ experiment: g1_validation
 protocol_version: "1.3"
 mode: validation
 
-capture_run: results/g1_capture/PLACEHOLDER   # set to the re-captured true-oracle run
+capture_run: results/g1_capture/20260711T181514Z   # set to the re-captured true-oracle run
 importance_key: oracle_sum                     # TRUE LU-KV Eq.4 oracle (sum primary)
 
 capture:

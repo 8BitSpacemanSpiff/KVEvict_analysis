@@ -30,7 +30,7 @@ from ..capture.llama_capture import load_model_and_tokenizer, resolved_revision
 from ..utils.hashing import sha256_file, sha256_json, sha256_text, sha256_tensor
 from ..utils.seeds import seed_everything
 from .expected_attention import ExpectedAttentionImportance, prepare_model_for_expected_attention
-from .lukv_oracle import lukv_oracle_importance
+from .lukv_oracle import aggregate_oracle, lukv_oracle_per_head
 
 
 def _git_commit() -> str:
@@ -55,13 +55,12 @@ def capture_doc(model, tok, text, layers, heads, ea_sum, ea_max, max_tokens, chu
             keys = cache.key_cache[lidx]       # [1, n_kv, seq, d] post-RoPE
             values = cache.value_cache[lidx]
             pe = kwargs["position_embeddings"]
-            # true LU-KV Eq.4 oracle (fp32 core)
-            o_sum = lukv_oracle_importance(module, hs, keys, values, pe, aggregation="sum",
-                                           query_chunk=oracle_query_chunk,
-                                           future_window=oracle_future_window)
-            o_max = lukv_oracle_importance(module, hs, keys, values, pe, aggregation="max",
-                                           query_chunk=oracle_query_chunk,
-                                           future_window=oracle_future_window)
+            # true LU-KV Eq.4 oracle (fp32 core), computed once then aggregated
+            per_head, n_groups = lukv_oracle_per_head(module, hs, keys, values, pe,
+                                                      query_chunk=oracle_query_chunk,
+                                                      future_window=oracle_future_window)
+            o_sum = aggregate_oracle(per_head, n_groups, "sum")
+            o_max = aggregate_oracle(per_head, n_groups, "max")
             # deployable Expected-Attention heuristic
             ea_s = ea_sum.importance(module, hs, keys, values)
             ea_m = ea_max.importance(module, hs, keys, values)

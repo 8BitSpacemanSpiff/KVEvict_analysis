@@ -84,34 +84,47 @@ def projected_value_norm(values: torch.Tensor, o_proj_weight: torch.Tensor,
 
 
 @torch.no_grad()
-def lukv_oracle_importance(module, hidden_states, keys, values, position_embeddings,
-                           aggregation: str = "sum", query_chunk: int = 1024,
-                           future_window: int | None = None) -> torch.Tensor:
-    """True Eq. 4 oracle importance per KV head [b, n_kv, seq].
+def lukv_oracle_per_head(module, hidden_states, keys, values, position_embeddings,
+                         query_chunk: int = 1024, future_window: int | None = None):
+    """Per-query-head Eq. 4 oracle importance [b, n_heads, seq] and n_groups.
 
+    Computes the expensive future-attention column-max and projected value once,
+    so multiple GQA aggregations reuse it.
     module: LlamaAttention (q_proj, o_proj, config). keys/values: cache tensors
-    [b, n_kv, seq, d] (post-RoPE keys). position_embeddings: (cos, sin) for RoPE.
+    [b, n_kv, seq, d] (post-RoPE keys). position_embeddings: (cos, sin).
     """
     cfg = module.config
     n_heads = cfg.num_attention_heads
     b, n_kv, seq, d = keys.shape
     n_groups = n_heads // n_kv
-
     # queries (recomputed to match the model exactly: q_proj + same RoPE)
-    q = module.q_proj(hidden_states).view(b, seq, n_heads, d).transpose(1, 2)  # [b,nh,seq,d]
+    q = module.q_proj(hidden_states).view(b, seq, n_heads, d).transpose(1, 2)
     cos, sin = position_embeddings
     q, _ = apply_rotary_pos_emb(q, q, cos, sin)
-    k_rep = repeat_kv(keys, n_groups)  # [b, nh, seq, d]
+    k_rep = repeat_kv(keys, n_groups)
+    maxfut = max_future_attention(q, k_rep, query_chunk=query_chunk, future_window=future_window)
+    pvn = projected_value_norm(values, module.o_proj.weight, n_heads, n_groups)
+    return maxfut * pvn, n_groups  # [b, n_heads, seq], int
 
-    maxfut = max_future_attention(q, k_rep, query_chunk=query_chunk, future_window=future_window)  # [b,nh,seq]
-    pvn = projected_value_norm(values, module.o_proj.weight, n_heads, n_groups)                    # [b,nh,seq]
-    per_head = maxfut * pvn                                                                        # [b,nh,seq]
 
-    per_head = per_head.view(b, n_kv, n_groups, seq)
+def aggregate_oracle(per_head, n_groups, aggregation: str) -> torch.Tensor:
+    """GQA aggregate per-head oracle importance -> per KV head [b, n_kv, seq]."""
+    b, n_heads, seq = per_head.shape
+    ph = per_head.view(b, n_heads // n_groups, n_groups, seq)
     if aggregation == "sum":
-        return per_head.sum(dim=2)
+        return ph.sum(dim=2)
     if aggregation == "max":
-        return per_head.max(dim=2).values
+        return ph.max(dim=2).values
     if aggregation == "mean":
-        return per_head.mean(dim=2)
+        return ph.mean(dim=2)
     raise ValueError(f"aggregation must be sum/max/mean, got {aggregation!r}")
+
+
+@torch.no_grad()
+def lukv_oracle_importance(module, hidden_states, keys, values, position_embeddings,
+                           aggregation: str = "sum", query_chunk: int = 1024,
+                           future_window: int | None = None) -> torch.Tensor:
+    """True Eq. 4 oracle importance per KV head [b, n_kv, seq]."""
+    per_head, n_groups = lukv_oracle_per_head(
+        module, hidden_states, keys, values, position_embeddings, query_chunk, future_window)
+    return aggregate_oracle(per_head, n_groups, aggregation)
