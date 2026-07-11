@@ -1,0 +1,6 @@
+criterion,required,observed,passed
+P1_positive_pairs,≥14 of 20,19,True
+P2_bootstrap_ci_low,>0,0.46221,True
+P3_synth_reproduction,≥0.70,1.0,True
+P4_layer_coverage,≥4 of 5,5,True
+OVERALL,all,True,True
