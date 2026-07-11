@@ -1,0 +1,18 @@
+{
+  "python": "3.10.20",
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "transformers": "4.53.0",
+  "sklearn": "1.7.2",
+  "safetensors": "0.8.0-rc.0",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "hostname": "dd099475591d",
+  "lukv_commit": "ea6d7fa37bc461694d1a62aee8be25cdb86fe882",
+  "project_commit": "6a9c1ae08eb795fd620acc94aad66e03b60424e9",
+  "smoke_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "smoke_press": "KeyDiffPress(compression_ratio=0.5)",
+  "note": "Smoke uses a small OPEN Llama-arch model (same transformers 4.53.0 LlamaAttention/RoPE path). Scientific G0/G1 target is gated meta-llama/Llama-3.1-8B-Instruct (requires HF token; not yet available)."
+}
