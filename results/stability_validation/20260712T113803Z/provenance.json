@@ -1,0 +1,10 @@
+{
+  "run_id": "20260712T113803Z",
+  "stability_run": "results/stability_capture/20260712T113415Z",
+  "oracle_run": "results/g1_longbench_capture/20260712T054705Z",
+  "git_commit": "b744063559e2cbdc7bba0e6dcd1010505f75d560",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false,
+  "config_hash": "f79c8ded653d2267b2d68bac161dda000b9a91fdc59b630aba4eae1299f7742d"
+}
