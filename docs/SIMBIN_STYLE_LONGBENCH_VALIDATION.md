@@ -2,6 +2,8 @@
 
 Date: 2026-07-12 · Validation-only · Branch: feature/geometry-simbin-study
 
+> **⚠ Regime note (budget = RETAINED fraction).** The budget labels below are **tokens retained**: `budget = round(frac·n)`. So **"25%" = retain 25% = EVICT 75%** and **"12.5%" = retain 12.5% = EVICT 87.5%** — a **severe-compression** regime. This is **not** the canonical KeyDiff/SimBin **evict-25% (retain-75%)** operating point, and these numbers must **not** be read as a mild-regime KeyDiff/SimBin reproduction. At the native retain-75% regime, exact KeyDiff is near-lossless (KeyDiff − full = +0.005 [−0.003, +0.015] on HotpotQA) while SimBin still does not beat KeyDiff. See `docs/BUDGET_REGIME_AUDIT.md`.
+
 - 32 frozen validation docs · model @ `0e9e39f249a16976918f6564b8830bc894c89659` · Transformers 4.53.0 · **greedy** · block 128 · protect sink 4 + recent 128 (all arms) · SimBin seeds [0, 1, 2] (median).
 - eval scored: **False** · generation: **True**. Metric: LongBench qa_f1 (macro over the 6 QA datasets). Per-layer eviction (operational spec §10).
 

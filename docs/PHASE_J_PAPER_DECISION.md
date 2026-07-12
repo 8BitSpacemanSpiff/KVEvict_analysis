@@ -22,6 +22,8 @@ The animating hypothesis was that a **SimBin-style grouping mechanism** — cent
 | Downstream qa_f1 (Phase I) | SimBin − KeyDiff (paired) | −0.028 [−0.060, +0.003] @25%; −0.024 [−0.125, +0.057] @12.5% | **No advantage** |
 | Retained oracle (Phase I) | SimBin vs KeyDiff | 0.351 vs 0.459 @25%; 0.215 vs 0.271 @12.5% | SimBin retains **less** |
 
+> **⚠ Regime scope.** All "25% / 12.5%" figures above and in F/G are **retained** fractions — i.e. **evict-75% / evict-87.5%**, a *severe*-compression regime, not the canonical KeyDiff/SimBin evict-25% point (`docs/BUDGET_REGIME_AUDIT.md`). A minimal HotpotQA check at the native **retain-75% (evict-25%)** regime shows (a) exact KeyDiff is near-lossless vs full KV (+0.005 [−0.003, +0.015]) and (b) SimBin still does **not** beat KeyDiff (−0.032 [−0.085, +0.007], n=7). So the SimBin-vs-KeyDiff null is not a severe-regime artifact, but the KeyDiff-vs-full comparisons here must be read as *severe*-regime and not presented as a mild-regime reproduction.
+
 The Phase I "different-tokens advantage" trigger (beat KeyDiff **and** retain less oracle) required the *conjunction*. SimBin retains less oracle **and scores lower** — it drops tokens the oracle wants and is not compensated elsewhere. **Trigger not met → oracle-split extension and Phase D.2 correctly do not run.** The offline null (F/G) is now confirmed downstream.
 
 **Why SimBin loses, mechanistically (all recorded):**

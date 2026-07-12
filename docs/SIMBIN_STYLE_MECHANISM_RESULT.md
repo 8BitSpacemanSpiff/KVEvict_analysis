@@ -2,6 +2,8 @@
 
 Date: 2026-07-12 · Validation-only · CPU-only · Branch: feature/geometry-simbin-study
 
+> **⚠ Regime note (budget = RETAINED fraction).** Budgets here are **retained** (`B = round(frac·n)`, `E = n − B` evicted). So **25% = evict 75%** and **12.5% = evict 87.5%** — a **severe-compression** offline regime, **not** the canonical KeyDiff/SimBin evict-25% point. The KeyDiff-within-bin and global-KeyDiff arms in this factorial are therefore severe-regime comparisons; do not read them as a mild-regime KeyDiff reproduction. See `docs/BUDGET_REGIME_AUDIT.md`.
+
 - Capture: `results/g1_longbench_capture/20260712T054705Z` · 32 docs · eval scored: **False** · generation: **False**
 - Utility = retained decode-oracle mass; **fraction = retained / global-oracle ceiling** (top-B by oracle). Higher = better. Hyperplane seeds median-collapsed; examples bootstrapped.
 - Primary arm: `lsh_post_centered_webster_oldest` (centred post-RoPE LSH + Webster evictions + oldest-within-bin).

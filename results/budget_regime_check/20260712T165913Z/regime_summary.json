@@ -1,0 +1,193 @@
+{
+  "phase": "budget-regime-audit-check",
+  "dataset": "hotpotqa",
+  "split": "validation",
+  "eval_scored": false,
+  "generation": true,
+  "greedy": true,
+  "created_at": "2026-07-12T17:06:52Z",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "transformers": "4.53.0",
+  "n_docs": 7,
+  "block": 128,
+  "protection": {
+    "n_sink": 4,
+    "n_recent": 128
+  },
+  "simbin_seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": [
+    "retain75",
+    "fix8192",
+    "fix6144"
+  ],
+  "prompt_template_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+  "summary": {
+    "per_condition": {
+      "retain75": {
+        "definition": "retain 75%",
+        "realized_retained_frac": {
+          "mean": 0.7500010417776679,
+          "min": 0.749964823413536,
+          "max": 0.7500585617240572
+        },
+        "realized_evicted_frac": {
+          "mean": 0.2499989582223321,
+          "min": 0.24994143827594284,
+          "max": 0.250035176586464
+        },
+        "macro": {
+          "full_kv": {
+            "point": 0.15376775271512114,
+            "ci_low": 0.08075187969924813,
+            "ci_high": 0.2481704260651629,
+            "bootstrap_sd": 0.042651026807142285
+          },
+          "keydiff": {
+            "point": 0.15873015873015875,
+            "ci_low": 0.08412698412698413,
+            "ci_high": 0.25079365079365085,
+            "bootstrap_sd": 0.04268410628769495
+          },
+          "simbin": {
+            "point": 0.12701080432172868,
+            "ci_low": 0.07278911564625852,
+            "ci_high": 0.1784580498866213,
+            "bootstrap_sd": 0.02682659058008105
+          }
+        },
+        "paired_simbin_minus_keydiff": {
+          "point": -0.031719354408430045,
+          "ci_low": -0.0854341736694678,
+          "ci_high": 0.007282913165266088,
+          "bootstrap_sd": 0.024429384133258385
+        },
+        "paired_keydiff_minus_full": {
+          "point": 0.004962406015037599,
+          "ci_low": -0.0031746031746031733,
+          "ci_high": 0.015238095238095248,
+          "bootstrap_sd": 0.0047749846215459175
+        },
+        "paired_simbin_minus_full": {
+          "point": -0.02675694839339245,
+          "ci_low": -0.08185941043083901,
+          "ci_high": 0.01226399331662489,
+          "bootstrap_sd": 0.024938589242184565
+        },
+        "n_docs_compressed": 7
+      },
+      "fix8192": {
+        "definition": "fixed 8192 tokens",
+        "realized_retained_frac": {
+          "mean": 0.804035535833202,
+          "min": 0.5245901639344263,
+          "max": 1.0
+        },
+        "realized_evicted_frac": {
+          "mean": 0.19596446416679802,
+          "min": 0.0,
+          "max": 0.47540983606557374
+        },
+        "macro": {
+          "full_kv": {
+            "point": 0.15376775271512114,
+            "ci_low": 0.08075187969924813,
+            "ci_high": 0.2481704260651629,
+            "bootstrap_sd": 0.042651026807142285
+          },
+          "keydiff": {
+            "point": 0.14770714665451506,
+            "ci_low": 0.07552669552669553,
+            "ci_high": 0.24204260651629045,
+            "bootstrap_sd": 0.043440105006323344
+          },
+          "simbin": {
+            "point": 0.09543441938178783,
+            "ci_low": 0.04678362573099415,
+            "ci_high": 0.14019632414369257,
+            "bootstrap_sd": 0.02397410304102426
+          }
+        },
+        "paired_simbin_minus_keydiff": {
+          "point": -0.05227272727272727,
+          "ci_low": -0.13084415584415585,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.03649542886798769
+        },
+        "paired_keydiff_minus_full": {
+          "point": -0.006060606060606062,
+          "ci_low": -0.018181818181818188,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.005533521720049776
+        },
+        "paired_simbin_minus_full": {
+          "point": -0.058333333333333334,
+          "ci_low": -0.13690476190476192,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.037748698397579904
+        },
+        "n_docs_compressed": 3
+      },
+      "fix6144": {
+        "definition": "fixed 6144 tokens",
+        "realized_retained_frac": {
+          "mean": 0.7458837947320445,
+          "min": 0.39344262295081966,
+          "max": 1.0
+        },
+        "realized_evicted_frac": {
+          "mean": 0.25411620526795553,
+          "min": 0.0,
+          "max": 0.6065573770491803
+        },
+        "macro": {
+          "full_kv": {
+            "point": 0.15376775271512114,
+            "ci_low": 0.08075187969924813,
+            "ci_high": 0.2481704260651629,
+            "bootstrap_sd": 0.042651026807142285
+          },
+          "keydiff": {
+            "point": 0.17281537176274023,
+            "ci_low": 0.08646616541353383,
+            "ci_high": 0.2769423558897243,
+            "bootstrap_sd": 0.0483464624067539
+          },
+          "simbin": {
+            "point": 0.07757727652464495,
+            "ci_low": 0.02380952380952381,
+            "ci_high": 0.1312280701754386,
+            "bootstrap_sd": 0.026523226491707953
+          }
+        },
+        "paired_simbin_minus_keydiff": {
+          "point": -0.09523809523809525,
+          "ci_low": -0.22222222222222227,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.06127374771657162
+        },
+        "paired_keydiff_minus_full": {
+          "point": 0.019047619047619046,
+          "ci_low": 0.0,
+          "ci_high": 0.044444444444444446,
+          "bootstrap_sd": 0.012086862425189686
+        },
+        "paired_simbin_minus_full": {
+          "point": -0.07619047619047618,
+          "ci_low": -0.1904761904761905,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.05310666523199788
+        },
+        "n_docs_compressed": 3
+      }
+    }
+  },
+  "config_hash": "52452c2b85483bbd3aa82a1980215f9cdf3d253907742e9580f5f6026a1fc59d",
+  "git_commit": "9191e4109035883f1b25ca1499bbea7de10a41f3",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}
