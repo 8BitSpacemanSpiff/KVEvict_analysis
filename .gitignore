@@ -51,3 +51,4 @@ results/**/early_anchor_raw.jsonl
 results/**/downstream_raw.jsonl
 results/**/deployable_raw.jsonl
 results/**/regime_raw.jsonl
+results/**/meanfix_raw.jsonl

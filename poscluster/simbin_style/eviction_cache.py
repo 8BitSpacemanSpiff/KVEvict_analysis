@@ -111,20 +111,25 @@ class SimBinEvictor(Evictor):
             self._basis_gpu[key] = torch.tensor(hp, dtype=torch.float32, device=device)
         return self._basis_gpu[key][:, :bits]
 
-    def _keep_indices(self, layer, keys, positions, budget):
+    def _keep_indices(self, layer, keys, positions, budget, mu=None, Lt=None):
+        """`mu`: [H,1,d] centring anchor (default = candidate-cache mean, computed here).
+        `Lt`: token count for the bit schedule (default = cur = candidate-after-append)."""
         from .hyperplanes import num_bits_for_length
         from .webster import webster_evictions
         H, cur, d = keys.shape
-        Kc = keys - keys.mean(dim=1, keepdim=True)                      # centre per head (GPU)
+        mean = keys.mean(dim=1, keepdim=True) if mu is None else mu      # candidate vs stored anchor
+        Kc = keys - mean                                                # centre per head (GPU)
         kcat = Kc.permute(1, 0, 2).reshape(cur, H * d)                  # [cur, H*d] (GPU)
-        bits = max(1, min(self.max_bits, num_bits_for_length(cur, "primary")))
-        Hpl = self._hyperplanes(H * d, bits, keys.device)              # [H*d, bits] (GPU)
+        L = cur if Lt is None else int(Lt)
+        bits = max(1, min(self.max_bits, num_bits_for_length(L, "primary")))
+        Hpl = self._hyperplanes(H * d, bits, keys.device)              # first `bits` of fixed bank
         b = (kcat @ Hpl >= 0).to(torch.int64)                          # [cur, bits] (GPU)
         powers = (1 << torch.arange(bits, device=keys.device, dtype=torch.int64))
         labels = (b * powers).sum(1).cpu().numpy()                      # [cur] -> CPU (small)
         prot = self._protected(positions, None, budget)
         E = cur - budget
         evict = np.zeros(cur, bool)
+        quota = {}
         nonprot = np.nonzero(~prot)[0]
         if E > 0 and len(nonprot):
             lab_np = labels[nonprot]
@@ -133,12 +138,67 @@ class SimBinEvictor(Evictor):
             e = webster_evictions(occ, min(E, int(occ.sum())))
             for g, ug in enumerate(uniq):
                 eg = int(e[g])
+                quota[int(ug)] = eg
                 if eg <= 0:
                     continue
                 members = nonprot[lab_np == ug]
                 oldest = members[np.argsort(positions[members])[:eg]]   # smallest position first
                 evict[oldest] = True
-        return np.nonzero(~evict)[0]
+        keep = np.nonzero(~evict)[0]
+        if getattr(self, "_trace", None) is not None and layer == self._trace_layer:
+            self._trace.append({"event": len(self._trace), "cur": int(cur), "bits": int(bits),
+                                "labels": labels.copy(), "quota": dict(quota), "keep": keep.copy()})
+        return keep
+
+
+class SimBinRunningMeanEvictor(SimBinEvictor):
+    """Corrected mean-update timing (docs/PHASE_B_PRIME notes / mean-fix): the centring
+    anchor at event t is the mean of the cache RETAINED after event t-1 (carried forward),
+    NOT the current candidate cache's mean. First event bootstraps with the candidate mean
+    (no prior retained cache). `l_mode` picks the bit-schedule length L_t:
+      candidate = cur (candidate-after-append; matches the previous arm's L_t)
+      retained  = budget (retained-cache size)
+      processed = max absolute position + 1 (total tokens processed so far)
+    Everything else (fixed ordered hyperplane bank, Webster, oldest-within-bin, protection)
+    is identical to SimBinEvictor, so this isolates mean timing (and, via l_mode, L_t)."""
+    def __init__(self, n_layers, n_sink=4, n_recent=128, seed=0, max_bits=8, l_mode="candidate"):
+        super().__init__(n_layers, n_sink, n_recent, seed, max_bits)
+        assert l_mode in ("candidate", "retained", "processed")
+        self.l_mode = l_mode
+        self._mean = [None] * n_layers          # per-layer running anchor [H,1,d]
+
+    def reset(self, n_layers):
+        super().reset(n_layers)
+        self._mean = [None] * n_layers
+
+    def apply(self, cache, budget):
+        for l in range(len(cache.key_cache)):
+            k = cache.key_cache[l]
+            cur = k.shape[2]
+            if self.pos[l] is None:
+                self.pos[l] = np.arange(cur)
+            else:
+                grown = cur - len(self.pos[l])
+                if grown > 0:
+                    start = int(self.pos[l][-1]) + 1 if len(self.pos[l]) else 0
+                    self.pos[l] = np.concatenate([self.pos[l], np.arange(start, start + grown)])
+            if cur <= budget:
+                continue
+            keys = k[0].float()                                          # [H, cur, d]
+            mu = keys.mean(dim=1, keepdim=True) if self._mean[l] is None else self._mean[l]
+            if self.l_mode == "candidate":
+                Lt = cur
+            elif self.l_mode == "retained":
+                Lt = budget
+            else:                                                        # processed
+                Lt = int(self.pos[l].max()) + 1
+            keep = np.sort(np.asarray(self._keep_indices(l, keys, self.pos[l], budget, mu=mu, Lt=Lt)))
+            idx = torch.as_tensor(keep, device=k.device, dtype=torch.long)
+            cache.key_cache[l] = k.index_select(2, idx).contiguous()
+            cache.value_cache[l] = cache.value_cache[l].index_select(2, idx).contiguous()
+            self.pos[l] = self.pos[l][keep]
+            # carry the RETAINED-cache mean forward as the next event's anchor
+            self._mean[l] = keys.index_select(1, idx).mean(dim=1, keepdim=True)
 
 
 def generate_with_eviction(model, tok, prompt_ids, evictor, budget, max_new_tokens,
