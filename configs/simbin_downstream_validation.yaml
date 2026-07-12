@@ -1,0 +1,12 @@
+# Phase I — SimBin downstream LongBench validation (operational spec). Validation-only.
+experiment: simbin_downstream
+protocol_version: "1.3"
+mode: validation
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+oracle_run: results/g1_longbench_capture/20260712T054705Z
+data:
+  manifest: data_manifests/g1_longbench_v1.json
+  split: validation
+output_dir: results/simbin_downstream_validation
