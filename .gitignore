@@ -49,3 +49,4 @@ results/**/stability_raw.jsonl
 results/**/early_anchor_raw.jsonl
 /results/early_anchor_capture/*/captures/
 results/**/downstream_raw.jsonl
+results/**/deployable_raw.jsonl

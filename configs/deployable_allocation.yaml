@@ -1,0 +1,18 @@
+# Phase B-prime Stage 1 — fully deployable offline allocation test.
+# Validation-only, CPU-only, over the recovered bit-exact G1 decode-oracle capture.
+# Within-group selector = actual KeyDiff (not the oracle). No eval, no generation.
+experiment: b_prime_deployable_allocation
+mode: validation
+
+capture_run: results/g1_longbench_capture/20260712T054705Z
+importance_key: oracle_sum
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+
+cluster_counts: [16, 32]        # B-prime restricts to C in {16, 32}
+seeds: [101, 202, 303]          # frozen learned-cluster seeds (seed-median collapse)
+budgets_frac: [0.25, 0.125]
+n_jobs: 24
+output_dir: results/deployable_allocation

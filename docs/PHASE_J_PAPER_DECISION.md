@@ -2,6 +2,8 @@
 
 Date: 2026-07-12 · Branch: feature/geometry-simbin-study · **Decision memo — the paper call is the researcher's; this is the evidence-grounded recommendation.**
 
+> **Decision (2026-07-12): Option B, narrowed to "B-prime" — a fully deployable allocation test.** Do NOT unlock eval or run D.2 yet, and do NOT ship under the claim that A4 is already a deployable method. The A4 gain in G1A was measured with the **oracle** `oracle_sum` selector *inside* each group; A4 only sets the per-group quota. B-prime first re-tests the allocation profile with an **actual within-group KeyDiff selector** (offline, reusing tensors), gated on D1 beating D0, then a larger clean downstream run. Operational spec: `docs/PHASE_B_PRIME_SPEC.md`. The two corrections below are applied.
+
 All results below are on the **decode LU-KV oracle proxy** with **eval / holdout / eval_v2 LOCKED** (every phase `eval_scored=False`). No claim here is a task-accuracy SOTA claim.
 
 ---
@@ -23,20 +25,20 @@ The Phase I "different-tokens advantage" trigger (beat KeyDiff **and** retain le
 **Why SimBin loses, mechanistically (all recorded):**
 - The weak link is **oldest-within-bin**: KeyDiff-*within*-bin beats oldest by +0.126 [+0.101, +0.150]. Oldest also evicts every sink (sink retention 0.000).
 - LSH bins *do* beat raw position bins (+0.138), and Webster beats equal (+0.037) — but these gains are swamped by the selector deficit. Centring is inert (−0.006); Webster ≈ Hamilton (0).
-- The bins are **primarily positional sectors**: F.1 paired position-perm is more disruptive than content-perm (delta_PC +0.023 [+0.015, +0.032]; AMI vs matched position bins +0.185). Labels: 7 position-dominant / 10 mixed / 2 content-dominant / 1 unresolved. The genuine content residual is tiny (~0.01–0.02 cosine).
+- The bins **exhibit mixed position/content geometry with a modest overall positional tilt and several strongly position-dominant heads**: F.1 paired position-perm is more disruptive than content-perm, but the overall causal contrast delta_PC = +0.023 [+0.015, +0.032] sits **below the pre-declared 0.05 dominance threshold**; of 20 units, 10 were labelled mixed, 7 position-dominant, 2 content-dominant, 1 unresolved (AMI vs matched position bins +0.185). The genuine content residual is small (~0.01–0.02 cosine).
 
 ## 3. The result that *did* survive: allocation, not grouping
 
 The one clearly-positive, coherent finding is **G1A (grouping × allocation)**:
 - Oracle-optimal allocation (A3) recovers the full-KV ceiling **exactly** (f = 1.0000).
 - Oracle-mass allocation (A2) recovers ~0.73 (learned) / ~0.57 (position) of the A0 regret.
-- **KeyDiff-profiled** allocation (A4) recovers a small-but-real positive fraction on both grouping families, CIs excluding 0.
+- **KeyDiff-profiled** allocation (A4): a deployable KeyDiff-derived allocation *profile* recovers a positive fraction **under an oracle within-group selector** (CIs excluding 0, both grouping families); **end-to-end deployable validation remains pending** (A4 sets only the per-group quota — the token choice inside each group is still the oracle `oracle_sum` selector). This is the gap B-prime closes.
 - Equal allocation (A1) does not help; density-dispersion ↔ regret ρ ≈ +0.46 (learned) / +0.28 (position).
 
 This reframes the whole canonical-G1 negative (clusters and position bins both score *below* matched-random headroom, H_C < 0 and H_P < 0 across all 6 configs): the deficit is **not** that grouping lacks structure — it is that occupancy-proportional quotas under-serve concentrated importance. **The lever is budget allocation across groups; the grouping mechanism is largely interchangeable and mostly encodes position.**
 
 Supporting geometry (D / D.1), which makes the allocation story mechanistic rather than empirical:
-- Importance is strongest along the **radial** axis: partial ρ(importance, −key_norm) = −0.115 [−0.124, −0.104]; angular adds a weak independent −0.089; Euclidean-to-mean adds ≈0.
+- Importance is strongest along the **radial** axis: raw key-norm partial ρ(key_norm, importance) = **−0.115** [−0.124, −0.104] (larger norm → less important). KeyDiff angular distinctiveness adds a weak independent partial ρ(KeyDiff score, importance) = **+0.089** [+0.076, +0.103] (more distinctive → more important); Euclidean-to-mean adds ≈0.
 - **Exact KeyDiff agrees weakly-positively** with decode importance (ρ = +0.278 [+0.251, +0.306]) — retracting the earlier "KeyDiff keeps less-important outliers" claim. This is *why* KeyDiff-within-bin and KeyDiff-profiled allocation both work.
 - RoPE **reduces** raw directional concentration (post−pre MRL −0.154), contradicting the "RoPE sharpens anisotropy" premise.
 
@@ -46,7 +48,7 @@ Non-surviving side-narratives (correctly not forced into the paper): cross-layer
 
 **Recommendation: YES — but as a mechanistic *analysis / negative-result* paper, not a method-beats-SOTA paper.** The honest and defensible thesis:
 
-> **"For KV-cache eviction, the grouping mechanism is not the lever — allocation is."** A careful oracle-grounded dissection shows that LSH/SimBin-style grouping, learned clusters, and position bins are largely interchangeable (bins are mostly positional), that a SimBin-style centred-LSH + oldest-within-bin rule confers **no** advantage over exact KeyDiff either offline or downstream, and that the entire cluster/position headroom deficit is explained by budget **allocation**: oracle-optimal quotas recover 100% of the full-KV ceiling, and a deployable KeyDiff-profiled allocation recovers a real positive fraction. KeyDiff's effectiveness is reconciled to key-space geometry (weak radial/angular alignment with decode importance).
+> **"For KV-cache eviction, the grouping mechanism is not the lever — allocation is."** A careful oracle-grounded dissection shows that LSH/SimBin-style grouping, learned clusters, and position bins are largely interchangeable (bins show mixed position/content geometry with a modest positional tilt), that a SimBin-style centred-LSH + oldest-within-bin rule confers **no** advantage over exact KeyDiff either offline or downstream, and that the cluster/position headroom deficit is explained by budget **allocation**: oracle-optimal quotas recover 100% of the full-KV ceiling, and a KeyDiff-derived allocation profile recovers a positive fraction under an oracle within-group selector (deployable end-to-end validation pending, B-prime). KeyDiff's effectiveness is reconciled to key-space geometry (weak radial/angular alignment with decode importance).
 
 This is a genuine contribution: it kills a plausible-but-wrong mechanism (SimBin grouping) with converging offline+downstream evidence, and redirects to the axis that matters (allocation), with the geometry to explain why. Negative/reframing results of this rigor are publishable at an analysis venue (workshop or findings-track).
 
