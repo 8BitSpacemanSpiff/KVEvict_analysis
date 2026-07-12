@@ -157,8 +157,9 @@ def _probe(items_by_key, rc, res=8, folds=4):
         for x in Xshuf:
             rng.shuffle(x)                          # occupancy-preserving label shuffle
         ba_rand, _ = run_cv(Xshuf)
-        out[key] = {"balanced_accuracy": ba, "macro_f1": mf, "chance": 1.0 / res,
-                    "random_label_balanced_accuracy": ba_rand}
+        st, l, h = key
+        out[f"{st}_L{l}H{h}"] = {"balanced_accuracy": ba, "macro_f1": mf, "chance": 1.0 / res,
+                                 "random_label_balanced_accuracy": ba_rand}
     return out
 
 
