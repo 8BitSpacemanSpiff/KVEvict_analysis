@@ -89,19 +89,20 @@ def main(run_dir):
              "fixed at layer 0. And Δ_suff is NEGATIVE for every deep layer "
              f"(mass {min(dsuff):+.2f}…{max(dsuff):+.2f}): layer-0 status predicts deep importance WORSE "
              "than the same-layer status, i.e. establishment is deeper, not earliest.")
-    L.append(f"- **Lexical association: SUPPORTED (strongly at layer 0).** Held-out token-identity "
-             f"repeatability at layer 0 = {held0:+.2f} (a token's layer-0 anchor status is almost fully "
-             "determined by its identity across contexts), decaying in middle layers. So layer-0 status "
-             "IS lexical — but transient.")
-    L.append(f"- **Not produced by received-attention dynamics: SUPPORTED.** Controlled absorption "
-             f"ρ(mass, inward-movement | R, position) ≈ 0 (Euclidean {ci(s['absorption']['E_pooled'],3)}, "
-             f"angular {ci(s['absorption']['A_pooled'],3)}); the odd/even received-mass split gate is "
-             f"clean ({ci(s['oddeven_received_mass_stability'],2)}). Attention is not the driver.")
-    L.append(f"- **Net:** the hypothesis holds on its *lexical* and *not-by-attention* claims, but NOT on "
-             "the *early-established* (layer-0 → carried-forward) claim — layer-0 status is lexical yet "
-             "reorganized in the first few layers; the stable/importance-relevant status emerges deeper "
-             f"(middle-vs-edge stability contrast S_E = {s['middle_vs_edge_stability_E']:+.2f}). "
-             "Oracle-based sufficiency rows are provisional (§10).")
+    L.append(f"- **Lexical, but transient.** **Layer-0 anchor status is strongly lexical but transient. "
+             "It is substantially reorganized in layers 0–3, while a more stable and importance-relevant "
+             f"status appears deeper.** (Held-out token-identity repeatability at layer 0 = {held0:+.2f}, "
+             "decaying in middle layers.)")
+    L.append(f"- **No evidence for received-attention absorption: received-attention mass does not predict "
+             "one-block movement toward the anchor after starting-rank and position controls.** Controlled "
+             f"ρ ≈ 0 (Euclidean {ci(s['absorption']['E_pooled'],3)}, angular {ci(s['absorption']['A_pooled'],3)}); "
+             f"the odd/even received-mass split gate is clean ({ci(s['oddeven_received_mass_stability'],2)}).")
+    L.append(f"- **Net:** the *lexical* claim holds only at layer 0 and does not carry forward; the "
+             "*early-established* (layer-0 → carried-forward) claim is NOT supported; and there is no "
+             "evidence for attention-driven absorption. The stable, importance-relevant status emerges "
+             f"deeper (middle-vs-edge stability contrast S_E = {s['middle_vs_edge_stability_E']:+.2f}). "
+             "**Decode-oracle sufficiency rows remain explicitly PROVISIONAL — the decode-query "
+             "self-split gate (§10) is unavailable.**")
     L.append("\n### Eval status\n- No generation, no eval "
              f"(`eval_scored={s['eval_scored']}`, `generation={s['generation']}`). Eval remains locked.")
 
