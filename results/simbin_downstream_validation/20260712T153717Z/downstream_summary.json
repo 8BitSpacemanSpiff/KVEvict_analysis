@@ -1,0 +1,219 @@
+{
+  "phase": "I-simbin-downstream",
+  "split": "validation",
+  "eval_scored": false,
+  "generation": true,
+  "greedy": true,
+  "created_at": "2026-07-12T16:09:32Z",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "transformers": "4.53.0",
+  "n_docs": 32,
+  "budgets": [
+    0.125,
+    0.25
+  ],
+  "block": 128,
+  "protection": {
+    "n_sink": 4,
+    "n_recent": 128
+  },
+  "simbin_seeds": [
+    0,
+    1,
+    2
+  ],
+  "prompt_template_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+  "summary": {
+    "per_budget": {
+      "0.125": {
+        "macro": {
+          "full_kv": {
+            "point": 0.1536707947524374,
+            "ci_low": 0.10624813158362025,
+            "ci_high": 0.2097124680544547,
+            "bootstrap_sd": 0.026160093464967157
+          },
+          "recent": {
+            "point": 0.11204814818746056,
+            "ci_low": 0.06239657485086229,
+            "ci_high": 0.17029764783440376,
+            "bootstrap_sd": 0.02739137589082944
+          },
+          "keydiff": {
+            "point": 0.13348728538880245,
+            "ci_low": 0.05913728695504388,
+            "ci_high": 0.23001795629102134,
+            "bootstrap_sd": 0.04353087973485043
+          },
+          "simbin": {
+            "point": 0.10929244739893976,
+            "ci_low": 0.06502750370440062,
+            "ci_high": 0.15935366083384897,
+            "bootstrap_sd": 0.024078944088738008
+          }
+        },
+        "retained_oracle": {
+          "full_kv": {
+            "point": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "bootstrap_sd": 0.0
+          },
+          "recent": {
+            "point": 0.21820629582507536,
+            "ci_low": 0.17397670849692076,
+            "ci_high": 0.27079491028824115,
+            "bootstrap_sd": 0.024935398829861122
+          },
+          "keydiff": {
+            "point": 0.27137288108933716,
+            "ci_low": 0.24436217654205392,
+            "ci_high": 0.30046621964604125,
+            "bootstrap_sd": 0.014299803937358791
+          },
+          "simbin": {
+            "point": 0.21501468390148754,
+            "ci_low": 0.17262684865486033,
+            "ci_high": 0.2659710619261993,
+            "bootstrap_sd": 0.02395874467325841
+          }
+        },
+        "by_dataset": {
+          "2wikimqa": {
+            "full_kv": 0.20817114308451348,
+            "keydiff": 0.2496894409937888,
+            "simbin": 0.1363553812066398
+          },
+          "hotpotqa": {
+            "full_kv": 0.15376775271512114,
+            "keydiff": 0.05308790182739763,
+            "simbin": 0.04761904761904762
+          },
+          "multifieldqa_en": {
+            "full_kv": 0.21750042671889594,
+            "keydiff": 0.2676958176171325,
+            "simbin": 0.1642378358968221
+          },
+          "musique": {
+            "full_kv": 0.09523809523809525,
+            "keydiff": 0.0,
+            "simbin": 0.35
+          },
+          "narrativeqa": {
+            "full_kv": 0.047619047619047616,
+            "keydiff": 0.0,
+            "simbin": 0.047619047619047616
+          },
+          "qasper": {
+            "full_kv": 0.08800947351915829,
+            "keydiff": 0.046380168228907726,
+            "simbin": 0.0361692201418938
+          }
+        },
+        "paired_simbin_minus_keydiff": {
+          "point": -0.02419483798986272,
+          "ci_low": -0.12506636730704696,
+          "ci_high": 0.056936706130017264,
+          "bootstrap_sd": 0.04648543295799368
+        }
+      },
+      "0.25": {
+        "macro": {
+          "full_kv": {
+            "point": 0.1536707947524374,
+            "ci_low": 0.10624813158362025,
+            "ci_high": 0.2097124680544547,
+            "bootstrap_sd": 0.026160093464967157
+          },
+          "recent": {
+            "point": 0.10572786164330325,
+            "ci_low": 0.06818339461858357,
+            "ci_high": 0.1478943093838382,
+            "bootstrap_sd": 0.020273403750464006
+          },
+          "keydiff": {
+            "point": 0.12801821788997012,
+            "ci_low": 0.08833381203632572,
+            "ci_high": 0.17007404658116748,
+            "bootstrap_sd": 0.020767931030881766
+          },
+          "simbin": {
+            "point": 0.10020650296116485,
+            "ci_low": 0.06037280638088953,
+            "ci_high": 0.14612963045609736,
+            "bootstrap_sd": 0.021643616837415263
+          }
+        },
+        "retained_oracle": {
+          "full_kv": {
+            "point": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "bootstrap_sd": 0.0
+          },
+          "recent": {
+            "point": 0.35621942011639474,
+            "ci_low": 0.29633114105323327,
+            "ci_high": 0.421178337559104,
+            "bootstrap_sd": 0.031875538628816306
+          },
+          "keydiff": {
+            "point": 0.45926532717421653,
+            "ci_low": 0.42756409055087713,
+            "ci_high": 0.4909322043019347,
+            "bootstrap_sd": 0.01608012737563572
+          },
+          "simbin": {
+            "point": 0.3512750912535315,
+            "ci_low": 0.2972491706182093,
+            "ci_high": 0.41097279553689675,
+            "bootstrap_sd": 0.029060832080768047
+          }
+        },
+        "by_dataset": {
+          "2wikimqa": {
+            "full_kv": 0.20817114308451348,
+            "keydiff": 0.16390977443609023,
+            "simbin": 0.12937538651824365
+          },
+          "hotpotqa": {
+            "full_kv": 0.15376775271512114,
+            "keydiff": 0.12356532356532357,
+            "simbin": 0.04898882629975067
+          },
+          "multifieldqa_en": {
+            "full_kv": 0.21750042671889594,
+            "keydiff": 0.1628998779682867,
+            "simbin": 0.17706601574462127
+          },
+          "musique": {
+            "full_kv": 0.09523809523809525,
+            "keydiff": 0.18,
+            "simbin": 0.10526315789473684
+          },
+          "narrativeqa": {
+            "full_kv": 0.047619047619047616,
+            "keydiff": 0.09523809523809525,
+            "simbin": 0.047619047619047616
+          },
+          "qasper": {
+            "full_kv": 0.08800947351915829,
+            "keydiff": 0.04970730916280902,
+            "simbin": 0.060868839362058225
+          }
+        },
+        "paired_simbin_minus_keydiff": {
+          "point": -0.027811714928805256,
+          "ci_low": -0.06018892423017434,
+          "ci_high": 0.00265897448033097,
+          "bootstrap_sd": 0.01619140040736098
+        }
+      }
+    }
+  },
+  "config_hash": "9995a3c43060f3bdb331efd47b3f2dbfe1e3e001d708d689652492edb6b4fc9f",
+  "git_commit": "e035100c7a5a6aaef8da5c26dc304a3ee3124e9c",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}
