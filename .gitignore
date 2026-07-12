@@ -52,3 +52,4 @@ results/**/downstream_raw.jsonl
 results/**/deployable_raw.jsonl
 results/**/regime_raw.jsonl
 results/**/meanfix_raw.jsonl
+results/**/sinkprot_raw.jsonl
