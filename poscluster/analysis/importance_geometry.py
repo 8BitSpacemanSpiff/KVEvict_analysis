@@ -62,21 +62,23 @@ def position_matched_diff(metric: np.ndarray, importance: np.ndarray, n_pos_bins
                           mask: np.ndarray = None) -> float:
     """Within-relative-position-bin low−high importance contrast, aggregated.
 
-    Splits tokens into `n_pos_bins` equal-width relative-position bins; in each bin
-    compares below-median vs above-median importance tokens; returns the occupancy-
-    weighted mean of (mean_low − mean_high). Controls for position (handoff §9.5)."""
+    Splits tokens into `n_pos_bins` equal-width relative-position bins BY THEIR
+    ORIGINAL index and the ORIGINAL sequence length; in each bin compares below-median
+    vs above-median importance tokens; returns the occupancy-weighted mean of
+    (mean_low − mean_high). Masking (e.g. sink/recent exclusion) removes tokens but
+    does NOT recompute/compress their relative positions (handoff §9.5, D.1 §4)."""
     metric = np.asarray(metric, dtype=np.float64)
     importance = np.asarray(importance, dtype=np.float64)
-    n = len(metric)
-    idx = np.arange(n)
+    N = len(metric)                       # ORIGINAL sequence length (before masking)
+    orig_idx = np.arange(N)
     if mask is not None:
         keep = np.asarray(mask, dtype=bool)
-        metric, importance, idx = metric[keep], importance[keep], idx[keep]
-        n = len(metric)
+        metric, importance, orig_idx = metric[keep], importance[keep], orig_idx[keep]
+    n = len(metric)
     if n < 2 * n_pos_bins:
         return float("nan")
-    rel = idx / max(n_pos_bins, 1)  # not used directly; bin by ordinal position below
-    pos_bin = np.minimum((n_pos_bins * np.arange(n) // n).astype(np.int64), n_pos_bins - 1)
+    # relative-position bin from ORIGINAL index / ORIGINAL length (positions not compressed)
+    pos_bin = np.minimum((n_pos_bins * orig_idx // N).astype(np.int64), n_pos_bins - 1)
     diffs, weights = [], []
     for b in range(n_pos_bins):
         m = pos_bin == b

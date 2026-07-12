@@ -89,8 +89,9 @@ def main(run_dir):
              "conflated (this reconciliation is Phase D.1):\n")
     L.append(f"- **Radial (magnitude):** importance ∝ −key-norm (ρ={ci(ksp)}) and −Euclidean "
              f"distance-to-mean (ρ={ci(dsp)}). Important tokens are small-norm and central. Partial "
-             "correlations (D.1) show **key norm is the single strongest independent signal** "
-             "(partial ρ≈−0.12); Euclidean distance adds ~nothing beyond norm.")
+             "correlations (D.1) show **key norm has the largest absolute partial correlation among "
+             "the three tested variables** (partial ρ≈−0.12), though the radial predictors are "
+             "collinear (see D.1 collinearity diagnostics); Euclidean distance adds ~nothing beyond norm.")
     L.append(f"- **Angular (direction / cosine):** importance ∝ −axis-alignment (ρ={ci(asp)}) — "
              "important tokens point in more distinctive directions. This is the axis KeyDiff uses.\n")
     L.append("> **RETRACTION.** A previous version of this doc claimed \"KeyDiff keeps the "
@@ -147,10 +148,13 @@ def main(run_dir):
         L.append("### corr(metric, importance) — KeyDiff score POSITIVE ⇒ keeps important (AGREES)\n")
         L.append("| metric | vs oracle_sum | vs oracle_max | family |")
         L.append("|---|---|---|---|")
-        fam = {"pairwise_kd": "angular", "normalized_anchor_kd": "angular (exact KeyDiff)",
-               "raw_anchor_kd": "angular", "block_local_kd": "angular (B=128)",
+        fam = {"pairwise_objective_score": "angular (pairwise objective)",
+               "normalized_anchor_exact_objective": "angular (exact upstream KeyDiff)",
+               "raw_anchor_paper_evaluated_variant": "angular (paper raw-mean variant)",
+               "isolated_block_anchor_keydiff": "angular (isolated 128-blocks)",
                "euclidean_residual": "radial", "key_norm": "radial"}
-        for m in ["pairwise_kd", "normalized_anchor_kd", "raw_anchor_kd", "block_local_kd",
+        for m in ["pairwise_objective_score", "normalized_anchor_exact_objective",
+                  "raw_anchor_paper_evaluated_variant", "isolated_block_anchor_keydiff",
                   "euclidean_residual", "key_norm"]:
             L.append(f"| {m} | {ci(c[m])} | {ci(cmax[m])} | {fam[m]} |")
         L.append("")
@@ -164,24 +168,43 @@ def main(run_dir):
         L.append(f"| key norm \\| (angular, Euclidean) | {ci(pc['pc_keynorm_given_rest'])} | "
                  f"{'yes (−, strongest)' if pc['pc_keynorm_given_rest']['ci_high']<0 else 'no'} |")
         L.append("")
+        col = d1["collinearity"]
+        apd = d1["abs_partial_norm_minus_angular"]
+        L.append("### Collinearity diagnostics for the three partial-correlation predictors\n")
+        L.append("Rank-based, mean over units (predictors: angular = normalized_anchor_exact_objective, "
+                 "euclidean_residual, key_norm).\n")
+        L.append("| predictor pair | mean Spearman | | predictor | mean VIF |")
+        L.append("|---|---|---|---|---|")
+        pcm = col["predictor_corr_mean"]; vif = col["vif_mean"]
+        L.append(f"| angular–euclidean | {pcm['angular_euclidean']:+.3f} | | angular | {vif['angular']:.2f} |")
+        L.append(f"| angular–key_norm | {pcm['angular_key_norm']:+.3f} | | euclidean | {vif['euclidean']:.2f} |")
+        L.append(f"| euclidean–key_norm | {pcm['euclidean_key_norm']:+.3f} | | key_norm | {vif['key_norm']:.2f} |")
+        L.append(f"\nCondition number of the rank-correlation design: mean "
+                 f"{col['condition_number_mean']:.2f}, max {col['condition_number_max']:.2f}.\n")
         L.append("### Corrected reading (no causal claim)\n")
         L.append("- The **exact KeyDiff score AGREES weakly-positively** with decode-oracle importance "
-                 f"(normalized-anchor ρ = {ci(c['normalized_anchor_kd'])}; block-local B=128 ρ = "
-                 f"{ci(c['block_local_kd'])}). KeyDiff keeps the (weakly) more important tokens; it does "
-                 "NOT preferentially keep the less-important ones.")
-        L.append("- **Key norm is the strongest independent predictor** of importance (partial ρ = "
-                 f"{ci(pc['pc_keynorm_given_rest'])}, small norm ⇒ important). Angular distinctiveness "
-                 f"adds a weak independent positive signal ({ci(pc['pc_angular_given_radial'])}); "
-                 "Euclidean distance adds ~nothing once norm is controlled.")
+                 f"(normalized-anchor ρ = {ci(c['normalized_anchor_exact_objective'])}; isolated-block "
+                 f"B=128 ρ = {ci(c['isolated_block_anchor_keydiff'])}). KeyDiff keeps the (weakly) more "
+                 "important tokens; it does NOT preferentially keep the less-important ones.")
+        L.append("- Among the three tested variables, **key norm has the largest absolute partial "
+                 f"correlation** with importance (partial ρ = {ci(pc['pc_keynorm_given_rest'])}, small "
+                 f"norm ⇒ important); angular distinctiveness adds a weak independent positive signal "
+                 f"({ci(pc['pc_angular_given_radial'])}); Euclidean distance adds ~nothing once norm is "
+                 "controlled. The gap in magnitudes |partial_norm| − |partial_angular| = "
+                 f"{ci(apd)} (example-clustered bootstrap). Interpret alongside the collinearity "
+                 "diagnostics above (radial predictors are correlated).")
         L.append("- **Observation (hypothesis for F–G, not a causal claim):** KeyDiff normalizes keys "
-                 "and is therefore blind to key norm — the single strongest importance signal here. "
-                 "Whether preserving radial/recency information explains any SimBin-style advantage is "
-                 "tested offline in Phases F–G, not asserted here.")
-        L.append("- **Not yet done (handoff D.1 §6a-c, §8-exact):** correlations with the SEPARATE "
+                 "and is therefore blind to key norm — the variable with the largest partial "
+                 "correlation here. Whether preserving radial/recency information explains any "
+                 "SimBin-style advantage is tested offline in Phases F–G, not asserted here.")
+        L.append("- **Isolated-block statistic, NOT a trajectory.** The B=128 row uses an independent "
+                 "anchor within each contiguous 128-token slice; it is NOT a model of the operational "
+                 "KeyDiff cache eviction trajectory.")
+        L.append("- **Not yet done (handoff D.1 §6a-c, exact §8):** correlations with the SEPARATE "
                  "importance components — max future attention, summed future attention, projected-"
                  "value norm — need a small decode-oracle *component* capture (only the combined "
-                 "A×‖vW_O‖ oracle is stored); and the exact upstream BlockPress eviction trajectory "
-                 "(the B=128 result above uses per-block anchors as an offline approximation).")
+                 "A×‖vW_O‖ oracle, sum+max, is stored); and the exact upstream BlockPress eviction "
+                 "trajectory (distinct from the isolated-block statistic above).")
 
     L.append("\n### Eval status\n- No eval data loaded or scored (`eval_scored=False`). Eval remains locked.")
 

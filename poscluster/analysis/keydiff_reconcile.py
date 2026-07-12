@@ -1,18 +1,22 @@
 """Phase D.1 — reconcile KeyDiff's ANGULAR score with RADIAL geometry (importance).
 
 Separates three families that Phase D conflated:
-  ANGULAR (KeyDiff): cosine dissimilarity to an anchor.
-    - pairwise:          s_pair(i) = −Σ_j cos(k_i, k_j)
-    - normalized-anchor: s_norm(i) = −cos(k_i, mean_j normalize(k_j))   [kvpress KeyDiffPress]
-    - raw-anchor:        s_raw(i)  = −cos(k_i, mean_j k_j)              [paper approximation]
+  ANGULAR (KeyDiff cosine dissimilarity to an anchor):
+    - pairwise_objective_score:          s(i) = −Σ_j cos(k_i, k_j)
+    - normalized_anchor_exact_objective: s(i) = −cos(k_i, mean_j normalize(k_j))
+    - raw_anchor_paper_evaluated_variant: s(i) = −cos(k_i, mean_j k_j)
   RADIAL: Euclidean residual ‖k_i − mean(K)‖ and key norm ‖k_i‖ (NOT KeyDiff).
 
 Algebraic identity (⇒ rank-equivalence up to ties):
   Σ_j cos(k_i,k_j) = ⟨u_i, Σ_j u_j⟩ = N·‖μ_u‖·cos(k_i, μ_u),   u=normalize(k),
-so s_pair = (N·‖μ_u‖)·s_norm with N·‖μ_u‖>0 → identical ranking.
+so pairwise_objective_score = (N·‖μ_u‖)·normalized_anchor_exact_objective, N·‖μ_u‖>0
+→ identical ranking. The normalized anchor is thus the EXACT efficient form of the
+pairwise objective. The raw-anchor variant is a distinct (paper-evaluated) statistic:
+the KeyDiff paper reports using the raw-key mean in subsequent experiments even though
+it is only near-rank-equivalent to the pairwise objective.
 
-KeyDiff KEEPS high-score (distinctive) tokens; a POSITIVE corr(score, importance)
-means KeyDiff keeps the more important tokens (agrees).
+KeyDiff KEEPS high-score (angularly distinctive) tokens; a POSITIVE corr(score,
+importance) means KeyDiff keeps the more important tokens (agrees).
 """
 from __future__ import annotations
 
@@ -25,14 +29,15 @@ def _unit(K: np.ndarray) -> np.ndarray:
     return K / np.clip(np.linalg.norm(K, axis=1, keepdims=True), 1e-12, None)
 
 
-def pairwise_keydiff(K: np.ndarray) -> np.ndarray:
-    """s_pair(i) = −Σ_j cos(k_i,k_j), computed in O(n·d) via the unit-sum identity."""
+def pairwise_objective_score(K: np.ndarray) -> np.ndarray:
+    """s(i) = −Σ_j cos(k_i,k_j), computed in O(n·d) via the unit-sum identity."""
     U = _unit(K)
     return -(U @ U.sum(axis=0))
 
 
-def normalized_anchor_keydiff(K: np.ndarray) -> np.ndarray:
-    """s_norm(i) = −cos(k_i, mean_j normalize(k_j)) — exact upstream KeyDiffPress score."""
+def normalized_anchor_exact_objective(K: np.ndarray) -> np.ndarray:
+    """s(i) = −cos(k_i, mean_j normalize(k_j)) — exact efficient form of the pairwise
+    objective (== upstream KeyDiffPress score)."""
     U = _unit(K)
     a = U.mean(axis=0)
     na = np.linalg.norm(a)
@@ -41,8 +46,8 @@ def normalized_anchor_keydiff(K: np.ndarray) -> np.ndarray:
     return -(U @ (a / na))
 
 
-def raw_anchor_keydiff(K: np.ndarray) -> np.ndarray:
-    """s_raw(i) = −cos(k_i, mean_j k_j) — raw-mean anchor approximation."""
+def raw_anchor_paper_evaluated_variant(K: np.ndarray) -> np.ndarray:
+    """s(i) = −cos(k_i, mean_j k_j) — raw-key-mean anchor (paper's evaluated variant)."""
     U = _unit(K)
     mu = np.asarray(K, dtype=np.float64).mean(axis=0)
     nm = np.linalg.norm(mu)
@@ -60,16 +65,17 @@ def key_norm(K: np.ndarray) -> np.ndarray:
     return np.linalg.norm(np.asarray(K, dtype=np.float64), axis=1)
 
 
-def block_local_keydiff(K: np.ndarray, block: int = 128) -> np.ndarray:
-    """KeyDiff normalized-anchor score with a per-block anchor (B=128 boundaries):
-    within each contiguous block the anchor is the mean of that block's normalized
-    keys. Approximates the block-wise upstream trajectory offline (handoff D.1 §8)."""
+def isolated_block_anchor_keydiff(K: np.ndarray, block: int = 128) -> np.ndarray:
+    """Normalized-anchor KeyDiff score computed with an INDEPENDENT anchor inside each
+    contiguous `block`-token slice (the anchor is the mean of that slice's normalized
+    keys). This is an isolated-block statistic, NOT a model of the operational KeyDiff
+    cache eviction trajectory — the true upstream BlockPress trajectory is separate."""
     K = np.asarray(K, dtype=np.float64)
     n = K.shape[0]
     out = np.zeros(n)
     for s in range(0, n, block):
         e = min(s + block, n)
-        out[s:e] = normalized_anchor_keydiff(K[s:e])
+        out[s:e] = normalized_anchor_exact_objective(K[s:e])
     return out
 
 
@@ -98,3 +104,29 @@ def partial_spearman(y: np.ndarray, x: np.ndarray, controls) -> float:
     ry = y - Z @ beta_y
     d = np.linalg.norm(rx) * np.linalg.norm(ry)
     return float(rx @ ry / d) if d > 0 else float("nan")
+
+
+def predictor_diagnostics(cols, names) -> dict:
+    """Rank-based collinearity diagnostics for the partial-correlation predictors.
+
+    cols: list of predictor arrays (same length). Returns the Spearman correlation
+    matrix, per-predictor VIF (1/(1−R²) from regressing each on the others), and the
+    condition number sqrt(λ_max/λ_min) of the rank-correlation matrix.
+    """
+    R = np.column_stack([rankdata(c).astype(np.float64) for c in cols])
+    p = R.shape[1]
+    C = np.corrcoef(R, rowvar=False)
+    vif = {}
+    for j in range(p):
+        others = [k for k in range(p) if k != j]
+        Z = np.column_stack([np.ones(R.shape[0]), R[:, others]])
+        beta, *_ = np.linalg.lstsq(Z, R[:, j], rcond=None)
+        resid = R[:, j] - Z @ beta
+        ss_tot = float(((R[:, j] - R[:, j].mean()) ** 2).sum())
+        r2 = 1.0 - float((resid ** 2).sum()) / ss_tot if ss_tot > 0 else 0.0
+        vif[names[j]] = float(1.0 / max(1e-9, 1.0 - r2))
+    eig = np.linalg.eigvalsh(C)
+    eig = np.clip(eig, 1e-12, None)
+    cond = float(np.sqrt(eig.max() / eig.min()))
+    return {"corr_matrix": {names[i]: {names[k]: float(C[i, k]) for k in range(p)} for i in range(p)},
+            "vif": vif, "condition_number": cond}

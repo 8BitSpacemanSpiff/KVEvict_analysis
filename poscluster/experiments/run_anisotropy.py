@@ -41,6 +41,9 @@ def _unit(doc_id, layer, head, post_rope, cs, imp, rc, hp_seeds, n_pairs, n_pos_
         g = global_metrics(spaces[s], axis, n_pairs=n_pairs, seed=0)
         for k in GLOBAL_KEYS:
             rec[f"{s}__{k}"] = g[k]
+        if s.endswith("_centered"):
+            # the raw-mean axis is ~0 for a centred space; axis alignment is undefined there
+            rec[f"{s}__mean_axis_alignment"] = None
 
     post = spaces["post_raw"]
     postc = spaces["post_centered"]
@@ -74,8 +77,9 @@ def _unit(doc_id, layer, head, post_rope, cs, imp, rc, hp_seeds, n_pairs, n_pos_
 def _agg_global(recs, docs, key):
     by_doc = defaultdict(list)
     for r in recs:
-        if not np.isnan(r[key]):
-            by_doc[r["doc"]].append(r[key])
+        v = r.get(key)
+        if v is not None and not (isinstance(v, float) and np.isnan(v)):
+            by_doc[r["doc"]].append(v)
     d = [x for x in docs if by_doc[x]]
     return _clustered_bootstrap_ci(by_doc, d, 10000, 0) if d else {"point": None}
 
