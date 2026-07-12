@@ -63,11 +63,23 @@ varies. No deployable token selector is introduced in this experiment.
   highest available next-token oracle score across groups. **Invariant:
   U_A3_grouped == U_no_grouping** within numerical tolerance, every unit.
 - **A4 KeyDiff-profiled** (first deployable candidate): profile_mass_g =
-  Σ max(KeyDiff_retention_score, 0) in g, using the exact pinned upstream
-  `KeyDiffPress` score (−cosine to the mean-normalized key); slots ∝ profile_mass
-  with deterministic capacity-aware rounding. Selection inside each group is still
-  the decode oracle. Expected-Attention allocation is deferred (would need inputs
-  not yet captured; avoid another model capture at this stage).
+  Σ (KeyDiff cosine-distance retention weight) in g; slots ∝ profile_mass with
+  deterministic capacity-aware rounding. Selection inside each group is still the
+  decode oracle. Expected-Attention allocation is deferred (would need inputs not
+  yet captured; avoid another model capture at this stage).
+
+  **KeyDiff score / retention weight (resolved 2026-07-12).** The per-token score
+  is the *exact* pinned upstream `KeyDiffPress` score, `s_i = −cos(k_i, anchor)`
+  where `anchor = mean_j normalize(k_j)` (verified equal to upstream in
+  `tests/unit/test_keydiff_profile_equivalence.py`). Empirically `s_i < 0` for
+  ~100% of tokens (keys cluster around their mean direction; max score ≈ −0.29 over
+  120 units), so a literal `max(s_i, 0)` profile is identically zero and would make
+  A4 ≡ A0 by construction. The **non-negative retention weight** is therefore the
+  KeyDiff **cosine distance** `w_i = 1 − cos(k_i, anchor) = 1 + s_i ∈ [0, 2]` —
+  KeyDiff's own stated retention criterion ("distance from the average key
+  pattern"), monotonic in the exact upstream score. `profile_mass_g = Σ_{i∈g} w_i`.
+  This is an allocation-weight (downstream aggregation) choice; it does not modify
+  the upstream scoring definition.
 
 ## Metrics (protocol §17)
 

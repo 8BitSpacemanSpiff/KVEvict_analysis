@@ -137,13 +137,23 @@ def keydiff_scores(keys) -> np.ndarray:
     return (-F.cosine_similarity(K, anchor, dim=-1)).cpu().numpy().astype(np.float64)
 
 
+def keydiff_retention_weight(keys) -> np.ndarray:
+    """Non-negative KeyDiff retention weight per token = cosine distance to the mean
+    key pattern = (1 - cos) = 1 + upstream_score, in [0, 2]. This is KeyDiff's stated
+    retention criterion ("distance from the average key pattern"): more distinctive
+    keys → larger weight. Monotonic in the exact upstream score, and non-degenerate
+    (the raw -cos score is negative for essentially all tokens). See
+    docs/AMENDMENT_G1A_grouping_allocation.md §A4.
+    """
+    return 1.0 + keydiff_scores(keys)  # 1 - cos(key, anchor) >= 0
+
+
 def alloc_keydiff(labels: np.ndarray, keys, budget: int) -> np.ndarray:
-    """A4 — slots ∝ Σ max(KeyDiff score, 0) per group (first deployable candidate)."""
+    """A4 — slots ∝ Σ KeyDiff cosine-distance retention weight per group."""
     labels = np.asarray(labels)
     G = int(labels.max()) + 1
     occ = np.bincount(labels, minlength=G)
-    profile = np.clip(keydiff_scores(keys), 0.0, None)  # non-negative retention scores
-    mass = group_mass(labels, profile, G)
+    mass = group_mass(labels, keydiff_retention_weight(keys), G)
     return weighted_allocate(mass, occ, budget)
 
 

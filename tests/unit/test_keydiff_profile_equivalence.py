@@ -4,7 +4,7 @@ import numpy as np
 import torch
 import pytest
 
-from poscluster.groupings.allocators import keydiff_scores
+from poscluster.groupings.allocators import keydiff_scores, keydiff_retention_weight
 
 kvpress = pytest.importorskip("kvpress")
 from kvpress.presses.keydiff_press import KeyDiffPress  # noqa: E402
@@ -44,3 +44,17 @@ def test_scores_in_valid_cosine_range():
     keys = torch.randn(50, 32).numpy()
     s = keydiff_scores(keys)
     assert np.all(s <= 1.0 + 1e-6) and np.all(s >= -1.0 - 1e-6)
+
+
+def test_retention_weight_is_nonnegative_cosine_distance():
+    # weight = 1 - cos = 1 + score, in [0, 2], and never all-zero for real-ish keys
+    torch.manual_seed(3)
+    keys = torch.randn(60, 32).numpy()
+    s = keydiff_scores(keys)
+    w = keydiff_retention_weight(keys)
+    assert np.allclose(w, 1.0 + s, atol=1e-9)
+    assert np.all(w >= -1e-9) and np.all(w <= 2.0 + 1e-6)
+    assert w.sum() > 0.0                      # non-degenerate profile mass
+    # monotonic in the exact upstream score (more distinctive -> more weight)
+    order_s = np.argsort(s)
+    assert np.all(np.diff(w[order_s]) >= -1e-9)
