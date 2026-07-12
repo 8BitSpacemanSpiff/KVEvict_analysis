@@ -1,0 +1,176 @@
+{
+  "phase": "simbin-meanfix-check",
+  "dataset": "hotpotqa",
+  "regime": "retain-0.75 (evict-0.25)",
+  "split": "validation",
+  "eval_scored": false,
+  "generation": true,
+  "greedy": true,
+  "created_at": "2026-07-12T17:44:40Z",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "transformers": "4.53.0",
+  "n_docs": 7,
+  "block": 128,
+  "protection": {
+    "n_sink": 4,
+    "n_recent": 128
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    "full_kv",
+    "keydiff",
+    "simbin_prev",
+    "simbin_fix_candidate",
+    "simbin_fix_retained",
+    "simbin_fix_processed"
+  ],
+  "l_modes": [
+    "candidate",
+    "retained",
+    "processed"
+  ],
+  "diagnostic": {
+    "doc": "hotpotqa_16k_0118217cf8",
+    "n_prompt": 15616,
+    "budget": 11712,
+    "layer": 15,
+    "n_events_prev": 31,
+    "vs_prev": {
+      "candidate": {
+        "event": 1,
+        "cur": 11840,
+        "bits_a": 7,
+        "bits_b": 7,
+        "labels_changed": 139,
+        "quota_differs": true,
+        "keep_symdiff": 12,
+        "n_events_a": 31,
+        "n_events_b": 31
+      },
+      "retained": {
+        "event": 1,
+        "cur": 11840,
+        "bits_a": 7,
+        "bits_b": 7,
+        "labels_changed": 139,
+        "quota_differs": true,
+        "keep_symdiff": 12,
+        "n_events_a": 31,
+        "n_events_b": 31
+      },
+      "processed": {
+        "event": 1,
+        "cur": 11840,
+        "bits_a": 7,
+        "bits_b": 7,
+        "labels_changed": 139,
+        "quota_differs": true,
+        "keep_symdiff": 12,
+        "n_events_a": 31,
+        "n_events_b": 31
+      }
+    }
+  },
+  "prompt_template_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+  "summary": {
+    "macro": {
+      "full_kv": {
+        "point": 0.15376775271512114,
+        "ci_low": 0.08075187969924813,
+        "ci_high": 0.2481704260651629,
+        "bootstrap_sd": 0.042651026807142285
+      },
+      "keydiff": {
+        "point": 0.15873015873015875,
+        "ci_low": 0.08412698412698413,
+        "ci_high": 0.25079365079365085,
+        "bootstrap_sd": 0.04268410628769495
+      },
+      "simbin_prev": {
+        "point": 0.12701080432172868,
+        "ci_low": 0.07278911564625852,
+        "ci_high": 0.1784580498866213,
+        "bootstrap_sd": 0.02682659058008105
+      },
+      "simbin_fix_candidate": {
+        "point": 0.12851456372022493,
+        "ci_low": 0.07369614512471656,
+        "ci_high": 0.1814655686836138,
+        "bootstrap_sd": 0.027446969325274566
+      },
+      "simbin_fix_retained": {
+        "point": 0.12851456372022493,
+        "ci_low": 0.07369614512471656,
+        "ci_high": 0.1814655686836138,
+        "bootstrap_sd": 0.027446969325274566
+      },
+      "simbin_fix_processed": {
+        "point": 0.12851456372022493,
+        "ci_low": 0.07369614512471656,
+        "ci_high": 0.1814655686836138,
+        "bootstrap_sd": 0.027446969325274566
+      }
+    },
+    "paired_vs_keydiff": {
+      "full_kv": {
+        "point": -0.004962406015037599,
+        "ci_low": -0.015238095238095248,
+        "ci_high": 0.0031746031746031733,
+        "bootstrap_sd": 0.0047749846215459175
+      },
+      "simbin_prev": {
+        "point": -0.031719354408430045,
+        "ci_low": -0.0854341736694678,
+        "ci_high": 0.007282913165266088,
+        "bootstrap_sd": 0.024429384133258385
+      },
+      "simbin_fix_candidate": {
+        "point": -0.030215595009933805,
+        "ci_low": -0.08435374149659865,
+        "ci_high": 0.011794191360754812,
+        "bootstrap_sd": 0.025056922115718604
+      },
+      "simbin_fix_retained": {
+        "point": -0.030215595009933805,
+        "ci_low": -0.08435374149659865,
+        "ci_high": 0.011794191360754812,
+        "bootstrap_sd": 0.025056922115718604
+      },
+      "simbin_fix_processed": {
+        "point": -0.030215595009933805,
+        "ci_low": -0.08435374149659865,
+        "ci_high": 0.011794191360754812,
+        "bootstrap_sd": 0.025056922115718604
+      }
+    },
+    "paired_fix_vs_prev": {
+      "simbin_fix_candidate": {
+        "point": 0.0015037593984962413,
+        "ci_low": 0.0,
+        "ci_high": 0.004511278195488724,
+        "bootstrap_sd": 0.0014070763072855296
+      },
+      "simbin_fix_retained": {
+        "point": 0.0015037593984962413,
+        "ci_low": 0.0,
+        "ci_high": 0.004511278195488724,
+        "bootstrap_sd": 0.0014070763072855296
+      },
+      "simbin_fix_processed": {
+        "point": 0.0015037593984962413,
+        "ci_low": 0.0,
+        "ci_high": 0.004511278195488724,
+        "bootstrap_sd": 0.0014070763072855296
+      }
+    }
+  },
+  "config_hash": "c5cca975b896f0622942285eecdf2446e0138d540e230ffea291a50b79d5d171",
+  "git_commit": "b8337cc08e563016566234676872f073f4957a33",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}

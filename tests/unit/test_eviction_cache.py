@@ -3,7 +3,8 @@ import numpy as np
 import torch
 import pytest
 
-from poscluster.simbin_style.eviction_cache import RecentEvictor, KeyDiffEvictor, SimBinEvictor
+from poscluster.simbin_style.eviction_cache import (
+    RecentEvictor, KeyDiffEvictor, SimBinEvictor, SimBinRunningMeanEvictor)
 
 
 def _keys(H, cur, d, seed=0):
@@ -64,3 +65,35 @@ def test_simbin_oldest_within_bin_and_determinism():
         ev_m = [m for m in members if m in evicted]; kp_m = [m for m in members if m in kept]
         if ev_m and kp_m:
             assert max(ev_m) <= max(kp_m)                       # evicted are the oldest (smallest pos)
+
+
+class _FC:
+    def __init__(self, k, v):
+        self.key_cache = [k.clone()]
+        self.value_cache = [v.clone()]
+
+
+@pytest.mark.parametrize("l_mode", ["candidate", "retained", "processed"])
+def test_running_mean_evictor_invariants_and_determinism(l_mode):
+    H, n, d, budget = 8, 700, 16, 400
+    K = torch.tensor(np.random.default_rng(3).standard_normal((1, H, n, d)), dtype=torch.float32)
+    a = SimBinRunningMeanEvictor(1, n_sink=4, n_recent=128, seed=0, l_mode=l_mode); a.reset(1)
+    ca = _FC(K, K); a.apply(ca, budget)
+    assert ca.key_cache[0].shape[2] == budget                   # exact budget
+    pos = set(a.pos[0].tolist())
+    assert set(range(4)).issubset(pos) and set(range(n - 128, n)).issubset(pos)  # sink+recent
+    b = SimBinRunningMeanEvictor(1, n_sink=4, n_recent=128, seed=0, l_mode=l_mode); b.reset(1)
+    cb = _FC(K, K); b.apply(cb, budget)
+    assert np.array_equal(np.sort(a.pos[0]), np.sort(b.pos[0]))  # deterministic
+
+
+def test_running_mean_first_event_matches_prev_then_diverges():
+    """Blockwise: event 0 identical to the candidate-mean evictor; a later event differs."""
+    from poscluster.experiments.simbin_meanfix_check import _simulate_trace, _first_divergence
+    H, n, d, budget = 8, 700, 16, 400
+    K = torch.tensor(np.random.default_rng(4).standard_normal((H, n, d)), dtype=torch.float32)
+    tp = _simulate_trace(SimBinEvictor(1, 4, 128, seed=0), K, K, budget)
+    tf = _simulate_trace(SimBinRunningMeanEvictor(1, 4, 128, seed=0, l_mode="candidate"), K, K, budget)
+    assert np.array_equal(tp[0]["labels"], tf[0]["labels"])     # event 0 identical (candidate bootstrap)
+    div = _first_divergence(tp, tf)
+    assert div["event"] is not None and div["event"] >= 1       # diverges once the carried mean kicks in
