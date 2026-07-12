@@ -83,19 +83,22 @@ def main(run_dir):
     def sp_both(m):
         return G["ex_both"][m]["spearman"]
 
-    L.append("## Headline finding\n")
-    dsp = sp_all("distance_to_mean"); ksp = sp_all("key_norm")
-    L.append("**Important tokens are geometrically central; unimportant tokens are outliers.** "
-             f"Oracle importance correlates NEGATIVELY with distance-to-mean (ρ={ci(dsp)}) and with "
-             f"key norm (ρ={ci(ksp)}): higher-importance context tokens sit CLOSER to the post-RoPE "
-             "mean with SMALLER norm, while low-importance tokens are far-from-mean, high-norm "
-             "outliers. The effect survives relative-position matching (see position-matched columns) "
-             "and sink/recent exclusion (`ex_both`), so it is not a position or sink artifact.\n")
-    L.append("**Mechanistic implication for KeyDiff.** Global KeyDiff retains the MOST distinctive "
-             "keys (largest distance from the mean/anchor). Since distinctiveness is negatively "
-             "related to true decode-oracle importance here, KeyDiff preferentially keeps the LESS "
-             "important tokens — a concrete reason a mean-centred angular method with distributed "
-             "recency can beat it. (Tested further in Phases F–G; not asserted as the sole cause.)\n")
+    L.append("## Headline finding (radial vs angular — see Phase D.1 for the KeyDiff verdict)\n")
+    dsp = sp_all("distance_to_mean"); ksp = sp_all("key_norm"); asp = sp_all("axis_alignment")
+    L.append("Two DISTINCT geometric axes relate to oracle importance, and they must not be "
+             "conflated (this reconciliation is Phase D.1):\n")
+    L.append(f"- **Radial (magnitude):** importance ∝ −key-norm (ρ={ci(ksp)}) and −Euclidean "
+             f"distance-to-mean (ρ={ci(dsp)}). Important tokens are small-norm and central. Partial "
+             "correlations (D.1) show **key norm is the single strongest independent signal** "
+             "(partial ρ≈−0.12); Euclidean distance adds ~nothing beyond norm.")
+    L.append(f"- **Angular (direction / cosine):** importance ∝ −axis-alignment (ρ={ci(asp)}) — "
+             "important tokens point in more distinctive directions. This is the axis KeyDiff uses.\n")
+    L.append("> **RETRACTION.** A previous version of this doc claimed \"KeyDiff keeps the "
+             "less-important outliers.\" That was drawn from the RADIAL Euclidean/distance metric and "
+             "does NOT describe KeyDiff, which ranks by ANGULAR cosine dissimilarity. The exact "
+             "KeyDiff score is reconciled in Phase D.1 below: it in fact **agrees weakly-positively** "
+             "with importance (ρ≈+0.28). No causal KeyDiff-vs-SimBin claim is made here; that is "
+             "deferred to Phases F–G.\n")
     L.append("## Hypothesis verdicts\n")
     # A1
     rope_mrl = A["pre_vs_post"]["mean_resultant_length"]
@@ -125,6 +128,61 @@ def main(run_dir):
     L.append("- Sink/recent sensitivity: compare `all` vs `ex_both` conditions above; an effect that "
              "vanishes under `ex_both` is a sink/recent artifact.")
     L.append(f"- distance_to_mean ρ: all={ci(sp_all('distance_to_mean'))}, ex_both={ci(sp_both('distance_to_mean'))}.")
+    # ---- Phase D.1 reconciliation section (if summary provided) ----
+    if len(sys.argv) > 2 and sys.argv[2]:
+        d1 = json.load(open(os.path.join(sys.argv[2], "keydiff_reconcile_summary.json")))
+        c = d1["corr_metric_vs_importance"]["oracle_sum"]
+        cmax = d1["corr_metric_vs_importance"]["oracle_max"]
+        pc = d1["partial_correlations_vs_oracle_sum"]
+        re = d1["rank_equivalence"]
+        L.append("\n## Phase D.1 — KeyDiff angular vs radial reconciliation\n")
+        L.append("Separates KeyDiff's ANGULAR cosine score from RADIAL magnitude metrics, and asks "
+                 "whether the EXACT KeyDiff score agrees or disagrees with the decode oracle. "
+                 f"({d1['n_docs']} docs, example-clustered bootstrap 95% CI.)\n")
+        L.append("**Rank-equivalence (handoff D.1 §4):** pairwise KeyDiff `−Σ_j cos(k_i,k_j)` and "
+                 f"normalized-anchor `−cos(k_i, mean_j normalize(k_j))` are rank-identical "
+                 f"(min ρ = {re['req_pairwise_vs_norm']['min']:.4f}); the raw-anchor approximation is "
+                 f"near-identical (min ρ = {re['req_pairwise_vs_raw']['min']:.4f}). The efficient "
+                 "normalized-anchor score is exact for ranking.\n")
+        L.append("### corr(metric, importance) — KeyDiff score POSITIVE ⇒ keeps important (AGREES)\n")
+        L.append("| metric | vs oracle_sum | vs oracle_max | family |")
+        L.append("|---|---|---|---|")
+        fam = {"pairwise_kd": "angular", "normalized_anchor_kd": "angular (exact KeyDiff)",
+               "raw_anchor_kd": "angular", "block_local_kd": "angular (B=128)",
+               "euclidean_residual": "radial", "key_norm": "radial"}
+        for m in ["pairwise_kd", "normalized_anchor_kd", "raw_anchor_kd", "block_local_kd",
+                  "euclidean_residual", "key_norm"]:
+            L.append(f"| {m} | {ci(c[m])} | {ci(cmax[m])} | {fam[m]} |")
+        L.append("")
+        L.append("### Partial correlations vs oracle_sum (separating the axes, handoff D.1 §7)\n")
+        L.append("| held-out signal | partial ρ | independent? |")
+        L.append("|---|---|---|")
+        L.append(f"| angular KeyDiff \\| (Euclidean, norm) | {ci(pc['pc_angular_given_radial'])} | "
+                 f"{'yes (+)' if pc['pc_angular_given_radial']['ci_low']>0 else 'no'} |")
+        L.append(f"| Euclidean distance \\| (angular, norm) | {ci(pc['pc_euclid_given_rest'])} | "
+                 f"{'~none' if abs(pc['pc_euclid_given_rest']['point'])<0.02 else 'see CI'} |")
+        L.append(f"| key norm \\| (angular, Euclidean) | {ci(pc['pc_keynorm_given_rest'])} | "
+                 f"{'yes (−, strongest)' if pc['pc_keynorm_given_rest']['ci_high']<0 else 'no'} |")
+        L.append("")
+        L.append("### Corrected reading (no causal claim)\n")
+        L.append("- The **exact KeyDiff score AGREES weakly-positively** with decode-oracle importance "
+                 f"(normalized-anchor ρ = {ci(c['normalized_anchor_kd'])}; block-local B=128 ρ = "
+                 f"{ci(c['block_local_kd'])}). KeyDiff keeps the (weakly) more important tokens; it does "
+                 "NOT preferentially keep the less-important ones.")
+        L.append("- **Key norm is the strongest independent predictor** of importance (partial ρ = "
+                 f"{ci(pc['pc_keynorm_given_rest'])}, small norm ⇒ important). Angular distinctiveness "
+                 f"adds a weak independent positive signal ({ci(pc['pc_angular_given_radial'])}); "
+                 "Euclidean distance adds ~nothing once norm is controlled.")
+        L.append("- **Observation (hypothesis for F–G, not a causal claim):** KeyDiff normalizes keys "
+                 "and is therefore blind to key norm — the single strongest importance signal here. "
+                 "Whether preserving radial/recency information explains any SimBin-style advantage is "
+                 "tested offline in Phases F–G, not asserted here.")
+        L.append("- **Not yet done (handoff D.1 §6a-c, §8-exact):** correlations with the SEPARATE "
+                 "importance components — max future attention, summed future attention, projected-"
+                 "value norm — need a small decode-oracle *component* capture (only the combined "
+                 "A×‖vW_O‖ oracle is stored); and the exact upstream BlockPress eviction trajectory "
+                 "(the B=128 result above uses per-block anchors as an offline approximation).")
+
     L.append("\n### Eval status\n- No eval data loaded or scored (`eval_scored=False`). Eval remains locked.")
 
     out = os.path.join(REPO, "docs", "ANISOTROPY_IMPORTANCE_RESULT.md")

@@ -86,11 +86,14 @@ Spearman over each unit, mean across units with example-clustered bootstrap 95% 
 | normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, -0.000] |
 | minimum_margin | +0.001 [+0.000, +0.003] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 
-## Headline finding
+## Headline finding (radial vs angular — see Phase D.1 for the KeyDiff verdict)
 
-**Important tokens are geometrically central; unimportant tokens are outliers.** Oracle importance correlates NEGATIVELY with distance-to-mean (ρ=-0.211 [-0.224, -0.197]) and with key norm (ρ=-0.396 [-0.414, -0.378]): higher-importance context tokens sit CLOSER to the post-RoPE mean with SMALLER norm, while low-importance tokens are far-from-mean, high-norm outliers. The effect survives relative-position matching (see position-matched columns) and sink/recent exclusion (`ex_both`), so it is not a position or sink artifact.
+Two DISTINCT geometric axes relate to oracle importance, and they must not be conflated (this reconciliation is Phase D.1):
 
-**Mechanistic implication for KeyDiff.** Global KeyDiff retains the MOST distinctive keys (largest distance from the mean/anchor). Since distinctiveness is negatively related to true decode-oracle importance here, KeyDiff preferentially keeps the LESS important tokens — a concrete reason a mean-centred angular method with distributed recency can beat it. (Tested further in Phases F–G; not asserted as the sole cause.)
+- **Radial (magnitude):** importance ∝ −key-norm (ρ=-0.396 [-0.414, -0.378]) and −Euclidean distance-to-mean (ρ=-0.211 [-0.224, -0.197]). Important tokens are small-norm and central. Partial correlations (D.1) show **key norm is the single strongest independent signal** (partial ρ≈−0.12); Euclidean distance adds ~nothing beyond norm.
+- **Angular (direction / cosine):** importance ∝ −axis-alignment (ρ=-0.286 [-0.314, -0.258]) — important tokens point in more distinctive directions. This is the axis KeyDiff uses.
+
+> **RETRACTION.** A previous version of this doc claimed "KeyDiff keeps the less-important outliers." That was drawn from the RADIAL Euclidean/distance metric and does NOT describe KeyDiff, which ranks by ANGULAR cosine dissimilarity. The exact KeyDiff score is reconciled in Phase D.1 below: it in fact **agrees weakly-positively** with importance (ρ≈+0.28). No causal KeyDiff-vs-SimBin claim is made here; that is deferred to Phases F–G.
 
 ## Hypothesis verdicts
 
@@ -104,6 +107,38 @@ Spearman over each unit, mean across units with example-clustered bootstrap 95% 
 ### Robustness
 - Sink/recent sensitivity: compare `all` vs `ex_both` conditions above; an effect that vanishes under `ex_both` is a sink/recent artifact.
 - distance_to_mean ρ: all=-0.211 [-0.224, -0.197], ex_both=-0.218 [-0.231, -0.203].
+
+## Phase D.1 — KeyDiff angular vs radial reconciliation
+
+Separates KeyDiff's ANGULAR cosine score from RADIAL magnitude metrics, and asks whether the EXACT KeyDiff score agrees or disagrees with the decode oracle. (32 docs, example-clustered bootstrap 95% CI.)
+
+**Rank-equivalence (handoff D.1 §4):** pairwise KeyDiff `−Σ_j cos(k_i,k_j)` and normalized-anchor `−cos(k_i, mean_j normalize(k_j))` are rank-identical (min ρ = 1.0000); the raw-anchor approximation is near-identical (min ρ = 0.9932). The efficient normalized-anchor score is exact for ranking.
+
+### corr(metric, importance) — KeyDiff score POSITIVE ⇒ keeps important (AGREES)
+
+| metric | vs oracle_sum | vs oracle_max | family |
+|---|---|---|---|
+| pairwise_kd | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular |
+| normalized_anchor_kd | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular (exact KeyDiff) |
+| raw_anchor_kd | +0.286 [+0.258, +0.314] | +0.280 [+0.253, +0.307] | angular |
+| block_local_kd | +0.251 [+0.240, +0.263] | +0.245 [+0.234, +0.257] | angular (B=128) |
+| euclidean_residual | -0.211 [-0.224, -0.197] | -0.194 [-0.207, -0.180] | radial |
+| key_norm | -0.396 [-0.414, -0.378] | -0.374 [-0.392, -0.355] | radial |
+
+### Partial correlations vs oracle_sum (separating the axes, handoff D.1 §7)
+
+| held-out signal | partial ρ | independent? |
+|---|---|---|
+| angular KeyDiff \| (Euclidean, norm) | +0.089 [+0.076, +0.103] | yes (+) |
+| Euclidean distance \| (angular, norm) | +0.008 [+0.000, +0.014] | ~none |
+| key norm \| (angular, Euclidean) | -0.115 [-0.124, -0.104] | yes (−, strongest) |
+
+### Corrected reading (no causal claim)
+
+- The **exact KeyDiff score AGREES weakly-positively** with decode-oracle importance (normalized-anchor ρ = +0.278 [+0.251, +0.306]; block-local B=128 ρ = +0.251 [+0.240, +0.263]). KeyDiff keeps the (weakly) more important tokens; it does NOT preferentially keep the less-important ones.
+- **Key norm is the strongest independent predictor** of importance (partial ρ = -0.115 [-0.124, -0.104], small norm ⇒ important). Angular distinctiveness adds a weak independent positive signal (+0.089 [+0.076, +0.103]); Euclidean distance adds ~nothing once norm is controlled.
+- **Observation (hypothesis for F–G, not a causal claim):** KeyDiff normalizes keys and is therefore blind to key norm — the single strongest importance signal here. Whether preserving radial/recency information explains any SimBin-style advantage is tested offline in Phases F–G, not asserted here.
+- **Not yet done (handoff D.1 §6a-c, §8-exact):** correlations with the SEPARATE importance components — max future attention, summed future attention, projected-value norm — need a small decode-oracle *component* capture (only the combined A×‖vW_O‖ oracle is stored); and the exact upstream BlockPress eviction trajectory (the B=128 result above uses per-block anchors as an offline approximation).
 
 ### Eval status
 - No eval data loaded or scored (`eval_scored=False`). Eval remains locked.
