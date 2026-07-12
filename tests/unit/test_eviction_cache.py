@@ -52,10 +52,12 @@ def test_simbin_oldest_within_bin_and_determinism():
     assert np.array_equal(np.sort(k1), np.sort(k2))             # deterministic
     assert len(k1) == budget
     # within any bin, an evicted token is older than the youngest kept token of that bin
-    from poscluster.simbin_style.hyperplanes import num_bits_for_length, hash_codes
-    Kc = (keys - keys.mean(1, keepdim=True)).permute(1, 0, 2).reshape(cur, H * d).numpy()
+    from poscluster.simbin_style.hyperplanes import num_bits_for_length
+    Kc = (keys - keys.mean(1, keepdim=True)).permute(1, 0, 2).reshape(cur, H * d)
     bits = num_bits_for_length(cur, "primary")
-    labels = hash_codes(Kc, ev._hyperplanes(H * d, bits))
+    Hpl = ev._hyperplanes(H * d, bits, keys.device)
+    b = (Kc @ Hpl >= 0).to(torch.int64)
+    labels = (b * (1 << torch.arange(bits))).sum(1).numpy()
     kept = set(k1.tolist()); evicted = set(range(cur)) - kept
     for b in np.unique(labels):
         members = np.nonzero(labels == b)[0]

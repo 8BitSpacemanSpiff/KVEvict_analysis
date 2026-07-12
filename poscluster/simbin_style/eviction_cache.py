@@ -101,22 +101,27 @@ class SimBinEvictor(Evictor):
     def __init__(self, n_layers, n_sink=4, n_recent=128, seed=0, max_bits=8):
         super().__init__(n_layers, n_sink, n_recent, seed)
         self.max_bits = max_bits
-        self._basis = {}                    # dim -> [dim, max_bits] nested orthogonal basis
+        self._basis_gpu = {}                # (dim, device) -> [dim, max_bits] on device
 
-    def _hyperplanes(self, dim, bits):
-        from .hyperplanes import make_hyperplanes
-        if dim not in self._basis:
-            self._basis[dim] = make_hyperplanes(dim, min(self.max_bits, dim), self.seed)
-        return self._basis[dim][:, :bits]
+    def _hyperplanes(self, dim, bits, device):
+        key = (dim, str(device))
+        if key not in self._basis_gpu:
+            from .hyperplanes import make_hyperplanes
+            hp = make_hyperplanes(dim, min(self.max_bits, dim), self.seed)
+            self._basis_gpu[key] = torch.tensor(hp, dtype=torch.float32, device=device)
+        return self._basis_gpu[key][:, :bits]
 
     def _keep_indices(self, layer, keys, positions, budget):
-        from .hyperplanes import num_bits_for_length, hash_codes
+        from .hyperplanes import num_bits_for_length
         from .webster import webster_evictions
         H, cur, d = keys.shape
-        Kc = (keys - keys.mean(dim=1, keepdim=True))                    # centre per head
-        kcat = Kc.permute(1, 0, 2).reshape(cur, H * d).cpu().numpy()    # [cur, H*d]
+        Kc = keys - keys.mean(dim=1, keepdim=True)                      # centre per head (GPU)
+        kcat = Kc.permute(1, 0, 2).reshape(cur, H * d)                  # [cur, H*d] (GPU)
         bits = max(1, min(self.max_bits, num_bits_for_length(cur, "primary")))
-        labels = hash_codes(kcat, self._hyperplanes(H * d, bits))       # [cur]
+        Hpl = self._hyperplanes(H * d, bits, keys.device)              # [H*d, bits] (GPU)
+        b = (kcat @ Hpl >= 0).to(torch.int64)                          # [cur, bits] (GPU)
+        powers = (1 << torch.arange(bits, device=keys.device, dtype=torch.int64))
+        labels = (b * powers).sum(1).cpu().numpy()                      # [cur] -> CPU (small)
         prot = self._protected(positions, None, budget)
         E = cur - budget
         evict = np.zeros(cur, bool)
@@ -169,7 +174,10 @@ def generate_with_eviction(model, tok, prompt_ids, evictor, budget, max_new_toke
             out = model(input_ids=torch.tensor([[nxt]], device=device), position_ids=pos,
                         past_key_values=cache, use_cache=True)
             cache = out.past_key_values
-            evictor.apply(cache, budget)
+            # blockwise generation eviction: let the cache grow up to one block past budget,
+            # then trim (per-token eviction is both wasteful and not the spec's blockwise rule)
+            if cache.key_cache[0].shape[2] >= budget + block:
+                evictor.apply(cache, budget)
             logits = out.logits[:, -1, :]
             cur += 1
     return (generated, prefill_pos) if return_prefill_state else generated
