@@ -1,0 +1,2088 @@
+{
+  "phase": "FG-simbin-offline",
+  "protocol_version": "1.3",
+  "split": "validation",
+  "mode": "validation",
+  "eval_scored": false,
+  "generation": false,
+  "created_at": "2026-07-12T08:41:53Z",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "n_docs": 32,
+  "arms": [
+    "global_keydiff",
+    "global_oldest",
+    "global_random",
+    "global_oracle",
+    "full_kv",
+    "lsh_post_centered_webster_oldest",
+    "lsh_post_uncentered_webster_oldest",
+    "lsh_pre_centered_webster_oldest",
+    "lsh_post_centered_webster_random",
+    "lsh_post_centered_webster_keydiff",
+    "lsh_post_centered_hamilton_oldest",
+    "lsh_post_centered_equal_oldest",
+    "position_matched_webster_oldest",
+    "random_matched_webster_oldest"
+  ],
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "budgets_frac": [
+    0.25,
+    0.125
+  ],
+  "bin_scales": [
+    "small",
+    "primary",
+    "large"
+  ],
+  "hyperplane_seeds": [
+    0,
+    1,
+    2
+  ],
+  "primary_arm": "lsh_post_centered_webster_oldest",
+  "per_config": {
+    "budget0.25_small": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.5911320580997471,
+          "ci_low": 0.5663274454100107,
+          "ci_high": 0.6155464054109973,
+          "bootstrap_sd": 0.012424768591249762
+        },
+        "global_oldest": {
+          "point": 0.46937669806226695,
+          "ci_low": 0.4237343277988057,
+          "ci_high": 0.5188057894970173,
+          "bootstrap_sd": 0.024119929841237595
+        },
+        "global_random": {
+          "point": 0.2936947052630049,
+          "ci_low": 0.2883031911201478,
+          "ci_high": 0.29930546354738996,
+          "bootstrap_sd": 0.0028409460210767003
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.1682539149073936,
+          "ci_low": 1.1512352908114456,
+          "ci_high": 1.1853019970803884,
+          "bootstrap_sd": 0.00870187066767923
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.4438048469576863,
+          "ci_low": 0.4108471213813948,
+          "ci_high": 0.47989420420495726,
+          "bootstrap_sd": 0.017566451612132602
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.447066425940144,
+          "ci_low": 0.41286872335829755,
+          "ci_high": 0.4844579758060361,
+          "bootstrap_sd": 0.01819418121956191
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.4642323204125339,
+          "ci_low": 0.4264616949649513,
+          "ci_high": 0.5058281491919988,
+          "bootstrap_sd": 0.02009191646968369
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.28930770761185853,
+          "ci_low": 0.28463784088765165,
+          "ci_high": 0.29391877197284594,
+          "bootstrap_sd": 0.0023655247452008376
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.576867407498481,
+          "ci_low": 0.5554335913243234,
+          "ci_high": 0.5982440215795594,
+          "bootstrap_sd": 0.010768761689711038
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.4438177373423692,
+          "ci_low": 0.4108217940882827,
+          "ci_high": 0.47991423633583236,
+          "bootstrap_sd": 0.017581495910031147
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.4111623840579394,
+          "ci_low": 0.38715027490837356,
+          "ci_high": 0.4370370633070952,
+          "bootstrap_sd": 0.012740765492209151
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.3131402457070749,
+          "ci_low": 0.29977188375145924,
+          "ci_high": 0.32740340753550645,
+          "bootstrap_sd": 0.0070798808779558645
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.4682603017779595,
+          "ci_low": 0.42315802188463864,
+          "ci_high": 0.5171422861133217,
+          "bootstrap_sd": 0.023705132976376816
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.5872816291354359,
+          "ci_low": 0.5618541138946238,
+          "ci_high": 0.6122940612676997,
+          "bootstrap_sd": 0.012732219939660294
+        },
+        "global_oldest": {
+          "point": 0.4587868167837151,
+          "ci_low": 0.4121886544939367,
+          "ci_high": 0.5096150550567383,
+          "bootstrap_sd": 0.024773094782578914
+        },
+        "global_random": {
+          "point": 0.28941933782755813,
+          "ci_low": 0.2840612831725042,
+          "ci_high": 0.2949295458695423,
+          "bootstrap_sd": 0.0027887550219523397
+        },
+        "global_oracle": {
+          "point": 0.9952784405039274,
+          "ci_low": 0.9947960867631404,
+          "ci_high": 0.995744613041051,
+          "bootstrap_sd": 0.0002402666818314732
+        },
+        "full_kv": {
+          "point": 1.1491430036584702,
+          "ci_low": 1.1346479329603596,
+          "ci_high": 1.163817898960845,
+          "bootstrap_sd": 0.007402003800718948
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.43505779446251447,
+          "ci_low": 0.401292130224031,
+          "ci_high": 0.4720231870887713,
+          "bootstrap_sd": 0.018036735351977518
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.43794529639768703,
+          "ci_low": 0.4027170661326653,
+          "ci_high": 0.4762589003586238,
+          "bootstrap_sd": 0.01868920265006793
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.4545911907742868,
+          "ci_low": 0.4156946480788629,
+          "ci_high": 0.4971609546910243,
+          "bootstrap_sd": 0.020609263669519214
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.2840687484135817,
+          "ci_low": 0.2797766235377636,
+          "ci_high": 0.2882303344106624,
+          "bootstrap_sd": 0.0021569490210733007
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.57324595327649,
+          "ci_low": 0.5513506090085253,
+          "ci_high": 0.5954108784696025,
+          "bootstrap_sd": 0.011077959759138539
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.4350778274583731,
+          "ci_low": 0.40133860531550747,
+          "ci_high": 0.47192421740311935,
+          "bootstrap_sd": 0.018048744749062585
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.40398243578078796,
+          "ci_low": 0.37908510093445474,
+          "ci_high": 0.4307370723876561,
+          "bootstrap_sd": 0.013198624468657664
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.3101249326024009,
+          "ci_low": 0.295722837776314,
+          "ci_high": 0.32527755613138326,
+          "bootstrap_sd": 0.007619212291760334
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.4577505412007287,
+          "ci_low": 0.41163998665623863,
+          "ci_high": 0.5076455623538432,
+          "bootstrap_sd": 0.024305049042796383
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.12175536003748019,
+          "ci_low": -0.16284826684253745,
+          "ci_high": -0.07845145112175053,
+          "bootstrap_sd": 0.021646071423765317
+        },
+        "global_random": {
+          "point": -0.29743735283674233,
+          "ci_low": -0.32430446637520455,
+          "ci_high": -0.270511063551516,
+          "bootstrap_sd": 0.013807203313896966
+        },
+        "global_oracle": {
+          "point": 0.4088679419002529,
+          "ci_low": 0.38445359458900275,
+          "ci_high": 0.4336725545899893,
+          "bootstrap_sd": 0.012424768591249764
+        },
+        "full_kv": {
+          "point": 0.5771218568076465,
+          "ci_low": 0.5405135365288776,
+          "ci_high": 0.6131102751878018,
+          "bootstrap_sd": 0.018557539232239885
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.14732721114206085,
+          "ci_low": -0.18038287843518555,
+          "ci_high": -0.11338050799373024,
+          "bootstrap_sd": 0.01717452169867571
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14406563215960314,
+          "ci_low": -0.1778956119674402,
+          "ci_high": -0.10937331012297322,
+          "bootstrap_sd": 0.017545322803481134
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.1268997376872132,
+          "ci_low": -0.16333424689336834,
+          "ci_high": -0.08868011025782369,
+          "bootstrap_sd": 0.018955828480310875
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.30182435048788864,
+          "ci_low": -0.32909072493738917,
+          "ci_high": -0.2743242040792126,
+          "bootstrap_sd": 0.013930360023741028
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.01426465060126624,
+          "ci_low": -0.019958636566197743,
+          "ci_high": -0.008050829913611173,
+          "bootstrap_sd": 0.003049670446927336
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.147314320757378,
+          "ci_low": -0.18035116357350658,
+          "ci_high": -0.11332606635613457,
+          "bootstrap_sd": 0.017203679853582635
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.17996967404180766,
+          "ci_low": -0.2078955985946568,
+          "ci_high": -0.15184312458733085,
+          "bootstrap_sd": 0.014377053648570967
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.27799181239267223,
+          "ci_low": -0.3066861052941064,
+          "ci_high": -0.24954088365654245,
+          "bootstrap_sd": 0.014613449029734582
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.12287175632178762,
+          "ci_low": -0.1637564390436,
+          "ci_high": -0.08004414625477047,
+          "bootstrap_sd": 0.021362126747320697
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 60.0,
+          "ci_low": 54.0,
+          "ci_high": 66.0,
+          "bootstrap_sd": 3.06033604527346
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.29549350642586836,
+          "ci_low": 0.2864970636493151,
+          "ci_high": 0.30492801347232273,
+          "bootstrap_sd": 0.004673059494660185
+        },
+        "occupancy_entropy": {
+          "point": 4.005572560450354,
+          "ci_low": 3.8992376942,
+          "ci_high": 4.1107913692708165,
+          "bootstrap_sd": 0.05251830381065282
+        },
+        "normalized_entropy": {
+          "point": 0.988935428770534,
+          "ci_low": 0.9884419324432898,
+          "ci_high": 0.9893928369463921,
+          "bootstrap_sd": 0.00024334277042744703
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 60.0,
+          "ci_low": 54.0,
+          "ci_high": 66.0,
+          "bootstrap_sd": 3.06033604527346
+        }
+      },
+      "recent_retention": {
+        "point": 0.9981201171875,
+        "ci_low": 0.9971923828125,
+        "ci_high": 0.998974609375,
+        "bootstrap_sd": 0.00045263361331899095
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    },
+    "budget0.25_primary": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.5911320580997471,
+          "ci_low": 0.5663274454100107,
+          "ci_high": 0.6155464054109973,
+          "bootstrap_sd": 0.012424768591249762
+        },
+        "global_oldest": {
+          "point": 0.46937669806226695,
+          "ci_low": 0.4237343277988057,
+          "ci_high": 0.5188057894970173,
+          "bootstrap_sd": 0.024119929841237595
+        },
+        "global_random": {
+          "point": 0.2936947052630049,
+          "ci_low": 0.2883031911201478,
+          "ci_high": 0.29930546354738996,
+          "bootstrap_sd": 0.0028409460210767003
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.1682539149073936,
+          "ci_low": 1.1512352908114456,
+          "ci_high": 1.1853019970803884,
+          "bootstrap_sd": 0.00870187066767923
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.4382132665128231,
+          "ci_low": 0.40849989280606336,
+          "ci_high": 0.47073453520288383,
+          "bootstrap_sd": 0.015804068970901575
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.4439632315000569,
+          "ci_low": 0.41157221683973705,
+          "ci_high": 0.47898450792698277,
+          "bootstrap_sd": 0.017025132242625734
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.4623621731135167,
+          "ci_low": 0.42585840843271794,
+          "ci_high": 0.502303026730909,
+          "bootstrap_sd": 0.019475814458799715
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.28937656743231266,
+          "ci_low": 0.2845992930032469,
+          "ci_high": 0.294049576449069,
+          "bootstrap_sd": 0.0024221568569571285
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.5740955270892745,
+          "ci_low": 0.5536572115604306,
+          "ci_high": 0.5944928010385608,
+          "bootstrap_sd": 0.010320921719678949
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.43818053963064807,
+          "ci_low": 0.40841821629811076,
+          "ci_high": 0.47071485136283214,
+          "bootstrap_sd": 0.015790018005346403
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.40083161568488757,
+          "ci_low": 0.37979296496931203,
+          "ci_high": 0.423369710871652,
+          "bootstrap_sd": 0.011158279027000633
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.30073749968108243,
+          "ci_low": 0.28901217988549743,
+          "ci_high": 0.3132698790730091,
+          "bootstrap_sd": 0.006189559824863679
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.4675811774040134,
+          "ci_low": 0.42321276408677966,
+          "ci_high": 0.5156658943847939,
+          "bootstrap_sd": 0.023339869801331667
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.5872816291354359,
+          "ci_low": 0.5618541138946238,
+          "ci_high": 0.6122940612676997,
+          "bootstrap_sd": 0.012732219939660294
+        },
+        "global_oldest": {
+          "point": 0.4587868167837151,
+          "ci_low": 0.4121886544939367,
+          "ci_high": 0.5096150550567383,
+          "bootstrap_sd": 0.024773094782578914
+        },
+        "global_random": {
+          "point": 0.28941933782755813,
+          "ci_low": 0.2840612831725042,
+          "ci_high": 0.2949295458695423,
+          "bootstrap_sd": 0.0027887550219523397
+        },
+        "global_oracle": {
+          "point": 0.9952784405039274,
+          "ci_low": 0.9947960867631404,
+          "ci_high": 0.995744613041051,
+          "bootstrap_sd": 0.0002402666818314732
+        },
+        "full_kv": {
+          "point": 1.1491430036584702,
+          "ci_low": 1.1346479329603596,
+          "ci_high": 1.163817898960845,
+          "bootstrap_sd": 0.007402003800718948
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.4300278104695835,
+          "ci_low": 0.39935237549941555,
+          "ci_high": 0.4632475007155974,
+          "bootstrap_sd": 0.01628939798873307
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.4356014714579352,
+          "ci_low": 0.40248549921720717,
+          "ci_high": 0.47132166287850685,
+          "bootstrap_sd": 0.017475666007372735
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.45280960095972755,
+          "ci_low": 0.4152068525403634,
+          "ci_high": 0.49396075672102974,
+          "bootstrap_sd": 0.0200185818985777
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.28402930838668733,
+          "ci_low": 0.27973066241111616,
+          "ci_high": 0.28821645375923793,
+          "bootstrap_sd": 0.00216455716253483
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.5706467287717769,
+          "ci_low": 0.5497610657041319,
+          "ci_high": 0.5916040924924822,
+          "bootstrap_sd": 0.010658215233137305
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.4299981684744775,
+          "ci_low": 0.399351794062641,
+          "ci_high": 0.4631865534694704,
+          "bootstrap_sd": 0.01627326909080392
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.3943001739875335,
+          "ci_low": 0.37248193808602986,
+          "ci_high": 0.41761639418900903,
+          "bootstrap_sd": 0.011484387369658743
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.29666270237171205,
+          "ci_low": 0.2842239723334347,
+          "ci_high": 0.3098645535983435,
+          "bootstrap_sd": 0.00659574730210388
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.4570830352894054,
+          "ci_low": 0.41183222299700767,
+          "ci_high": 0.5063388558081545,
+          "bootstrap_sd": 0.023929769274539915
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.12175536003748019,
+          "ci_low": -0.16284826684253745,
+          "ci_high": -0.07845145112175053,
+          "bootstrap_sd": 0.021646071423765317
+        },
+        "global_random": {
+          "point": -0.29743735283674233,
+          "ci_low": -0.32430446637520455,
+          "ci_high": -0.270511063551516,
+          "bootstrap_sd": 0.013807203313896966
+        },
+        "global_oracle": {
+          "point": 0.4088679419002529,
+          "ci_low": 0.38445359458900275,
+          "ci_high": 0.4336725545899893,
+          "bootstrap_sd": 0.012424768591249764
+        },
+        "full_kv": {
+          "point": 0.5771218568076465,
+          "ci_low": 0.5405135365288776,
+          "ci_high": 0.6131102751878018,
+          "bootstrap_sd": 0.018557539232239885
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.15291879158692404,
+          "ci_low": -0.18365126722033673,
+          "ci_high": -0.12135669343936856,
+          "bootstrap_sd": 0.015832825069093785
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14716882659969016,
+          "ci_low": -0.17995579081642762,
+          "ci_high": -0.11366829861513075,
+          "bootstrap_sd": 0.016834040124257696
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.1287698849862304,
+          "ci_low": -0.1643125942165067,
+          "ci_high": -0.0916067226129953,
+          "bootstrap_sd": 0.01850234225755761
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.3017554906674344,
+          "ci_low": -0.329153672304591,
+          "ci_high": -0.274144912364875,
+          "bootstrap_sd": 0.014017752592585846
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.017036531010472755,
+          "ci_low": -0.02342152785528802,
+          "ci_high": -0.009889412085568438,
+          "bootstrap_sd": 0.0034087658701479856
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.15295151846909907,
+          "ci_low": -0.18375187112089197,
+          "ci_high": -0.12136707911930791,
+          "bootstrap_sd": 0.015846755508263827
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.1903004424148596,
+          "ci_low": -0.21651688015220363,
+          "ci_high": -0.16381715946915795,
+          "bootstrap_sd": 0.013469305100928176
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.2903945584186647,
+          "ci_low": -0.3185043801748705,
+          "ci_high": -0.2629119473561117,
+          "bootstrap_sd": 0.014193171353149741
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.1235508806957338,
+          "ci_low": -0.16393907965415055,
+          "ci_high": -0.08140596003759103,
+          "bootstrap_sd": 0.021039592618578264
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 96.0,
+          "ci_low": 86.0,
+          "ci_high": 106.0,
+          "bootstrap_sd": 5.602497582328795
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.35175441229393817,
+          "ci_low": 0.34184046300662496,
+          "ci_high": 0.3616384669933516,
+          "bootstrap_sd": 0.00501394745471198
+        },
+        "occupancy_entropy": {
+          "point": 4.442506208714201,
+          "ci_low": 4.335875898401075,
+          "ci_high": 4.550165695194419,
+          "bootstrap_sd": 0.0592217939898079
+        },
+        "normalized_entropy": {
+          "point": 0.9860875682817024,
+          "ci_low": 0.9856508829143366,
+          "ci_high": 0.9865179825974546,
+          "bootstrap_sd": 0.0002209384445996633
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 96.0,
+          "ci_low": 86.0,
+          "ci_high": 106.0,
+          "bootstrap_sd": 5.602497582328795
+        }
+      },
+      "recent_retention": {
+        "point": 0.993994140625,
+        "ci_low": 0.9900634765625,
+        "ci_high": 0.9972900390625,
+        "bootstrap_sd": 0.0018588985527313202
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    },
+    "budget0.25_large": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.5911320580997471,
+          "ci_low": 0.5663274454100107,
+          "ci_high": 0.6155464054109973,
+          "bootstrap_sd": 0.012424768591249762
+        },
+        "global_oldest": {
+          "point": 0.46937669806226695,
+          "ci_low": 0.4237343277988057,
+          "ci_high": 0.5188057894970173,
+          "bootstrap_sd": 0.024119929841237595
+        },
+        "global_random": {
+          "point": 0.2936947052630049,
+          "ci_low": 0.2883031911201478,
+          "ci_high": 0.29930546354738996,
+          "bootstrap_sd": 0.0028409460210767003
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.1682539149073936,
+          "ci_low": 1.1512352908114456,
+          "ci_high": 1.1853019970803884,
+          "bootstrap_sd": 0.00870187066767923
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.4371899180543455,
+          "ci_low": 0.40762580590809194,
+          "ci_high": 0.46938467733256817,
+          "bootstrap_sd": 0.015704592767159156
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.44191460906006463,
+          "ci_low": 0.40955075107211125,
+          "ci_high": 0.4769804751584347,
+          "bootstrap_sd": 0.017123115933619013
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.4630005248435918,
+          "ci_low": 0.426613955796489,
+          "ci_high": 0.5028862715980058,
+          "bootstrap_sd": 0.019479721975337025
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.2894687676105173,
+          "ci_low": 0.28477482858238923,
+          "ci_high": 0.29398685473610603,
+          "bootstrap_sd": 0.0023690677827351548
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.5712952871316685,
+          "ci_low": 0.5504456335816739,
+          "ci_high": 0.5917315826097639,
+          "bootstrap_sd": 0.010449135645441782
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.43717074682325696,
+          "ci_low": 0.40761884071902643,
+          "ci_high": 0.46934129293694893,
+          "bootstrap_sd": 0.015694242684148287
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.39543853276491214,
+          "ci_low": 0.3746886612015369,
+          "ci_high": 0.4178004289333805,
+          "bootstrap_sd": 0.010973934756800667
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.30304448172269804,
+          "ci_low": 0.29249796511317383,
+          "ci_high": 0.3144652242959849,
+          "bootstrap_sd": 0.005657875017210844
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.46625930182806846,
+          "ci_low": 0.4221236031867919,
+          "ci_high": 0.5141894095417547,
+          "bootstrap_sd": 0.023300506502437483
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.5872816291354359,
+          "ci_low": 0.5618541138946238,
+          "ci_high": 0.6122940612676997,
+          "bootstrap_sd": 0.012732219939660294
+        },
+        "global_oldest": {
+          "point": 0.4587868167837151,
+          "ci_low": 0.4121886544939367,
+          "ci_high": 0.5096150550567383,
+          "bootstrap_sd": 0.024773094782578914
+        },
+        "global_random": {
+          "point": 0.28941933782755813,
+          "ci_low": 0.2840612831725042,
+          "ci_high": 0.2949295458695423,
+          "bootstrap_sd": 0.0027887550219523397
+        },
+        "global_oracle": {
+          "point": 0.9952784405039274,
+          "ci_low": 0.9947960867631404,
+          "ci_high": 0.995744613041051,
+          "bootstrap_sd": 0.0002402666818314732
+        },
+        "full_kv": {
+          "point": 1.1491430036584702,
+          "ci_low": 1.1346479329603596,
+          "ci_high": 1.163817898960845,
+          "bootstrap_sd": 0.007402003800718948
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.4293854535772743,
+          "ci_low": 0.39893408046837026,
+          "ci_high": 0.4624689531157238,
+          "bootstrap_sd": 0.01619192764870935
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.4337895215800186,
+          "ci_low": 0.40055341410000306,
+          "ci_high": 0.46970791235641757,
+          "bootstrap_sd": 0.0176059907254896
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.45340913757416557,
+          "ci_low": 0.415803041113725,
+          "ci_high": 0.49461686082267897,
+          "bootstrap_sd": 0.0200188025119643
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.2842247971969068,
+          "ci_low": 0.2799195368717189,
+          "ci_high": 0.2883831189744507,
+          "bootstrap_sd": 0.0021717385297651583
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.5679862271457472,
+          "ci_low": 0.546650442178111,
+          "ci_high": 0.5890757393978401,
+          "bootstrap_sd": 0.01078375030535829
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.4293380192662094,
+          "ci_low": 0.39888249897998257,
+          "ci_high": 0.4624009613269239,
+          "bootstrap_sd": 0.016180827536333566
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.38931327487222267,
+          "ci_low": 0.3677993427691226,
+          "ci_high": 0.4124091624342581,
+          "bootstrap_sd": 0.011357497278357425
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.2992069877121127,
+          "ci_low": 0.2880510579934493,
+          "ci_high": 0.3113650987930272,
+          "bootstrap_sd": 0.005974008450688914
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.4558809751514115,
+          "ci_low": 0.41075313295534455,
+          "ci_high": 0.5048264301042569,
+          "bootstrap_sd": 0.023874240319160623
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.12175536003748019,
+          "ci_low": -0.16284826684253745,
+          "ci_high": -0.07845145112175053,
+          "bootstrap_sd": 0.021646071423765317
+        },
+        "global_random": {
+          "point": -0.29743735283674233,
+          "ci_low": -0.32430446637520455,
+          "ci_high": -0.270511063551516,
+          "bootstrap_sd": 0.013807203313896966
+        },
+        "global_oracle": {
+          "point": 0.4088679419002529,
+          "ci_low": 0.38445359458900275,
+          "ci_high": 0.4336725545899893,
+          "bootstrap_sd": 0.012424768591249764
+        },
+        "full_kv": {
+          "point": 0.5771218568076465,
+          "ci_low": 0.5405135365288776,
+          "ci_high": 0.6131102751878018,
+          "bootstrap_sd": 0.018557539232239885
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.1539421400454017,
+          "ci_low": -0.18443535574605932,
+          "ci_high": -0.12265716246801607,
+          "bootstrap_sd": 0.015685841158870027
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14921744903968245,
+          "ci_low": -0.18150310065818373,
+          "ci_high": -0.11591058604197457,
+          "bootstrap_sd": 0.01672743709297497
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.12813153325615537,
+          "ci_low": -0.16347525912795574,
+          "ci_high": -0.09110359490157328,
+          "bootstrap_sd": 0.018402780114500528
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.30166329048922985,
+          "ci_low": -0.3289073866260096,
+          "ci_high": -0.2740804392177024,
+          "bootstrap_sd": 0.01397611408522408
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.019836770968078624,
+          "ci_low": -0.026191451907770308,
+          "ci_high": -0.012947324986072518,
+          "bootstrap_sd": 0.003352655176911509
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.15396131127649024,
+          "ci_low": -0.18451405049893416,
+          "ci_high": -0.12263203956684109,
+          "bootstrap_sd": 0.015710085454960686
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.195693525334835,
+          "ci_low": -0.22187690335490423,
+          "ci_high": -0.1697287083759941,
+          "bootstrap_sd": 0.013364841586742268
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.28808757637704907,
+          "ci_low": -0.3157955959762588,
+          "ci_high": -0.26086287068616104,
+          "bootstrap_sd": 0.013940022437059931
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.12487275627167868,
+          "ci_low": -0.16534379773848243,
+          "ci_high": -0.08248930657718893,
+          "bootstrap_sd": 0.021060209990261185
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 120.0,
+          "ci_low": 108.0,
+          "ci_high": 132.0,
+          "bootstrap_sd": 6.12067209054692
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.3835381939011157,
+          "ci_low": 0.3730668580362713,
+          "ci_high": 0.39407292101239993,
+          "bootstrap_sd": 0.005383689616265184
+        },
+        "occupancy_entropy": {
+          "point": 4.669631016820513,
+          "ci_low": 4.564320864057517,
+          "ci_high": 4.773919357550496,
+          "bootstrap_sd": 0.052109762203565356
+        },
+        "normalized_entropy": {
+          "point": 0.9844296550920142,
+          "ci_low": 0.9838492945813675,
+          "ci_high": 0.9849945286566757,
+          "bootstrap_sd": 0.0002928212892615621
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 120.0,
+          "ci_low": 108.0,
+          "ci_high": 132.0,
+          "bootstrap_sd": 6.12067209054692
+        }
+      },
+      "recent_retention": {
+        "point": 0.9856201171875,
+        "ci_low": 0.9800778198242188,
+        "ci_high": 0.99097900390625,
+        "bootstrap_sd": 0.002775318985858319
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    },
+    "budget0.125_small": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.4681114962889227,
+          "ci_low": 0.4447605264735671,
+          "ci_high": 0.49148925149520845,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "global_oldest": {
+          "point": 0.3391851494809287,
+          "ci_low": 0.2993747709948881,
+          "ci_high": 0.3852167588761564,
+          "bootstrap_sd": 0.021965567959743703
+        },
+        "global_random": {
+          "point": 0.17071332464403347,
+          "ci_low": 0.16541038596700405,
+          "ci_high": 0.17595562456190306,
+          "bootstrap_sd": 0.0026810162315173604
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.3735161774231586,
+          "ci_low": 1.338781858501237,
+          "ci_high": 1.4084450693302648,
+          "bootstrap_sd": 0.017801450141159705
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.3211009972621396,
+          "ci_low": 0.2950700564987753,
+          "ci_high": 0.3505286540003592,
+          "bootstrap_sd": 0.01423195153244066
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.322736571547515,
+          "ci_low": 0.2946261917354876,
+          "ci_high": 0.35404833454178997,
+          "bootstrap_sd": 0.015238871164112966
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.3371287132001704,
+          "ci_low": 0.3066751777872063,
+          "ci_high": 0.3712934582482657,
+          "bootstrap_sd": 0.016580223127088126
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16897404252523432,
+          "ci_low": 0.16430352285345853,
+          "ci_high": 0.17356616143938014,
+          "bootstrap_sd": 0.0023410322669343937
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.44588313221624487,
+          "ci_low": 0.4255302210640077,
+          "ci_high": 0.4659948889297529,
+          "bootstrap_sd": 0.010289133372933315
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.3211281216373482,
+          "ci_low": 0.29508711746179234,
+          "ci_high": 0.35057273294096963,
+          "bootstrap_sd": 0.014233989842845183
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.26776834827912604,
+          "ci_low": 0.25157108413027957,
+          "ci_high": 0.28554881460486664,
+          "bootstrap_sd": 0.008730746674184829
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.19421491486503317,
+          "ci_low": 0.18194438773844654,
+          "ci_high": 0.2080683829682881,
+          "bootstrap_sd": 0.0066626653319145955
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.33868353674767987,
+          "ci_low": 0.30043806106310217,
+          "ci_high": 0.3826764308684882,
+          "bootstrap_sd": 0.021173510426252415
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.45926101555511945,
+          "ci_low": 0.4352938805510667,
+          "ci_high": 0.4834143060674642,
+          "bootstrap_sd": 0.012233249330158407
+        },
+        "global_oldest": {
+          "point": 0.33032877929069604,
+          "ci_low": 0.2907321495959627,
+          "ci_high": 0.37616432560168,
+          "bootstrap_sd": 0.02191327547424857
+        },
+        "global_random": {
+          "point": 0.16486734129010694,
+          "ci_low": 0.15998291099203835,
+          "ci_high": 0.16965798651746197,
+          "bootstrap_sd": 0.0024510575888244362
+        },
+        "global_oracle": {
+          "point": 0.9919937195222502,
+          "ci_low": 0.9913376548266303,
+          "ci_high": 0.9926486538683821,
+          "bootstrap_sd": 0.0003334874908989073
+        },
+        "full_kv": {
+          "point": 1.3290475058360678,
+          "ci_low": 1.2997291981762098,
+          "ci_high": 1.358775372775471,
+          "bootstrap_sd": 0.015052886301096836
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.3132657207660571,
+          "ci_low": 0.2868888259308192,
+          "ci_high": 0.3428250376850448,
+          "bootstrap_sd": 0.014341655524587143
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.31447103512605534,
+          "ci_low": 0.2863921812695028,
+          "ci_high": 0.34584935761091584,
+          "bootstrap_sd": 0.01524525783641199
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.32864982417508665,
+          "ci_low": 0.29822259878848256,
+          "ci_high": 0.36289172028170386,
+          "bootstrap_sd": 0.016660823302838242
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16325923389346855,
+          "ci_low": 0.15919583871525347,
+          "ci_high": 0.16724330113552963,
+          "bootstrap_sd": 0.00203746679477299
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.4372183011510321,
+          "ci_low": 0.4161986674566499,
+          "ci_high": 0.4582521333381949,
+          "bootstrap_sd": 0.010622939955925267
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.3133054989448949,
+          "ci_low": 0.28690142097941146,
+          "ci_high": 0.3428875035175545,
+          "bootstrap_sd": 0.014342496480971013
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.2607780413058344,
+          "ci_low": 0.24400938012832668,
+          "ci_high": 0.27912901056404,
+          "bootstrap_sd": 0.009012064548821648
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.1896365950456103,
+          "ci_low": 0.17670345083929112,
+          "ci_high": 0.20427295496853135,
+          "bootstrap_sd": 0.007059559877363435
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.32985755029423947,
+          "ci_low": 0.29166570457563484,
+          "ci_high": 0.37410813534223225,
+          "bootstrap_sd": 0.021155107042916555
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.128926346807994,
+          "ci_low": -0.1662758610809423,
+          "ci_high": -0.08654254073420034,
+          "bootstrap_sd": 0.020491389200247213
+        },
+        "global_random": {
+          "point": -0.29739817164488924,
+          "ci_low": -0.32428753260743015,
+          "ci_high": -0.27073471233283,
+          "bootstrap_sd": 0.013554471271923132
+        },
+        "global_oracle": {
+          "point": 0.5318885037110773,
+          "ci_low": 0.5085107485047915,
+          "ci_high": 0.5552394735264329,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "full_kv": {
+          "point": 0.9054046811342357,
+          "ci_low": 0.8550982510521735,
+          "ci_high": 0.9545801814404273,
+          "bootstrap_sd": 0.025272417828806664
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.1470104990267831,
+          "ci_low": -0.17447543296276363,
+          "ci_high": -0.11829402935253226,
+          "bootstrap_sd": 0.014417623379320869
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14537492474140765,
+          "ci_low": -0.17374592131678243,
+          "ci_high": -0.11567603005842644,
+          "bootstrap_sd": 0.014757877071942932
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.13098278308875227,
+          "ci_low": -0.16159241324387583,
+          "ci_high": -0.09824773464434461,
+          "bootstrap_sd": 0.016161279304683907
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.2991374537636884,
+          "ci_low": -0.3253508141119582,
+          "ci_high": -0.2733577139594836,
+          "bootstrap_sd": 0.01314393124610126
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.022228364072677816,
+          "ci_low": -0.028327848085393473,
+          "ci_high": -0.016283645822361185,
+          "bootstrap_sd": 0.003078936363145145
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.14698337465157446,
+          "ci_low": -0.17447183303511282,
+          "ci_high": -0.11826257954910446,
+          "bootstrap_sd": 0.0144186544722266
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.20034314800979663,
+          "ci_low": -0.22386318121470905,
+          "ci_high": -0.17633823361335285,
+          "bootstrap_sd": 0.012204228468073638
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.2738965814238895,
+          "ci_low": -0.3006839122232668,
+          "ci_high": -0.2476487138428544,
+          "bootstrap_sd": 0.013543017843692556
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.1294279595412428,
+          "ci_low": -0.16567863276422193,
+          "ci_high": -0.08893386611530554,
+          "bootstrap_sd": 0.019691363690024284
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 60.0,
+          "ci_low": 54.0,
+          "ci_high": 66.0,
+          "bootstrap_sd": 3.06033604527346
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.29549350642586836,
+          "ci_low": 0.2864970636493151,
+          "ci_high": 0.30492801347232273,
+          "bootstrap_sd": 0.004673059494660185
+        },
+        "occupancy_entropy": {
+          "point": 4.005572560450354,
+          "ci_low": 3.8992376942,
+          "ci_high": 4.1107913692708165,
+          "bootstrap_sd": 0.05251830381065282
+        },
+        "normalized_entropy": {
+          "point": 0.988935428770534,
+          "ci_low": 0.9884419324432898,
+          "ci_high": 0.9893928369463921,
+          "bootstrap_sd": 0.00024334277042744703
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 60.0,
+          "ci_low": 54.0,
+          "ci_high": 66.0,
+          "bootstrap_sd": 3.06033604527346
+        }
+      },
+      "recent_retention": {
+        "point": 0.96026611328125,
+        "ci_low": 0.9469235229492188,
+        "ci_high": 0.9737548828125,
+        "bootstrap_sd": 0.006883261635776765
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    },
+    "budget0.125_primary": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.4681114962889227,
+          "ci_low": 0.4447605264735671,
+          "ci_high": 0.49148925149520845,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "global_oldest": {
+          "point": 0.3391851494809287,
+          "ci_low": 0.2993747709948881,
+          "ci_high": 0.3852167588761564,
+          "bootstrap_sd": 0.021965567959743703
+        },
+        "global_random": {
+          "point": 0.17071332464403347,
+          "ci_low": 0.16541038596700405,
+          "ci_high": 0.17595562456190306,
+          "bootstrap_sd": 0.0026810162315173604
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.3735161774231586,
+          "ci_low": 1.338781858501237,
+          "ci_high": 1.4084450693302648,
+          "bootstrap_sd": 0.017801450141159705
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.31645938539959445,
+          "ci_low": 0.29215794427086894,
+          "ci_high": 0.3436212189943041,
+          "bootstrap_sd": 0.013184525985044479
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.32191361524435563,
+          "ci_low": 0.2944170548700156,
+          "ci_high": 0.35259176011670446,
+          "bootstrap_sd": 0.014865498444680604
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.33546195594959743,
+          "ci_low": 0.3056318884611246,
+          "ci_high": 0.36873459700292405,
+          "bootstrap_sd": 0.016147293964623725
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16947312770309125,
+          "ci_low": 0.1646407537342878,
+          "ci_high": 0.174203253978963,
+          "bootstrap_sd": 0.0024344595930781286
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.44226623678595567,
+          "ci_low": 0.42288775551635016,
+          "ci_high": 0.46159876097044816,
+          "bootstrap_sd": 0.009875404429636718
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.3163916521497054,
+          "ci_low": 0.29204507728705503,
+          "ci_high": 0.34351581538179105,
+          "bootstrap_sd": 0.013187981055803585
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.2548840739588393,
+          "ci_low": 0.24092618554158624,
+          "ci_high": 0.2702595871424435,
+          "bootstrap_sd": 0.007524131343647582
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.1827501037705217,
+          "ci_low": 0.17368997461694366,
+          "ci_high": 0.19214321690250843,
+          "bootstrap_sd": 0.004772093156705066
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.33717086555777015,
+          "ci_low": 0.29970462529400343,
+          "ci_high": 0.38009949474557203,
+          "bootstrap_sd": 0.020666148857699237
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.45926101555511945,
+          "ci_low": 0.4352938805510667,
+          "ci_high": 0.4834143060674642,
+          "bootstrap_sd": 0.012233249330158407
+        },
+        "global_oldest": {
+          "point": 0.33032877929069604,
+          "ci_low": 0.2907321495959627,
+          "ci_high": 0.37616432560168,
+          "bootstrap_sd": 0.02191327547424857
+        },
+        "global_random": {
+          "point": 0.16486734129010694,
+          "ci_low": 0.15998291099203835,
+          "ci_high": 0.16965798651746197,
+          "bootstrap_sd": 0.0024510575888244362
+        },
+        "global_oracle": {
+          "point": 0.9919937195222502,
+          "ci_low": 0.9913376548266303,
+          "ci_high": 0.9926486538683821,
+          "bootstrap_sd": 0.0003334874908989073
+        },
+        "full_kv": {
+          "point": 1.3290475058360678,
+          "ci_low": 1.2997291981762098,
+          "ci_high": 1.358775372775471,
+          "bootstrap_sd": 0.015052886301096836
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.3087545047494481,
+          "ci_low": 0.28394617038962566,
+          "ci_high": 0.3360662446451543,
+          "bootstrap_sd": 0.013321165259479174
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.31415443271538,
+          "ci_low": 0.2866034910152397,
+          "ci_high": 0.34488460938153714,
+          "bootstrap_sd": 0.01490725776324157
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.3267893158834747,
+          "ci_low": 0.2968534456215878,
+          "ci_high": 0.36014973676304785,
+          "bootstrap_sd": 0.016169457797765272
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16351414046160467,
+          "ci_low": 0.15914166941285682,
+          "ci_high": 0.16774986092105343,
+          "bootstrap_sd": 0.002176222558223312
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.4337082074684616,
+          "ci_low": 0.4137852782370036,
+          "ci_high": 0.4540183174091192,
+          "bootstrap_sd": 0.010253823386134547
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.3087492522228323,
+          "ci_low": 0.2839796237779252,
+          "ci_high": 0.3360678607866401,
+          "bootstrap_sd": 0.013320795498262386
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.24709866363085048,
+          "ci_low": 0.23295610345086634,
+          "ci_high": 0.26259466095172296,
+          "bootstrap_sd": 0.007546584067857999
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.17777952655067622,
+          "ci_low": 0.16828384362757492,
+          "ci_high": 0.1879191735777392,
+          "bootstrap_sd": 0.005048038744384491
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.3284103848438956,
+          "ci_low": 0.29113138644685155,
+          "ci_high": 0.3714544604800444,
+          "bootstrap_sd": 0.02066493248579845
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.128926346807994,
+          "ci_low": -0.1662758610809423,
+          "ci_high": -0.08654254073420034,
+          "bootstrap_sd": 0.020491389200247213
+        },
+        "global_random": {
+          "point": -0.29739817164488924,
+          "ci_low": -0.32428753260743015,
+          "ci_high": -0.27073471233283,
+          "bootstrap_sd": 0.013554471271923132
+        },
+        "global_oracle": {
+          "point": 0.5318885037110773,
+          "ci_low": 0.5085107485047915,
+          "ci_high": 0.5552394735264329,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "full_kv": {
+          "point": 0.9054046811342357,
+          "ci_low": 0.8550982510521735,
+          "ci_high": 0.9545801814404273,
+          "bootstrap_sd": 0.025272417828806664
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.15165211088932823,
+          "ci_low": -0.17789504166957146,
+          "ci_high": -0.12451754169238022,
+          "bootstrap_sd": 0.013641445461621339
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14619788104456707,
+          "ci_low": -0.1745787200681126,
+          "ci_high": -0.11632049225039895,
+          "bootstrap_sd": 0.014882608371027013
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.1326495403393253,
+          "ci_low": -0.16290373045512577,
+          "ci_high": -0.10017915549347321,
+          "bootstrap_sd": 0.015871893020161978
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.2986383685858315,
+          "ci_low": -0.3249035114032519,
+          "ci_high": -0.27275518661713577,
+          "bootstrap_sd": 0.013174308103247045
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.02584525950296705,
+          "ci_low": -0.03224729651933571,
+          "ci_high": -0.019003951013795452,
+          "bootstrap_sd": 0.003365237497289843
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.1517198441392173,
+          "ci_low": -0.17800655524851125,
+          "ci_high": -0.1245448282482919,
+          "bootstrap_sd": 0.013648544739071662
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.21322742233008346,
+          "ci_low": -0.23564321446167527,
+          "ci_high": -0.19014787473121075,
+          "bootstrap_sd": 0.011786751586206947
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.285361392518401,
+          "ci_low": -0.31217672246736383,
+          "ci_high": -0.2598607547032786,
+          "bootstrap_sd": 0.013379789302665115
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.1309406307311526,
+          "ci_low": -0.16605036778418109,
+          "ci_high": -0.09167342121516832,
+          "bootstrap_sd": 0.01918476097773283
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 96.0,
+          "ci_low": 86.0,
+          "ci_high": 106.0,
+          "bootstrap_sd": 5.602497582328795
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.35175441229393817,
+          "ci_low": 0.34184046300662496,
+          "ci_high": 0.3616384669933516,
+          "bootstrap_sd": 0.00501394745471198
+        },
+        "occupancy_entropy": {
+          "point": 4.442506208714201,
+          "ci_low": 4.335875898401075,
+          "ci_high": 4.550165695194419,
+          "bootstrap_sd": 0.0592217939898079
+        },
+        "normalized_entropy": {
+          "point": 0.9860875682817024,
+          "ci_low": 0.9856508829143366,
+          "ci_high": 0.9865179825974546,
+          "bootstrap_sd": 0.0002209384445996633
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 96.0,
+          "ci_low": 86.0,
+          "ci_high": 106.0,
+          "bootstrap_sd": 5.602497582328795
+        }
+      },
+      "recent_retention": {
+        "point": 0.9384765625,
+        "ci_low": 0.9192129516601563,
+        "ci_high": 0.9563360595703125,
+        "bootstrap_sd": 0.009479515915957077
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    },
+    "budget0.125_large": {
+      "n_docs": 32,
+      "arms": {
+        "global_keydiff": {
+          "point": 0.4681114962889227,
+          "ci_low": 0.4447605264735671,
+          "ci_high": 0.49148925149520845,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "global_oldest": {
+          "point": 0.3391851494809287,
+          "ci_low": 0.2993747709948881,
+          "ci_high": 0.3852167588761564,
+          "bootstrap_sd": 0.021965567959743703
+        },
+        "global_random": {
+          "point": 0.17071332464403347,
+          "ci_low": 0.16541038596700405,
+          "ci_high": 0.17595562456190306,
+          "bootstrap_sd": 0.0026810162315173604
+        },
+        "global_oracle": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "full_kv": {
+          "point": 1.3735161774231586,
+          "ci_low": 1.338781858501237,
+          "ci_high": 1.4084450693302648,
+          "bootstrap_sd": 0.017801450141159705
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.3142588450786614,
+          "ci_low": 0.2899650961781423,
+          "ci_high": 0.34129370126283687,
+          "bootstrap_sd": 0.013103155871193272
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.32030598965934753,
+          "ci_low": 0.2933897025384018,
+          "ci_high": 0.3502721579342083,
+          "bootstrap_sd": 0.01455346084326941
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.33524274640284524,
+          "ci_low": 0.3054562558659218,
+          "ci_high": 0.3684974188773418,
+          "bootstrap_sd": 0.016088362016951276
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16982786439805447,
+          "ci_low": 0.16493445482753946,
+          "ci_high": 0.17454476744983147,
+          "bootstrap_sd": 0.0024320059947552236
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.4389236786427494,
+          "ci_low": 0.419335862031586,
+          "ci_high": 0.45851761947613634,
+          "bootstrap_sd": 0.0099608665542039
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.31408842590632,
+          "ci_low": 0.2898386414717557,
+          "ci_high": 0.3411024534354897,
+          "bootstrap_sd": 0.013097846258083365
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.250134199929193,
+          "ci_low": 0.23655375300174933,
+          "ci_high": 0.2651811854331888,
+          "bootstrap_sd": 0.007321990548418793
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.1840485956713951,
+          "ci_low": 0.17498992206778158,
+          "ci_high": 0.19334821768874672,
+          "bootstrap_sd": 0.004726696644601379
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.33704043671478756,
+          "ci_low": 0.29980207877514264,
+          "ci_high": 0.3799272943411563,
+          "bootstrap_sd": 0.02057627214077458
+        }
+      },
+      "arms_oracle_max": {
+        "global_keydiff": {
+          "point": 0.45926101555511945,
+          "ci_low": 0.4352938805510667,
+          "ci_high": 0.4834143060674642,
+          "bootstrap_sd": 0.012233249330158407
+        },
+        "global_oldest": {
+          "point": 0.33032877929069604,
+          "ci_low": 0.2907321495959627,
+          "ci_high": 0.37616432560168,
+          "bootstrap_sd": 0.02191327547424857
+        },
+        "global_random": {
+          "point": 0.16486734129010694,
+          "ci_low": 0.15998291099203835,
+          "ci_high": 0.16965798651746197,
+          "bootstrap_sd": 0.0024510575888244362
+        },
+        "global_oracle": {
+          "point": 0.9919937195222502,
+          "ci_low": 0.9913376548266303,
+          "ci_high": 0.9926486538683821,
+          "bootstrap_sd": 0.0003334874908989073
+        },
+        "full_kv": {
+          "point": 1.3290475058360678,
+          "ci_low": 1.2997291981762098,
+          "ci_high": 1.358775372775471,
+          "bootstrap_sd": 0.015052886301096836
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": 0.30645358200385225,
+          "ci_low": 0.2818187503338438,
+          "ci_high": 0.3337034802844661,
+          "bootstrap_sd": 0.013262298225010481
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": 0.3124139787812576,
+          "ci_low": 0.2851960313781413,
+          "ci_high": 0.34228534914858244,
+          "bootstrap_sd": 0.01465182796678967
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": 0.32622472550461634,
+          "ci_low": 0.29634109646276197,
+          "ci_high": 0.35947837986539544,
+          "bootstrap_sd": 0.01611038854712275
+        },
+        "lsh_post_centered_webster_random": {
+          "point": 0.16383587372507558,
+          "ci_low": 0.1595151163342085,
+          "ci_high": 0.16799564416703044,
+          "bootstrap_sd": 0.0021596036308874993
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": 0.430709643299412,
+          "ci_low": 0.41040704851687476,
+          "ci_high": 0.45117278658732557,
+          "bootstrap_sd": 0.010321231037077477
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": 0.30637894885640593,
+          "ci_low": 0.2817711816704339,
+          "ci_high": 0.33358304005833883,
+          "bootstrap_sd": 0.013265382557954088
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": 0.24255378339094696,
+          "ci_low": 0.2285277751129133,
+          "ci_high": 0.25780109982655613,
+          "bootstrap_sd": 0.007477954534181055
+        },
+        "position_matched_webster_oldest": {
+          "point": 0.179333831479787,
+          "ci_low": 0.17009287067747586,
+          "ci_high": 0.18908911253552518,
+          "bootstrap_sd": 0.004907871532222555
+        },
+        "random_matched_webster_oldest": {
+          "point": 0.32823483536432546,
+          "ci_low": 0.2910796886897459,
+          "ci_high": 0.3712781564854098,
+          "bootstrap_sd": 0.020604934079678384
+        }
+      },
+      "vs_global_keydiff": {
+        "global_keydiff": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_oldest": {
+          "point": -0.128926346807994,
+          "ci_low": -0.1662758610809423,
+          "ci_high": -0.08654254073420034,
+          "bootstrap_sd": 0.020491389200247213
+        },
+        "global_random": {
+          "point": -0.29739817164488924,
+          "ci_low": -0.32428753260743015,
+          "ci_high": -0.27073471233283,
+          "bootstrap_sd": 0.013554471271923132
+        },
+        "global_oracle": {
+          "point": 0.5318885037110773,
+          "ci_low": 0.5085107485047915,
+          "ci_high": 0.5552394735264329,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "full_kv": {
+          "point": 0.9054046811342357,
+          "ci_low": 0.8550982510521735,
+          "ci_high": 0.9545801814404273,
+          "bootstrap_sd": 0.025272417828806664
+        },
+        "lsh_post_centered_webster_oldest": {
+          "point": -0.15385265121026132,
+          "ci_low": -0.17973231808348275,
+          "ci_high": -0.12690990030168037,
+          "bootstrap_sd": 0.013496177410076046
+        },
+        "lsh_post_uncentered_webster_oldest": {
+          "point": -0.14780550662957515,
+          "ci_low": -0.17575308893575325,
+          "ci_high": -0.11811565969973725,
+          "bootstrap_sd": 0.014687937572341055
+        },
+        "lsh_pre_centered_webster_oldest": {
+          "point": -0.13286874988607741,
+          "ci_low": -0.16295850490538819,
+          "ci_high": -0.1008519928960858,
+          "bootstrap_sd": 0.0157511577786474
+        },
+        "lsh_post_centered_webster_random": {
+          "point": -0.29828363189086826,
+          "ci_low": -0.32458782522006,
+          "ci_high": -0.27242995814387383,
+          "bootstrap_sd": 0.013186878057666954
+        },
+        "lsh_post_centered_webster_keydiff": {
+          "point": -0.02918781764617332,
+          "ci_low": -0.03589770196349326,
+          "ci_high": -0.0221577912018906,
+          "bootstrap_sd": 0.0034879958466110935
+        },
+        "lsh_post_centered_hamilton_oldest": {
+          "point": -0.1540230703826027,
+          "ci_low": -0.1799231494434868,
+          "ci_high": -0.12700056468647786,
+          "bootstrap_sd": 0.013515850719909534
+        },
+        "lsh_post_centered_equal_oldest": {
+          "point": -0.21797729635972968,
+          "ci_low": -0.24043617815768892,
+          "ci_high": -0.19494747846648514,
+          "bootstrap_sd": 0.01176963098430369
+        },
+        "position_matched_webster_oldest": {
+          "point": -0.2840629006175276,
+          "ci_low": -0.3108821564520602,
+          "ci_high": -0.2584816008236877,
+          "bootstrap_sd": 0.013342740639030974
+        },
+        "random_matched_webster_oldest": {
+          "point": -0.13107105957413517,
+          "ci_low": -0.16609478234501573,
+          "ci_high": -0.09183493831352346,
+          "bootstrap_sd": 0.01911130830014375
+        }
+      },
+      "bin_stats": {
+        "nonempty_bins": {
+          "point": 120.0,
+          "ci_low": 108.0,
+          "ci_high": 132.0,
+          "bootstrap_sd": 6.12067209054692
+        },
+        "empty_fraction": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "cv_occupancy": {
+          "point": 0.3835381939011157,
+          "ci_low": 0.3730668580362713,
+          "ci_high": 0.39407292101239993,
+          "bootstrap_sd": 0.005383689616265184
+        },
+        "occupancy_entropy": {
+          "point": 4.669631016820513,
+          "ci_low": 4.564320864057517,
+          "ci_high": 4.773919357550496,
+          "bootstrap_sd": 0.052109762203565356
+        },
+        "normalized_entropy": {
+          "point": 0.9844296550920142,
+          "ci_low": 0.9838492945813675,
+          "ci_high": 0.9849945286566757,
+          "bootstrap_sd": 0.0002928212892615621
+        },
+        "singleton_bins": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "possible_bins": {
+          "point": 120.0,
+          "ci_low": 108.0,
+          "ci_high": 132.0,
+          "bootstrap_sd": 6.12067209054692
+        }
+      },
+      "recent_retention": {
+        "point": 0.914404296875,
+        "ci_low": 0.8907098388671875,
+        "ci_high": 0.9381961059570312,
+        "bootstrap_sd": 0.012086145775117066
+      },
+      "sink_retention": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_sd": 0.0
+      }
+    }
+  },
+  "breakdown_primary_vs_keydiff": {
+    "by_layer": {
+      "budget0.25": {
+        "2": {
+          "point": 0.08312819715414474,
+          "ci_low": 0.059988845948802216,
+          "ci_high": 0.10682246545326281,
+          "bootstrap_sd": 0.012048982408789002
+        },
+        "8": {
+          "point": -0.18313914095399686,
+          "ci_low": -0.24021752226352455,
+          "ci_high": -0.12577806865338292,
+          "bootstrap_sd": 0.029381760679094766
+        },
+        "15": {
+          "point": -0.14676222917156767,
+          "ci_low": -0.2015112805585513,
+          "ci_high": -0.08815701413868536,
+          "bootstrap_sd": 0.02877828668268131
+        },
+        "22": {
+          "point": -0.29382658288885716,
+          "ci_low": -0.3312809478709272,
+          "ci_high": -0.25703664393847675,
+          "bootstrap_sd": 0.01890954132437353
+        },
+        "29": {
+          "point": -0.22399420207434317,
+          "ci_low": -0.24985082611933024,
+          "ci_high": -0.19674772981379088,
+          "bootstrap_sd": 0.013542762533124942
+        }
+      },
+      "budget0.125": {
+        "2": {
+          "point": 0.11352483251599828,
+          "ci_low": 0.09209963353746412,
+          "ci_high": 0.1353773480865979,
+          "bootstrap_sd": 0.011077592978069711
+        },
+        "8": {
+          "point": -0.19051816994766857,
+          "ci_low": -0.2405849991894204,
+          "ci_high": -0.1400183422413262,
+          "bootstrap_sd": 0.02554586504328007
+        },
+        "15": {
+          "point": -0.1568382536440051,
+          "ci_low": -0.20571299312286442,
+          "ci_high": -0.1052620923927835,
+          "bootstrap_sd": 0.02527296820667859
+        },
+        "22": {
+          "point": -0.2823116742423156,
+          "ci_low": -0.31532711363762955,
+          "ci_high": -0.2493257452770492,
+          "bootstrap_sd": 0.016933999981433558
+        },
+        "29": {
+          "point": -0.24211728912865008,
+          "ci_low": -0.267168188110994,
+          "ci_high": -0.21638249017578143,
+          "bootstrap_sd": 0.013078175704769006
+        }
+      }
+    },
+    "by_head": {
+      "budget0.25": {
+        "0": {
+          "point": -0.21813985003496472,
+          "ci_low": -0.2634410996164961,
+          "ci_high": -0.16986908746651594,
+          "bootstrap_sd": 0.02382298252648041
+        },
+        "2": {
+          "point": -0.13967414301265932,
+          "ci_low": -0.18890663077312403,
+          "ci_high": -0.09058499198353888,
+          "bootstrap_sd": 0.025009660208481103
+        },
+        "4": {
+          "point": -0.18975443411503995,
+          "ci_low": -0.20768089627370856,
+          "ci_high": -0.17128449101919763,
+          "bootstrap_sd": 0.009206220624682746
+        },
+        "6": {
+          "point": -0.06410673918503215,
+          "ci_low": -0.09471481097024793,
+          "ci_high": -0.032652163639168605,
+          "bootstrap_sd": 0.01572856693776445
+        }
+      },
+      "budget0.125": {
+        "0": {
+          "point": -0.19917400744532382,
+          "ci_low": -0.23306723706361077,
+          "ci_high": -0.163215670110104,
+          "bootstrap_sd": 0.017889827150135984
+        },
+        "2": {
+          "point": -0.12736953333751802,
+          "ci_low": -0.16848927944895725,
+          "ci_high": -0.08526853604870534,
+          "bootstrap_sd": 0.021304026264206345
+        },
+        "4": {
+          "point": -0.2151760043175258,
+          "ci_low": -0.23467834124730183,
+          "ci_high": -0.19499242168476866,
+          "bootstrap_sd": 0.01008247485648817
+        },
+        "6": {
+          "point": -0.06488889845694534,
+          "ci_low": -0.0935214910379027,
+          "ci_high": -0.03542211527301999,
+          "bootstrap_sd": 0.014856050982038944
+        }
+      }
+    }
+  },
+  "config_hash": "78f27f5cceef601d4f55e9e86e53ace91602faa28d047c9440dd6d8c53a75d8b",
+  "provenance": {
+    "git_commit": "3e73ae5aee5d82b8bbf9e4881c7aafc670ed5531",
+    "git_dirty": false,
+    "canonical": true,
+    "allow_dirty": false
+  }
+}
