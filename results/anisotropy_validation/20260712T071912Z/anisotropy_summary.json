@@ -1,0 +1,902 @@
+{
+  "phase": "D-anisotropy-importance",
+  "protocol_version": "1.3",
+  "split": "validation",
+  "mode": "validation",
+  "eval_scored": false,
+  "created_at": "2026-07-12T07:19:57Z",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "importance_key": "oracle_sum",
+  "n_docs": 32,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "hyperplane_seeds": [
+    0,
+    1,
+    2
+  ],
+  "anisotropy": {
+    "per_space": {
+      "pre_raw": {
+        "mean_resultant_length": {
+          "point": 0.8406842700364873,
+          "ci_low": 0.838513085385677,
+          "ci_high": 0.8426577672248643,
+          "bootstrap_sd": 0.0010590058571097456
+        },
+        "mean_pairwise_cosine": {
+          "point": 0.7092226997738541,
+          "ci_low": 0.705705262157025,
+          "ci_high": 0.7124042634159024,
+          "bootstrap_sd": 0.001707026076461163
+        },
+        "mean_axis_alignment": {
+          "point": 0.8406341334849387,
+          "ci_low": 0.8384641835209229,
+          "ci_high": 0.842609890727951,
+          "bootstrap_sd": 0.0010600049632283797
+        },
+        "uncentered_top1": {
+          "point": 0.7176775587094577,
+          "ci_low": 0.7143283608788948,
+          "ci_high": 0.7206583099982528,
+          "bootstrap_sd": 0.001626863077475156
+        },
+        "uncentered_top5": {
+          "point": 0.7995092191040504,
+          "ci_low": 0.7973238178986102,
+          "ci_high": 0.8013962973538573,
+          "bootstrap_sd": 0.001033145208254846
+        },
+        "uncentered_top10": {
+          "point": 0.8485997470988093,
+          "ci_low": 0.84684648397115,
+          "ci_high": 0.8503035123704737,
+          "bootstrap_sd": 0.0008749314936671029
+        },
+        "uncentered_effective_rank": {
+          "point": 5.76740085280448,
+          "ci_low": 5.681713844884963,
+          "ci_high": 5.866795971895883,
+          "bootstrap_sd": 0.04745667489617471
+        },
+        "centered_top1": {
+          "point": 0.11882816995319952,
+          "ci_low": 0.11639460697682777,
+          "ci_high": 0.121645699474421,
+          "bootstrap_sd": 0.0013517278568532607
+        },
+        "centered_top5": {
+          "point": 0.3485441739281919,
+          "ci_low": 0.34302929683866124,
+          "ci_high": 0.3544076372366736,
+          "bootstrap_sd": 0.0029109369606298554
+        },
+        "centered_top10": {
+          "point": 0.498329206100747,
+          "ci_low": 0.4923065128317143,
+          "ci_high": 0.5045349691143824,
+          "bootstrap_sd": 0.003116032899497279
+        },
+        "centered_effective_rank": {
+          "point": 49.009138340054264,
+          "ci_low": 48.191018211498125,
+          "ci_high": 49.790374995953854,
+          "bootstrap_sd": 0.4130054825098855
+        }
+      },
+      "post_raw": {
+        "mean_resultant_length": {
+          "point": 0.6870938876422539,
+          "ci_low": 0.6818134125458207,
+          "ci_high": 0.6922491156772693,
+          "bootstrap_sd": 0.002667888088962786
+        },
+        "mean_pairwise_cosine": {
+          "point": 0.47585630635735743,
+          "ci_low": 0.4687720565465191,
+          "ci_high": 0.4828043644580442,
+          "bootstrap_sd": 0.003578639194293031
+        },
+        "mean_axis_alignment": {
+          "point": 0.687042536703421,
+          "ci_low": 0.681765655550479,
+          "ci_high": 0.6921949588161737,
+          "bootstrap_sd": 0.002666408284543032
+        },
+        "uncentered_top1": {
+          "point": 0.48006277960929394,
+          "ci_low": 0.47272472809586535,
+          "ci_high": 0.4871443607635089,
+          "bootstrap_sd": 0.003673412931512583
+        },
+        "uncentered_top5": {
+          "point": 0.5781583048011956,
+          "ci_low": 0.5718112632795086,
+          "ci_high": 0.5843366526507727,
+          "bootstrap_sd": 0.0031868036044145395
+        },
+        "uncentered_top10": {
+          "point": 0.6482032361535934,
+          "ci_low": 0.6420764138133248,
+          "ci_high": 0.6541651210392287,
+          "bootstrap_sd": 0.0030770960023636337
+        },
+        "uncentered_effective_rank": {
+          "point": 19.95394632865214,
+          "ci_low": 19.268963387869167,
+          "ci_high": 20.663743983329198,
+          "bootstrap_sd": 0.3559126845722139
+        },
+        "centered_top1": {
+          "point": 0.06567332235391408,
+          "ci_low": 0.06371194486011547,
+          "ci_high": 0.06784857940349365,
+          "bootstrap_sd": 0.0010446498442059293
+        },
+        "centered_top5": {
+          "point": 0.22328154944861262,
+          "ci_low": 0.22053395912045454,
+          "ci_high": 0.2260585935381851,
+          "bootstrap_sd": 0.001418929619926792
+        },
+        "centered_top10": {
+          "point": 0.34729382406301085,
+          "ci_low": 0.343727063651716,
+          "ci_high": 0.3507245901897923,
+          "bootstrap_sd": 0.0017900194742989156
+        },
+        "centered_effective_rank": {
+          "point": 76.18383757053971,
+          "ci_low": 75.46224552029729,
+          "ci_high": 76.92612316414484,
+          "bootstrap_sd": 0.37152715410686005
+        }
+      },
+      "pre_centered": {
+        "mean_resultant_length": {
+          "point": 0.023808069240587856,
+          "ci_low": 0.023496577394432217,
+          "ci_high": 0.024143970710493647,
+          "bootstrap_sd": 0.00016525621183183985
+        },
+        "mean_pairwise_cosine": {
+          "point": 0.0008193120670774411,
+          "ci_low": 0.00044478621057837144,
+          "ci_high": 0.0012048465079642033,
+          "bootstrap_sd": 0.00019436043005132065
+        },
+        "mean_axis_alignment": {
+          "point": 0.00042496624552661795,
+          "ci_low": 8.587249887940044e-05,
+          "ci_high": 0.000774931300083288,
+          "bootstrap_sd": 0.00017650539138308526
+        },
+        "uncentered_top1": {
+          "point": 0.1188281699556943,
+          "ci_low": 0.11639460697640322,
+          "ci_high": 0.12164569947718572,
+          "bootstrap_sd": 0.0013517278569591036
+        },
+        "uncentered_top5": {
+          "point": 0.3485441739385971,
+          "ci_low": 0.343029296861632,
+          "ci_high": 0.3544076372641555,
+          "bootstrap_sd": 0.0029109369589467617
+        },
+        "uncentered_top10": {
+          "point": 0.49832920610631193,
+          "ci_low": 0.4923065128389058,
+          "ci_high": 0.5045349691217264,
+          "bootstrap_sd": 0.003116032896387763
+        },
+        "uncentered_effective_rank": {
+          "point": 49.009138339502655,
+          "ci_low": 48.191018211172825,
+          "ci_high": 49.790374995954316,
+          "bootstrap_sd": 0.41300548213605875
+        },
+        "centered_top1": {
+          "point": 0.11882816995569519,
+          "ci_low": 0.11639460697640407,
+          "ci_high": 0.12164569947718665,
+          "bootstrap_sd": 0.0013517278569591161
+        },
+        "centered_top5": {
+          "point": 0.34854417393859977,
+          "ci_low": 0.3430292968616345,
+          "ci_high": 0.35440763726415825,
+          "bootstrap_sd": 0.0029109369589467994
+        },
+        "centered_top10": {
+          "point": 0.4983292061063155,
+          "ci_low": 0.4923065128389093,
+          "ci_high": 0.50453496912173,
+          "bootstrap_sd": 0.00311603289638781
+        },
+        "centered_effective_rank": {
+          "point": 49.00913833950157,
+          "ci_low": 48.19101821117178,
+          "ci_high": 49.790374995953236,
+          "bootstrap_sd": 0.4130054821360629
+        }
+      },
+      "post_centered": {
+        "mean_resultant_length": {
+          "point": 0.010391475679792268,
+          "ci_low": 0.010023071998096263,
+          "ci_high": 0.010779256210381078,
+          "bootstrap_sd": 0.00019369291503780172
+        },
+        "mean_pairwise_cosine": {
+          "point": 0.00041177865484911516,
+          "ci_low": 0.00017916730132983,
+          "ci_high": 0.0006353154991447562,
+          "bootstrap_sd": 0.00011665030957182591
+        },
+        "mean_axis_alignment": {
+          "point": -4.097929013176733e-05,
+          "ci_low": -0.00019109863683515078,
+          "ci_high": 0.00011235259386539922,
+          "bootstrap_sd": 7.692130330346994e-05
+        },
+        "uncentered_top1": {
+          "point": 0.06567332237317158,
+          "ci_low": 0.06371194490215544,
+          "ci_high": 0.06784857942203346,
+          "bootstrap_sd": 0.0010446498439515976
+        },
+        "uncentered_top5": {
+          "point": 0.22328154945825807,
+          "ci_low": 0.22053395914255675,
+          "ci_high": 0.2260585935568549,
+          "bootstrap_sd": 0.0014189296186391497
+        },
+        "uncentered_top10": {
+          "point": 0.34729382407157,
+          "ci_low": 0.3437270636731399,
+          "ci_high": 0.3507245901847262,
+          "bootstrap_sd": 0.0017900194726890252
+        },
+        "uncentered_effective_rank": {
+          "point": 76.18383756887985,
+          "ci_low": 75.46224552037687,
+          "ci_high": 76.926123164097,
+          "bootstrap_sd": 0.3715271536699213
+        },
+        "centered_top1": {
+          "point": 0.06567332237317161,
+          "ci_low": 0.06371194490215548,
+          "ci_high": 0.06784857942203348,
+          "bootstrap_sd": 0.0010446498439515967
+        },
+        "centered_top5": {
+          "point": 0.22328154945825815,
+          "ci_low": 0.22053395914255683,
+          "ci_high": 0.226058593556855,
+          "bootstrap_sd": 0.0014189296186391488
+        },
+        "centered_top10": {
+          "point": 0.34729382407157006,
+          "ci_low": 0.34372706367314,
+          "ci_high": 0.3507245901847263,
+          "bootstrap_sd": 0.0017900194726890248
+        },
+        "centered_effective_rank": {
+          "point": 76.18383756887974,
+          "ci_low": 75.46224552037677,
+          "ci_high": 76.92612316409692,
+          "bootstrap_sd": 0.37152715366992023
+        }
+      }
+    },
+    "per_layer": {
+      "2": {
+        "pre_raw__mean_resultant_length": 0.8669146238675765,
+        "post_raw__mean_resultant_length": 0.7091765340960849,
+        "pre_centered__mean_resultant_length": 0.027177545017786582,
+        "post_centered__mean_resultant_length": 0.007717965204166794
+      },
+      "8": {
+        "pre_raw__mean_resultant_length": 0.8222127918187043,
+        "post_raw__mean_resultant_length": 0.642136795908212,
+        "pre_centered__mean_resultant_length": 0.021402617013274873,
+        "post_centered__mean_resultant_length": 0.013675026430731433
+      },
+      "15": {
+        "pre_raw__mean_resultant_length": 0.804490906168146,
+        "post_raw__mean_resultant_length": 0.6631567176320481,
+        "pre_centered__mean_resultant_length": 0.0149396720112823,
+        "post_centered__mean_resultant_length": 0.010368039930752075
+      },
+      "22": {
+        "pre_raw__mean_resultant_length": 0.8259769751580905,
+        "post_raw__mean_resultant_length": 0.6755135885507102,
+        "pre_centered__mean_resultant_length": 0.02127419640542405,
+        "post_centered__mean_resultant_length": 0.010636738319678964
+      },
+      "29": {
+        "pre_raw__mean_resultant_length": 0.8838260531699195,
+        "post_raw__mean_resultant_length": 0.7454858020242141,
+        "pre_centered__mean_resultant_length": 0.03424631575517148,
+        "post_centered__mean_resultant_length": 0.009559608513632079
+      }
+    },
+    "pre_vs_post": {
+      "mean_resultant_length": {
+        "point": -0.15359038239423345,
+        "ci_low": -0.15945858124277854,
+        "ci_high": -0.14787267425355466,
+        "bootstrap_sd": 0.002938783819567718
+      },
+      "mean_pairwise_cosine": {
+        "point": -0.23336639341649673,
+        "ci_low": -0.24161361316112592,
+        "ci_high": -0.22533073537945772,
+        "bootstrap_sd": 0.004103526469352496
+      },
+      "mean_axis_alignment": {
+        "point": -0.15359159678151751,
+        "ci_low": -0.15945757416934103,
+        "ci_high": -0.14787483990574415,
+        "bootstrap_sd": 0.0029384054324175157
+      },
+      "uncentered_top1": {
+        "point": -0.23761477910016376,
+        "ci_low": -0.24572304668313127,
+        "ci_high": -0.22972237314442298,
+        "bootstrap_sd": 0.004054465876767303
+      },
+      "uncentered_top5": {
+        "point": -0.22135091430285475,
+        "ci_low": -0.2271116638664254,
+        "ci_high": -0.2157784845956106,
+        "bootstrap_sd": 0.0028821623779526407
+      },
+      "uncentered_top10": {
+        "point": -0.20039651094521593,
+        "ci_low": -0.205554073050492,
+        "ci_high": -0.19534480552936503,
+        "bootstrap_sd": 0.0026025237461166657
+      },
+      "uncentered_effective_rank": {
+        "point": 14.18654547584766,
+        "ci_low": 13.508026949150246,
+        "ci_high": 14.876751091480743,
+        "bootstrap_sd": 0.3483445838865413
+      },
+      "centered_top1": {
+        "point": -0.05315484759928542,
+        "ci_low": -0.05576320876478297,
+        "ci_high": -0.05042843280888799,
+        "bootstrap_sd": 0.0013727845605696605
+      },
+      "centered_top5": {
+        "point": -0.12526262447957928,
+        "ci_low": -0.13002727481853585,
+        "ci_high": -0.12074900308611342,
+        "bootstrap_sd": 0.002360086327827538
+      },
+      "centered_top10": {
+        "point": -0.15103538203773617,
+        "ci_low": -0.15593337890847084,
+        "ci_high": -0.14642394910765485,
+        "bootstrap_sd": 0.002438642754402589
+      },
+      "centered_effective_rank": {
+        "point": 27.17469923048544,
+        "ci_low": 26.573887672441785,
+        "ci_high": 27.83333900897248,
+        "bootstrap_sd": 0.3217182113890096
+      }
+    }
+  },
+  "importance_geometry": {
+    "all": {
+      "distance_to_mean": {
+        "spearman": {
+          "point": -0.21130086459971104,
+          "ci_low": -0.22443636373459616,
+          "ci_high": -0.19697746101005761,
+          "bootstrap_sd": 0.0069994689060348305
+        },
+        "quintile_low_minus_high": {
+          "point": 1.0151047486806046,
+          "ci_low": 0.9522230107010439,
+          "ci_high": 1.0734661260563922,
+          "bootstrap_sd": 0.030839861782312697
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.7480406429850015,
+          "ci_low": 0.71208019370065,
+          "ci_high": 0.7841458237957736,
+          "bootstrap_sd": 0.01832983276664588
+        }
+      },
+      "axis_alignment": {
+        "spearman": {
+          "point": -0.28611301708803627,
+          "ci_low": -0.3140468543066977,
+          "ci_high": -0.258362989231133,
+          "bootstrap_sd": 0.014183567003725873
+        },
+        "quintile_low_minus_high": {
+          "point": 0.03585884652237655,
+          "ci_low": 0.03247238544323158,
+          "ci_high": 0.03931689354774629,
+          "bootstrap_sd": 0.0017213054359750087
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.0173217868172742,
+          "ci_low": 0.015936795181367522,
+          "ci_high": 0.018748345675533584,
+          "bootstrap_sd": 0.00070932794818775
+        }
+      },
+      "key_norm": {
+        "spearman": {
+          "point": -0.3962984739450187,
+          "ci_low": -0.41396917810971345,
+          "ci_high": -0.37767203239831093,
+          "bootstrap_sd": 0.009314606740534586
+        },
+        "quintile_low_minus_high": {
+          "point": 2.5797655998028275,
+          "ci_low": 2.4586854779307306,
+          "ci_high": 2.699785540588908,
+          "bootstrap_sd": 0.0617964470010041
+        },
+        "position_matched_low_minus_high": {
+          "point": 1.6151619336838992,
+          "ci_low": 1.552412623736178,
+          "ci_high": 1.6804141720472139,
+          "bootstrap_sd": 0.03294350659212523
+        }
+      },
+      "raw_margin": {
+        "spearman": {
+          "point": -0.09408405389785841,
+          "ci_low": -0.09953977476687584,
+          "ci_high": -0.08822851712232882,
+          "bootstrap_sd": 0.0028936073303959526
+        },
+        "quintile_low_minus_high": {
+          "point": 0.06856527488817742,
+          "ci_low": 0.06433033437639302,
+          "ci_high": 0.07259983486971527,
+          "bootstrap_sd": 0.002101954131770052
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.051950677054934655,
+          "ci_low": 0.04963562840049053,
+          "ci_high": 0.05434552818686938,
+          "bootstrap_sd": 0.0011818974951175623
+        }
+      },
+      "normalized_margin": {
+        "spearman": {
+          "point": 0.004990387859554775,
+          "ci_low": 0.0021873689896448278,
+          "ci_high": 0.007682178825992409,
+          "bootstrap_sd": 0.0013933154971837195
+        },
+        "quintile_low_minus_high": {
+          "point": -0.00016306742771502643,
+          "ci_low": -0.0002559886939439125,
+          "ci_high": -6.818821709472867e-05,
+          "bootstrap_sd": 4.76802409942666e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -4.077113647909412e-05,
+          "ci_low": -9.003625426368844e-05,
+          "ci_high": 1.0206339315547279e-05,
+          "bootstrap_sd": 2.5831568084728297e-05
+        }
+      },
+      "minimum_margin": {
+        "spearman": {
+          "point": 0.0015143385732225277,
+          "ci_low": 0.0002046666077928902,
+          "ci_high": 0.0028392206385521694,
+          "bootstrap_sd": 0.0006797460505554927
+        },
+        "quintile_low_minus_high": {
+          "point": -4.301069180465902e-05,
+          "ci_low": -7.744752628290871e-05,
+          "ci_high": -8.366720032291658e-06,
+          "bootstrap_sd": 1.777543450365972e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -9.265767894166814e-06,
+          "ci_low": -2.5365301825668867e-05,
+          "ci_high": 5.891063972509568e-06,
+          "bootstrap_sd": 8.069343612064393e-06
+        }
+      }
+    },
+    "ex_sink": {
+      "distance_to_mean": {
+        "spearman": {
+          "point": -0.21129576018176924,
+          "ci_low": -0.2244524573428845,
+          "ci_high": -0.19691174850758214,
+          "bootstrap_sd": 0.007012066092071986
+        },
+        "quintile_low_minus_high": {
+          "point": 1.0149215960060292,
+          "ci_low": 0.9520325025577658,
+          "ci_high": 1.073338292180523,
+          "bootstrap_sd": 0.030883402501739456
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.7483869580582672,
+          "ci_low": 0.7125986192795463,
+          "ci_high": 0.7844110011173119,
+          "bootstrap_sd": 0.018297225860924863
+        }
+      },
+      "axis_alignment": {
+        "spearman": {
+          "point": -0.28549930694932135,
+          "ci_low": -0.3135916443843017,
+          "ci_high": -0.25766179896408564,
+          "bootstrap_sd": 0.014227319716472852
+        },
+        "quintile_low_minus_high": {
+          "point": 0.03565267301778373,
+          "ci_low": 0.0322620765331137,
+          "ci_high": 0.039114349111299795,
+          "bootstrap_sd": 0.001728886014458613
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.017243501057093095,
+          "ci_low": 0.015854493721101624,
+          "ci_high": 0.0186683722260577,
+          "bootstrap_sd": 0.0007107055625059053
+        }
+      },
+      "key_norm": {
+        "spearman": {
+          "point": -0.3958506292990095,
+          "ci_low": -0.41353399200520935,
+          "ci_high": -0.37720966352800483,
+          "bootstrap_sd": 0.009321482030488014
+        },
+        "quintile_low_minus_high": {
+          "point": 2.5729875696770064,
+          "ci_low": 2.4518959248699352,
+          "ci_high": 2.6928024877293915,
+          "bootstrap_sd": 0.061710971797954116
+        },
+        "position_matched_low_minus_high": {
+          "point": 1.613077458458124,
+          "ci_low": 1.5502010703415585,
+          "ci_high": 1.678514060397854,
+          "bootstrap_sd": 0.033021862654558434
+        }
+      },
+      "raw_margin": {
+        "spearman": {
+          "point": -0.09399075034829682,
+          "ci_low": -0.09946131478391829,
+          "ci_high": -0.08812504061479187,
+          "bootstrap_sd": 0.002899377861434738
+        },
+        "quintile_low_minus_high": {
+          "point": 0.0685108099535925,
+          "ci_low": 0.06427165215102806,
+          "ci_high": 0.07254178549627235,
+          "bootstrap_sd": 0.002104869675518945
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.05198233279183564,
+          "ci_low": 0.04967823767069548,
+          "ci_high": 0.054369531393827476,
+          "bootstrap_sd": 0.001179306960414241
+        }
+      },
+      "normalized_margin": {
+        "spearman": {
+          "point": 0.0050803805548755515,
+          "ci_low": 0.002280661502209162,
+          "ci_high": 0.00776183816866206,
+          "bootstrap_sd": 0.0013896956371199723
+        },
+        "quintile_low_minus_high": {
+          "point": -0.00016538779465873697,
+          "ci_low": -0.00025756185514225227,
+          "ci_high": -7.058762959692317e-05,
+          "bootstrap_sd": 4.755552158700909e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -4.0217754729701876e-05,
+          "ci_low": -8.901697101768411e-05,
+          "ci_high": 9.788676266253251e-06,
+          "bootstrap_sd": 2.551965772676644e-05
+        }
+      },
+      "minimum_margin": {
+        "spearman": {
+          "point": 0.001521694050628802,
+          "ci_low": 0.0002096682167936107,
+          "ci_high": 0.002838874062702983,
+          "bootstrap_sd": 0.0006793427301333135
+        },
+        "quintile_low_minus_high": {
+          "point": -4.239632976466188e-05,
+          "ci_low": -7.669406390886813e-05,
+          "ci_high": -8.088111732264733e-06,
+          "bootstrap_sd": 1.7671252633168814e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -7.974033272342784e-06,
+          "ci_low": -2.3647890558758078e-05,
+          "ci_high": 6.898079904783591e-06,
+          "bootstrap_sd": 7.913304249260304e-06
+        }
+      }
+    },
+    "ex_recent": {
+      "distance_to_mean": {
+        "spearman": {
+          "point": -0.21797830996959897,
+          "ci_low": -0.23143044202073085,
+          "ci_high": -0.20333256921025744,
+          "bootstrap_sd": 0.007150505842958167
+        },
+        "quintile_low_minus_high": {
+          "point": 1.041197309012223,
+          "ci_low": 0.9774437958263086,
+          "ci_high": 1.1008454774059149,
+          "bootstrap_sd": 0.03140904342130408
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.7472845441500215,
+          "ci_low": 0.7094705973786478,
+          "ci_high": 0.7850806629620972,
+          "bootstrap_sd": 0.019030807858316012
+        }
+      },
+      "axis_alignment": {
+        "spearman": {
+          "point": -0.2804947929312152,
+          "ci_low": -0.30823608414113124,
+          "ci_high": -0.25252155517440833,
+          "bootstrap_sd": 0.014159726601040779
+        },
+        "quintile_low_minus_high": {
+          "point": 0.035012501707069064,
+          "ci_low": 0.0316007683586517,
+          "ci_high": 0.0384470320674128,
+          "bootstrap_sd": 0.001720380659784248
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.017285620098376735,
+          "ci_low": 0.015994559999998676,
+          "ci_high": 0.018637729563271917,
+          "bootstrap_sd": 0.0006688255272375764
+        }
+      },
+      "key_norm": {
+        "spearman": {
+          "point": -0.3984880942234679,
+          "ci_low": -0.41628574892562165,
+          "ci_high": -0.3796363794787838,
+          "bootstrap_sd": 0.009412394432669627
+        },
+        "quintile_low_minus_high": {
+          "point": 2.58957092765196,
+          "ci_low": 2.465722947146881,
+          "ci_high": 2.7122608287735988,
+          "bootstrap_sd": 0.06312819635515514
+        },
+        "position_matched_low_minus_high": {
+          "point": 1.6136959143560197,
+          "ci_low": 1.5503126063855837,
+          "ci_high": 1.6792055499736944,
+          "bootstrap_sd": 0.03319585775188306
+        }
+      },
+      "raw_margin": {
+        "spearman": {
+          "point": -0.09691228898906204,
+          "ci_low": -0.10237692194826506,
+          "ci_high": -0.09105099399849849,
+          "bootstrap_sd": 0.0028803183558096675
+        },
+        "quintile_low_minus_high": {
+          "point": 0.07040291414072605,
+          "ci_low": 0.0661368914723983,
+          "ci_high": 0.07441671661508599,
+          "bootstrap_sd": 0.002100558335245281
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.05178935443610884,
+          "ci_low": 0.049323882788634706,
+          "ci_high": 0.054271681527444146,
+          "bootstrap_sd": 0.0012450348060795802
+        }
+      },
+      "normalized_margin": {
+        "spearman": {
+          "point": 0.00501220001396041,
+          "ci_low": 0.0022165554134576087,
+          "ci_high": 0.0076563634973948165,
+          "bootstrap_sd": 0.0013807603560109481
+        },
+        "quintile_low_minus_high": {
+          "point": -0.000162726925022375,
+          "ci_low": -0.00025398213564549097,
+          "ci_high": -6.858227423668744e-05,
+          "bootstrap_sd": 4.7360863992865994e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -4.9038255503542044e-05,
+          "ci_low": -9.829871388319008e-05,
+          "ci_high": -4.630029604639316e-07,
+          "bootstrap_sd": 2.5278870624778323e-05
+        }
+      },
+      "minimum_margin": {
+        "spearman": {
+          "point": 0.0014813177096669541,
+          "ci_low": 0.00014971423067222366,
+          "ci_high": 0.002816716353701827,
+          "bootstrap_sd": 0.0006845691555775663
+        },
+        "quintile_low_minus_high": {
+          "point": -4.0571195518742115e-05,
+          "ci_low": -7.583716417584582e-05,
+          "ci_high": -5.68250142230046e-06,
+          "bootstrap_sd": 1.8045919041064216e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -5.511959054315353e-06,
+          "ci_low": -2.077139708651004e-05,
+          "ci_high": 9.063977213516615e-06,
+          "bootstrap_sd": 7.700084188159695e-06
+        }
+      }
+    },
+    "ex_both": {
+      "distance_to_mean": {
+        "spearman": {
+          "point": -0.2179838378075723,
+          "ci_low": -0.23147205172706345,
+          "ci_high": -0.2033526690663529,
+          "bootstrap_sd": 0.007163340788860195
+        },
+        "quintile_low_minus_high": {
+          "point": 1.0410350440549982,
+          "ci_low": 0.9772497444079105,
+          "ci_high": 1.1008608774760245,
+          "bootstrap_sd": 0.03145852476284341
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.7482573530648995,
+          "ci_low": 0.710651980515872,
+          "ci_high": 0.785940187716702,
+          "bootstrap_sd": 0.0189927179021028
+        }
+      },
+      "axis_alignment": {
+        "spearman": {
+          "point": -0.2798453501084762,
+          "ci_low": -0.3077163838870803,
+          "ci_high": -0.2517638621010138,
+          "bootstrap_sd": 0.014205200788403264
+        },
+        "quintile_low_minus_high": {
+          "point": 0.0347975886194397,
+          "ci_low": 0.03137576097690319,
+          "ci_high": 0.038250970485806134,
+          "bootstrap_sd": 0.0017274622213758156
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.01719696908021805,
+          "ci_low": 0.015900152795091747,
+          "ci_high": 0.018548494257218807,
+          "bootstrap_sd": 0.0006716691037751653
+        }
+      },
+      "key_norm": {
+        "spearman": {
+          "point": -0.3980210057161934,
+          "ci_low": -0.4158188118587079,
+          "ci_high": -0.37916087953824573,
+          "bootstrap_sd": 0.009417611639801494
+        },
+        "quintile_low_minus_high": {
+          "point": 2.582559030623024,
+          "ci_low": 2.4587407054629433,
+          "ci_high": 2.704915328299378,
+          "bootstrap_sd": 0.06303765013317125
+        },
+        "position_matched_low_minus_high": {
+          "point": 1.6122064576108834,
+          "ci_low": 1.548770992911024,
+          "ci_high": 1.677955308570289,
+          "bootstrap_sd": 0.03322095052123635
+        }
+      },
+      "raw_margin": {
+        "spearman": {
+          "point": -0.09682185191354228,
+          "ci_low": -0.10228518076826863,
+          "ci_high": -0.09094824775491635,
+          "bootstrap_sd": 0.0028866707008884064
+        },
+        "quintile_low_minus_high": {
+          "point": 0.07032930536470776,
+          "ci_low": 0.06605300790265234,
+          "ci_high": 0.07436695678584339,
+          "bootstrap_sd": 0.002107970821144815
+        },
+        "position_matched_low_minus_high": {
+          "point": 0.0518003228472683,
+          "ci_low": 0.04931738296315068,
+          "ci_high": 0.05430050972919078,
+          "bootstrap_sd": 0.0012511065628733914
+        }
+      },
+      "normalized_margin": {
+        "spearman": {
+          "point": 0.005104137215811778,
+          "ci_low": 0.002308846125696508,
+          "ci_high": 0.007738767553418686,
+          "bootstrap_sd": 0.0013769909876013469
+        },
+        "quintile_low_minus_high": {
+          "point": -0.0001662259251870841,
+          "ci_low": -0.000257581855310146,
+          "ci_high": -7.172917615808034e-05,
+          "bootstrap_sd": 4.73095350677659e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -5.247185389005305e-05,
+          "ci_low": -0.00010211741500633877,
+          "ci_high": -3.824987357599178e-06,
+          "bootstrap_sd": 2.5519258051330695e-05
+        }
+      },
+      "minimum_margin": {
+        "spearman": {
+          "point": 0.0014880870597980317,
+          "ci_low": 0.00015005071320355187,
+          "ci_high": 0.0028180892903320594,
+          "bootstrap_sd": 0.0006849760979993388
+        },
+        "quintile_low_minus_high": {
+          "point": -4.080261932383434e-05,
+          "ci_low": -7.62569529576459e-05,
+          "ci_high": -5.73825608558716e-06,
+          "bootstrap_sd": 1.8190408900023474e-05
+        },
+        "position_matched_low_minus_high": {
+          "point": -6.703377458827969e-06,
+          "ci_low": -2.198148047387305e-05,
+          "ci_high": 7.854971022824284e-06,
+          "bootstrap_sd": 7.66911547714432e-06
+        }
+      }
+    }
+  },
+  "config_hash": "e10a570e42f3198d5289c28cb631a87293dc52f46218954dee6c12e19b4914a4",
+  "provenance": {
+    "git_commit": "339cb187c002ac6d3bda770d7b6eaa5853e82281",
+    "git_dirty": false,
+    "canonical": true,
+    "allow_dirty": false
+  }
+}

@@ -40,3 +40,4 @@ results/**/allocation_seedcollapsed.jsonl
 # run logs (not source)
 results/**/*.log
 *.log
+results/**/anisotropy_raw.jsonl
