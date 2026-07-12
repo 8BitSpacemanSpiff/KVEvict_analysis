@@ -83,9 +83,16 @@ def run(config_path: str) -> dict:
                          "score_seed_range": [min(ss), max(ss)]})
         print(f"  {doc['document_id']} (n={n}) full={full_score:.3f}", flush=True)
 
-    # aggregate per condition: macro means + paired bootstraps
+    # persist raw BEFORE aggregation so the (expensive, deterministic) generations survive
+    with open(os.path.join(out_dir, "regime_raw.jsonl"), "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
+    # aggregate per condition: macro means + paired bootstraps.
+    # full_kv rows live under condition=="full_kv"; map the arm to its own slice.
     def by(cond, arm):
-        return {r["doc"]: r["score"] for r in rows if r["condition"] == cond and r["arm"] == arm}
+        c = "full_kv" if arm == "full_kv" else cond
+        return {r["doc"]: r["score"] for r in rows if r["condition"] == c and r["arm"] == arm}
 
     def paired(cond, a, b):
         A, B = by(cond, a), by(cond, b)
@@ -121,9 +128,6 @@ def run(config_path: str) -> dict:
            "simbin_seeds": SIMBIN_SEEDS, "conditions": [c[0] for c in CONDITIONS],
            "prompt_template_sha256": PROMPT_TEMPLATE_SHA256, "summary": summary,
            "config_hash": sha256_json(cfg), **stamp}
-    with open(os.path.join(out_dir, "regime_raw.jsonl"), "w") as f:
-        for r in rows:
-            f.write(json.dumps(r) + "\n")
     json.dump(out, open(os.path.join(out_dir, "regime_summary.json"), "w"), indent=2)
     json.dump({"run_id": run_id, **stamp, "config_hash": out["config_hash"]},
               open(os.path.join(out_dir, "provenance.json"), "w"), indent=2)
