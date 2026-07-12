@@ -18,7 +18,6 @@ import numpy as np
 import yaml
 from joblib import Parallel, delayed
 from safetensors.torch import load_file
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, f1_score
 from transformers import AutoConfig
 
@@ -119,7 +118,12 @@ def _agg(recs, key):
 
 def _probe(items_by_key, rc, res=8, folds=4):
     """Position predictability from bin identity, split by DOCUMENT, run PER STRATUM
-    (consistent num_bits) with a random-label (occupancy-preserving) baseline."""
+    (consistent num_bits) with a random-label (occupancy-preserving) baseline.
+
+    Lightweight probe: a per-bin majority-position classifier (learned on train docs,
+    applied to test docs). For one-hot bin features this is the argmax of the same
+    per-bin class distribution a multinomial logistic regression would learn, at O(n)
+    cost instead of fitting a dense 2^bits-wide model."""
     out = {}
     for key, items in items_by_key.items():
         if len(items) < folds:
@@ -137,13 +141,14 @@ def _probe(items_by_key, rc, res=8, folds=4):
         def run_cv(label_lists):
             bal, mf1 = [], []
             for f in range(folds):
-                te = fold[f]; tr = [i for i in idx if i not in set(te.tolist())]
-                Xtr = np.concatenate([np.eye(maxbin)[np.clip(label_lists[i], 0, maxbin - 1)] for i in tr])
-                ytr = np.concatenate([y[i] for i in tr])
-                Xte = np.concatenate([np.eye(maxbin)[np.clip(label_lists[i], 0, maxbin - 1)] for i in te])
-                yte = np.concatenate([y[i] for i in te])
-                clf = LogisticRegression(max_iter=200).fit(Xtr, ytr)
-                pred = clf.predict(Xte)
+                te = set(fold[f].tolist()); tr = [i for i in idx if i not in te]
+                Xtr = np.concatenate([label_lists[i] for i in tr]); ytr = np.concatenate([y[i] for i in tr])
+                Xte = np.concatenate([label_lists[i] for i in fold[f]]); yte = np.concatenate([y[i] for i in fold[f]])
+                gm = int(np.bincount(ytr, minlength=res).argmax())
+                maj = np.full(maxbin, gm, dtype=np.int64)          # unseen bins -> global majority
+                for b in np.unique(Xtr):
+                    maj[b] = int(np.bincount(ytr[Xtr == b], minlength=res).argmax())
+                pred = maj[np.clip(Xte, 0, maxbin - 1)]
                 bal.append(balanced_accuracy_score(yte, pred)); mf1.append(f1_score(yte, pred, average="macro"))
             return float(np.mean(bal)), float(np.mean(mf1))
         ba, mf = run_cv(X)
