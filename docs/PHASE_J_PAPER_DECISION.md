@@ -3,6 +3,8 @@
 Date: 2026-07-12 · Branch: feature/geometry-simbin-study · **Decision memo — the paper call is the researcher's; this is the evidence-grounded recommendation.**
 
 > **Decision (2026-07-12): Option B, narrowed to "B-prime" — a fully deployable allocation test.** Do NOT unlock eval or run D.2 yet, and do NOT ship under the claim that A4 is already a deployable method. The A4 gain in G1A was measured with the **oracle** `oracle_sum` selector *inside* each group; A4 only sets the per-group quota. B-prime first re-tests the allocation profile with an **actual within-group KeyDiff selector** (offline, reusing tensors), gated on D1 beating D0, then a larger clean downstream run. Operational spec: `docs/PHASE_B_PRIME_SPEC.md`. The two corrections below are applied.
+>
+> **B-prime Stage 1 outcome (2026-07-12): gate = G-REAL-BUT-NOT-COMPETITIVE — Stage 2 does NOT run.** With a deployable within-group KeyDiff selector, A4 allocation beats occupancy (D1−D0 = +0.006 [+0.004,+0.008] @25%, +0.006 @12.5%; 8/8 cells positive) — allocation is a real lever — **but grouped-KeyDiff stays behind plain global KeyDiff** (D1−global = −0.026 [−0.041,−0.012] @25%, −0.032 @12.5%; 8/8 cells behind). The oracle-informed allocation ceiling is large (D2/D3 f ≈ 0.72–0.78 vs D0 ≈ 0.55), but the deployable KeyDiff profile captures only ~4% of it. **There is no deployable method win. Final framing = mechanistic analysis / negative-result paper (Option A), now empirically grounded.** See `docs/DEPLOYABLE_ALLOCATION_RESULT.md`. Do not run Stage 2 / D.2 / oracle self-split; do not unlock eval.
 
 All results below are on the **decode LU-KV oracle proxy** with **eval / holdout / eval_v2 LOCKED** (every phase `eval_scored=False`). No claim here is a task-accuracy SOTA claim.
 

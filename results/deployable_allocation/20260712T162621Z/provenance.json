@@ -1,0 +1,9 @@
+{
+  "run_id": "20260712T162621Z",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "config_hash": "9e6f1f8015dc533fee776d69d651cba3b989d3efa635a6f3dfe2f2f0bb857e65",
+  "git_commit": "0a2ec9a78a16b9db95fe9d8c53d3615b9946fe8c",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}
