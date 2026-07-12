@@ -1,0 +1,14 @@
+# Phase D.1 — KeyDiff angular vs radial reconciliation (handoff D.1). Validation-only,
+# CPU-only, from the recovered bit-exact capture. No eval, no new capture.
+experiment: keydiff_reconcile
+protocol_version: "1.3"
+mode: validation
+
+capture_run: results/g1_longbench_capture/20260712T054705Z
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+
+n_jobs: 24
+output_dir: results/keydiff_reconcile_validation
