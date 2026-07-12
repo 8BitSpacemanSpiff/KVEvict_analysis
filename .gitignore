@@ -47,3 +47,4 @@ results/**/bin_content_raw.jsonl
 /results/stability_capture/*/captures/
 results/**/stability_raw.jsonl
 results/**/early_anchor_raw.jsonl
+/results/early_anchor_capture/*/captures/
