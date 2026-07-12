@@ -1,0 +1,23 @@
+# Phase D — anisotropic cone × importance (handoff §9). Validation-only, CPU-only,
+# from the recovered bit-exact capture; pre-RoPE reconstructed offline. No eval.
+experiment: anisotropy_importance
+protocol_version: "1.3"
+mode: validation
+
+capture_run: results/g1_longbench_capture/20260712T054705Z
+importance_key: oracle_sum
+
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+
+hyperplane_seeds: [0, 1, 2]        # frozen SimBin-style hyperplane seeds for margins
+pairwise_pairs: 20000             # sampled token pairs for mean pairwise cosine
+position_bins: 10                 # relative-position bins for position-matched contrasts
+
+n_jobs: 24
+output_dir: results/anisotropy_validation
