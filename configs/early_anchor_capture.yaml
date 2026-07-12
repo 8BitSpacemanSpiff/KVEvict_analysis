@@ -1,0 +1,16 @@
+# Early-Established Anchor Status — full-depth scalar capture (validation-only).
+# Same model/rev/tokenizer/context-spans/eager(chunked)/BF16 as G1. No eval, no generation.
+experiment: early_anchor_capture
+protocol_version: "1.3"
+seed: 0
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  dtype: bfloat16
+  attention_backend: eager
+capture:
+  attn_chunk_size: 2048
+data:
+  manifest: data_manifests/g1_longbench_v1.json
+  split: validation
+output_dir: results/early_anchor_capture
