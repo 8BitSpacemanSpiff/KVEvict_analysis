@@ -1,0 +1,42 @@
+{
+  "document_id": "narrativeqa_16k_00e523b3da",
+  "dataset": "narrativeqa",
+  "example_id": "00e523b3da92cec012d5262c1d0c98507f6c4b67e3c8aaf4",
+  "stratum": "16k",
+  "split": "validation",
+  "n_context_tokens": 13410,
+  "context_token_start": 48,
+  "context_token_end": 13457,
+  "prompt_token_count": 13507,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV DECODE oracle over CONTEXT SPAN: up to 64 generated tokens; oracle = max over the recorded single-token (q_len==1) decode-query forwards of A[t,h,j]*norm||v_j W_O^(h)||; sum primary, max diagnostic; no sink padding",
+  "grouping_scope": "context_span_only (instruction/question/answer-cue/generated excluded)",
+  "k_max": 64,
+  "temperature": 0.7,
+  "num_generated_tokens": 8,
+  "recorded_decode_queries": 7,
+  "attn_implementation": "eager",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "72e17ad5086cecbd767aef92f8b8632d777a3e96fdea6febf4a4fb194f21716f",
+  "context_token_ids_sha256": "31182652cc61cbf9f5b84e6ead32ef55b76ad22c22d8c04303314ea41d871b72",
+  "config_hash": "34c3b6b91fb393ce5b4336c3ff162c979e173ca707bc004dde2eb862a9cadfe0",
+  "git_commit": "0f7eee8f0391830cd4822521e6145a4ce2679b4d",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}

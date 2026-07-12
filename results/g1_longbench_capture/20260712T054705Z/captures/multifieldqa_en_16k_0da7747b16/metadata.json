@@ -1,0 +1,42 @@
+{
+  "document_id": "multifieldqa_en_16k_0da7747b16",
+  "dataset": "multifieldqa_en",
+  "example_id": "0da7747b164232cac911a34f6d0421028b27db0ce70e26a7",
+  "stratum": "16k",
+  "split": "validation",
+  "n_context_tokens": 14341,
+  "context_token_start": 9,
+  "context_token_end": 14349,
+  "prompt_token_count": 14394,
+  "layers": [
+    2,
+    8,
+    15,
+    22,
+    29
+  ],
+  "kv_heads": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "oracle": "LU-KV DECODE oracle over CONTEXT SPAN: up to 64 generated tokens; oracle = max over the recorded single-token (q_len==1) decode-query forwards of A[t,h,j]*norm||v_j W_O^(h)||; sum primary, max diagnostic; no sink padding",
+  "grouping_scope": "context_span_only (instruction/question/answer-cue/generated excluded)",
+  "k_max": 64,
+  "temperature": 0.7,
+  "num_generated_tokens": 64,
+  "recorded_decode_queries": 63,
+  "attn_implementation": "eager",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16",
+  "analysis_dtype": "float32",
+  "tensor_sha256": "d3cf06817f23532f5fabcbab4c74c3396919ffdd21c5de7d91c0617f45fc50b0",
+  "context_token_ids_sha256": "fb2ecb12cfa6140c8254dc8babc07414dd57afeb4799c16aea24cc2fbbb5106f",
+  "config_hash": "34c3b6b91fb393ce5b4336c3ff162c979e173ca707bc004dde2eb862a9cadfe0",
+  "git_commit": "0f7eee8f0391830cd4822521e6145a4ce2679b4d",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}

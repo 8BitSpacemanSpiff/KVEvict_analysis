@@ -1,0 +1,37 @@
+experiment: g1_validation
+protocol_version: '1.3'
+mode: validation
+capture_run: results/g1_longbench_capture/20260712T054705Z
+importance_key: oracle_sum
+capture:
+  layers:
+  - 2
+  - 8
+  - 15
+  - 22
+  - 29
+  kv_heads:
+  - 0
+  - 2
+  - 4
+  - 6
+clustering:
+  cluster_counts:
+  - 8
+  - 16
+  - 32
+  seeds:
+  - 101
+  - 202
+  - 303
+budgets_frac:
+- 0.25
+- 0.125
+random_draws: 20
+equivalence:
+  gamma: 0.2
+  noise_safety_multiple: 2.0
+  bootstrap_replicates: 10000
+  bootstrap_seed: 0
+n_jobs: 24
+output_dir: results/g1_recovery_validation
