@@ -1,0 +1,226 @@
+{
+  "gate": "G1-delta-validation",
+  "protocol_version": "1.3",
+  "split": "validation",
+  "validated_at": "2026-07-12T06:02:18Z",
+  "importance_key": "oracle_sum",
+  "methodology": "Per question: U_g(q)/U_none(q) (average-of-ratios); averaged over questions within (doc,layer,head,C,seed); clustering seeds COLLAPSED BY MEDIAN within (doc,layer,head,C,budget) with ranges; THREE clustered-document bootstraps with percentile CIs: H_C=cluster-randcluster, H_P=position-randposition, G_PC=position-cluster; delta=gamma*H_C frozen only if H_C CI>0.",
+  "gamma": 0.2,
+  "n_validation_docs": 32,
+  "per_config": {
+    "budget0.125_C8": {
+      "budget_frac": 0.125,
+      "C": 8,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.06963757994568417,
+        "ci_low": -0.0762785637374362,
+        "ci_high": -0.06380771610040152,
+        "bootstrap_sd": 0.003157518758376826,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.07236361179786126,
+        "ci_low": -0.08044239540529213,
+        "ci_high": -0.0655226849383906,
+        "bootstrap_sd": 0.003837979485623532,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": -0.002722016494113836,
+        "ci_low": -0.007710642295266501,
+        "ci_high": 0.0026069294351734906,
+        "bootstrap_sd": 0.00260821138688532,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C16": {
+      "budget_frac": 0.125,
+      "C": 16,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.10416511003162324,
+        "ci_low": -0.11229846169481879,
+        "ci_high": -0.09642382689562877,
+        "bootstrap_sd": 0.00410397460460444,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.09464774410052428,
+        "ci_low": -0.10276292842771036,
+        "ci_high": -0.08731616419964985,
+        "bootstrap_sd": 0.003938419457604512,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.009512222438449925,
+        "ci_low": 0.0034256624444481587,
+        "ci_high": 0.01570668197201636,
+        "bootstrap_sd": 0.0031329102102267115,
+        "status": "positive"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.125_C32": {
+      "budget_frac": 0.125,
+      "C": 32,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.14329754914768378,
+        "ci_low": -0.15335024298380037,
+        "ci_high": -0.1334759080567148,
+        "bootstrap_sd": 0.005087965292478605,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.1241202924515672,
+        "ci_low": -0.13480807100691566,
+        "ci_high": -0.11426180087840442,
+        "bootstrap_sd": 0.005200468325256335,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.019147118044606944,
+        "ci_low": 0.012661916019072992,
+        "ci_high": 0.02598170912694497,
+        "bootstrap_sd": 0.0033987318221363676,
+        "status": "positive"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C8": {
+      "budget_frac": 0.25,
+      "C": 8,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.04131118713778136,
+        "ci_low": -0.04526515843178649,
+        "ci_high": -0.03794406893468412,
+        "bootstrap_sd": 0.0018613094139954816,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.04553813134948045,
+        "ci_low": -0.05049371455178825,
+        "ci_high": -0.04136349902976649,
+        "bootstrap_sd": 0.0023537950607691394,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": -0.004226350833541807,
+        "ci_low": -0.007255528401442176,
+        "ci_high": -0.0010768715754388223,
+        "bootstrap_sd": 0.0015735553160950674,
+        "status": "negative"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C16": {
+      "budget_frac": 0.25,
+      "C": 16,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.061767398457237534,
+        "ci_low": -0.06626987923736845,
+        "ci_high": -0.05747433558003117,
+        "bootstrap_sd": 0.0022573516554153885,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.059012969235648804,
+        "ci_low": -0.06351920028166796,
+        "ci_high": -0.055084407736841715,
+        "bootstrap_sd": 0.0021481546432957155,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.0027488967179796135,
+        "ci_low": -0.0007167798668465475,
+        "ci_high": 0.006274631338507051,
+        "bootstrap_sd": 0.0017935571094260915,
+        "status": "indeterminate"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    },
+    "budget0.25_C32": {
+      "budget_frac": 0.25,
+      "C": 32,
+      "H_C_cluster_vs_randcluster": {
+        "point": -0.08680680119878373,
+        "ci_low": -0.09284448779512813,
+        "ci_high": -0.08089626852868202,
+        "bootstrap_sd": 0.0030714990873791236,
+        "status": "negative"
+      },
+      "H_P_position_vs_randposition": {
+        "point": -0.07837326264736143,
+        "ci_low": -0.08422902238817143,
+        "ci_high": -0.072860116838866,
+        "bootstrap_sd": 0.0028797536273764035,
+        "status": "negative"
+      },
+      "G_PC_position_vs_cluster": {
+        "point": 0.008430564099218895,
+        "ci_low": 0.0042020365392684755,
+        "ci_high": 0.012735816068888057,
+        "bootstrap_sd": 0.002179906570732041,
+        "status": "positive"
+      },
+      "cluster_headroom_status": "negative",
+      "gamma": 0.2,
+      "delta": null,
+      "delta_exceeds_noise": false
+    }
+  },
+  "per_budget_2of3": {
+    "budget0.125": {
+      "budget_frac": 0.125,
+      "n_C": 3,
+      "positive_HC_C": [],
+      "negative_HC_C": [
+        8,
+        16,
+        32
+      ],
+      "interpretation_positive_2of3": false,
+      "interpretation_negative_2of3": true,
+      "delta_freezable_2of3": false
+    },
+    "budget0.25": {
+      "budget_frac": 0.25,
+      "n_C": 3,
+      "positive_HC_C": [],
+      "negative_HC_C": [
+        8,
+        16,
+        32
+      ],
+      "interpretation_positive_2of3": false,
+      "interpretation_negative_2of3": true,
+      "delta_freezable_2of3": false
+    }
+  },
+  "validation_complete": true,
+  "delta_frozen": false,
+  "status": "negative_cluster_headroom_2of3_all_budgets",
+  "eval_authorized": false,
+  "config_hash": "1c47b858faf5654a910f59746230c81c074deda7b45ac36dc1c48a4db4a5c66d",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "provenance": {
+    "git_commit": "06ce0884104e283bc1e81d0f083c2f8bc1af8c0b",
+    "git_dirty": false,
+    "canonical": true,
+    "allow_dirty": false
+  }
+}
