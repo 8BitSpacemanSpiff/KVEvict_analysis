@@ -186,7 +186,7 @@ def main(run_dir):
                  f"(normalized-anchor ρ = {ci(c['normalized_anchor_exact_objective'])}; isolated-block "
                  f"B=128 ρ = {ci(c['isolated_block_anchor_keydiff'])}). KeyDiff keeps the (weakly) more "
                  "important tokens; it does NOT preferentially keep the less-important ones.")
-        L.append("- Among the three tested variables, **key norm has the largest absolute partial "
+        L.append("- Among the three tested geometric variables, **key norm has the largest absolute partial "
                  f"correlation** with importance (partial ρ = {ci(pc['pc_keynorm_given_rest'])}, small "
                  f"norm ⇒ important); angular distinctiveness adds a weak independent positive signal "
                  f"({ci(pc['pc_angular_given_radial'])}); Euclidean distance adds ~nothing once norm is "
