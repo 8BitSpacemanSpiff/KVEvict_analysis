@@ -90,7 +90,7 @@ def main(run_dir):
     L.append(f"- **Radial (magnitude):** importance ∝ −key-norm (ρ={ci(ksp)}) and −Euclidean "
              f"distance-to-mean (ρ={ci(dsp)}). Important tokens are small-norm and central. Partial "
              "correlations (D.1) show **key norm has the largest absolute partial correlation among "
-             "the three tested variables** (partial ρ≈−0.12), though the radial predictors are "
+             "the three tested geometric variables** (partial ρ≈−0.12), though the radial predictors are "
              "collinear (see D.1 collinearity diagnostics); Euclidean distance adds ~nothing beyond norm.")
     L.append(f"- **Angular (direction / cosine):** importance ∝ −axis-alignment (ρ={ci(asp)}) — "
              "important tokens point in more distinctive directions. This is the axis KeyDiff uses.\n")
@@ -197,9 +197,14 @@ def main(run_dir):
                  "and is therefore blind to key norm — the variable with the largest partial "
                  "correlation here. Whether preserving radial/recency information explains any "
                  "SimBin-style advantage is tested offline in Phases F–G, not asserted here.")
-        L.append("- **Isolated-block statistic, NOT a trajectory.** The B=128 row uses an independent "
-                 "anchor within each contiguous 128-token slice; it is NOT a model of the operational "
-                 "KeyDiff cache eviction trajectory.")
+        L.append("- **Isolated-block statistic (anchor-scope diagnostic ONLY), NOT a trajectory.** The "
+                 f"B=128 row (ρ = {ci(c['isolated_block_anchor_keydiff'])}) uses an INDEPENDENT anchor "
+                 "within each contiguous 128-token slice. Operational blockwise KeyDiff (kvpress "
+                 "BlockPress) instead scores `current_retained_cache + incoming_block` together, "
+                 "evicts, and carries the surviving cache forward — its anchor is over the survivors, "
+                 "not a fresh isolated slice. This row is retained solely to show how the anchor SCOPE "
+                 "(global vs 128-local) shifts the importance association; it is NOT an approximation "
+                 "of the upstream trajectory.")
         L.append("- **Not yet done (handoff D.1 §6a-c, exact §8):** correlations with the SEPARATE "
                  "importance components — max future attention, summed future attention, projected-"
                  "value norm — need a small decode-oracle *component* capture (only the combined "

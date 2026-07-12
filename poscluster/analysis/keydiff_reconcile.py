@@ -66,10 +66,17 @@ def key_norm(K: np.ndarray) -> np.ndarray:
 
 
 def isolated_block_anchor_keydiff(K: np.ndarray, block: int = 128) -> np.ndarray:
-    """Normalized-anchor KeyDiff score computed with an INDEPENDENT anchor inside each
-    contiguous `block`-token slice (the anchor is the mean of that slice's normalized
-    keys). This is an isolated-block statistic, NOT a model of the operational KeyDiff
-    cache eviction trajectory — the true upstream BlockPress trajectory is separate."""
+    """Anchor-SCOPE diagnostic (a.k.a. within-block-anchor diagnostic): normalized-anchor
+    KeyDiff score with an INDEPENDENT
+    anchor inside each contiguous `block`-token slice (anchor = mean of that slice's
+    normalized keys).
+
+    This is NOT operational blockwise KeyDiff. Real blockwise KeyDiff (kvpress
+    BlockPress) scores `current_retained_cache + incoming_block` together, evicts, and
+    carries the resulting cache forward to the next block; the anchor there is over the
+    surviving cache, not an isolated fresh slice. This function only probes how the
+    score's ANCHOR SCOPE (global vs 128-local) shifts the importance association; treat
+    its result strictly as an anchor-scope diagnostic, not a trajectory approximation."""
     K = np.asarray(K, dtype=np.float64)
     n = K.shape[0]
     out = np.zeros(n)
