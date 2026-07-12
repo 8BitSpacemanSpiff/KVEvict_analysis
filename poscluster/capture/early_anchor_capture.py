@@ -45,45 +45,88 @@ def rankpct(x: np.ndarray) -> np.ndarray:
     return (rankdata(x, method="average") / n).astype(np.float32) if n else x
 
 
-def _head_scalars(k: np.ndarray):
-    """k: [n_ctx, d] pre-RoPE keys for one (layer, head). Returns per-token scalar dict
-    + the cone value + anchor diagnostics."""
-    n, d = k.shape
-    knorm = np.linalg.norm(k, axis=1)
-    nonsink = np.arange(n) >= N_SINK
-    # Euclidean (raw anchors)
-    mu_all = k.mean(0); dE_all = np.linalg.norm(k - mu_all, axis=1)
-    mu_ns = k[nonsink].mean(0) if nonsink.any() else mu_all
-    dE_ns = np.linalg.norm(k - mu_ns, axis=1)
-    # Angular (normalized-key anchors)
-    u = k / (knorm[:, None] + EPS)
-    sa = u.sum(0); a_all = sa / (np.linalg.norm(sa) + EPS); dA_all = 1.0 - u @ a_all
-    sns = u[nonsink].sum(0) if nonsink.any() else sa
-    a_ns = sns / (np.linalg.norm(sns) + EPS); dA_ns = 1.0 - u @ a_ns
-    cone = float((np.linalg.norm(sa) ** 2 - n) / (n * (n - 1))) if n > 1 else 0.0
+def _euclid(K, exclude):
+    mu = K[~exclude].mean(0) if (~exclude).any() else K.mean(0)
+    return np.linalg.norm(K - mu, axis=1), mu
+
+
+def _angular(U, exclude):
+    s = U[~exclude].sum(0) if (~exclude).any() else U.sum(0)
+    a = s / (np.linalg.norm(s) + EPS)
+    return 1.0 - U @ a, a
+
+
+def _head_scalars(kfull: np.ndarray, cs: int, ce: int):
+    """kfull: [N_prompt, d] pre-RoPE keys for one (layer, head).
+
+    PRIMARY = context-anchor (anchor over the context span cs:ce+1); the sink-excluded
+    variant of the PRIMARY drops the first 4 *context* tokens -> named `no_context_prefix4`
+    (NOT the model's absolute sinks). SENSITIVITY = prompt-anchor (anchor over the full
+    prompt) with a true de-sinked variant excluding ABSOLUTE positions 0-3. All distances
+    are evaluated on the context tokens and ranked within the context span."""
+    N = kfull.shape[0]
+    ctx = slice(cs, ce + 1)
+    kctx = kfull[ctx]
+    n = kctx.shape[0]
+    knorm = np.linalg.norm(kctx, axis=1)
+
+    # ---- PRIMARY: context anchor ----
+    cprefix = np.arange(n) < N_SINK                          # first 4 CONTEXT tokens
+    dE_all, mu_all = _euclid(kctx, np.zeros(n, bool))
+    dE_ncp, mu_ncp = _euclid(kctx, cprefix)
+    Uctx = kctx / (knorm[:, None] + EPS)
+    dA_all, _ = _angular(Uctx, np.zeros(n, bool))
+    dA_ncp, _ = _angular(Uctx, cprefix)
+    sa = Uctx.sum(0)
+    cone = float((sa @ sa - n) / (n * (n - 1))) if n > 1 else 0.0
+
+    # ---- SENSITIVITY: prompt anchor (full-prompt keys; exclude ABSOLUTE 0-3) ----
+    abs_sink = np.arange(N) < N_SINK
+    Ufull = kfull / (np.linalg.norm(kfull, axis=1, keepdims=True) + EPS)
+    dEp_all, mup_all = _euclid(kfull, np.zeros(N, bool))
+    dEp_ns, mup_ns = _euclid(kfull, abs_sink)
+    dAp_all, _ = _angular(Ufull, np.zeros(N, bool))
+    dAp_ns, _ = _angular(Ufull, abs_sink)
+    ctx_mask = np.arange(N)
+    ctx_mask = (ctx_mask >= cs) & (ctx_mask <= ce)
+
     scal = {
         "pre_rope_key_norm": knorm.astype(np.float32),
         "euclidean_distance_all": dE_all.astype(np.float32),
-        "euclidean_distance_no_sink": dE_ns.astype(np.float32),
+        "euclidean_distance_no_context_prefix4": dE_ncp.astype(np.float32),
         "angular_distance_all": dA_all.astype(np.float32),
-        "angular_distance_no_sink": dA_ns.astype(np.float32),
+        "angular_distance_no_context_prefix4": dA_ncp.astype(np.float32),
         "euclidean_percentile_all": rankpct(dE_all),
-        "euclidean_percentile_no_sink": rankpct(dE_ns),
+        "euclidean_percentile_no_context_prefix4": rankpct(dE_ncp),
         "angular_percentile_all": rankpct(dA_all),
-        "angular_percentile_no_sink": rankpct(dA_ns),
+        "angular_percentile_no_context_prefix4": rankpct(dA_ncp),
+        "euclidean_percentile_prompt_anchor_all": rankpct(dEp_all[ctx_mask]),
+        "euclidean_percentile_prompt_anchor_no_sink4": rankpct(dEp_ns[ctx_mask]),
+        "angular_percentile_prompt_anchor_all": rankpct(dAp_all[ctx_mask]),
+        "angular_percentile_prompt_anchor_no_sink4": rankpct(dAp_ns[ctx_mask]),
     }
-    diag = {"cone": cone, "anchor_norm_all": float(np.linalg.norm(mu_all)),
-            "anchor_norm_no_sink": float(np.linalg.norm(mu_ns)),
-            "anchor_cos_all_vs_no_sink": float((mu_all @ mu_ns) /
-                                               (np.linalg.norm(mu_all) * np.linalg.norm(mu_ns) + EPS))}
+    diag = {"cone": cone,
+            "anchor_norm_all": float(np.linalg.norm(mu_all)),
+            "anchor_norm_no_context_prefix4": float(np.linalg.norm(mu_ncp)),
+            "anchor_cos_all_vs_no_context_prefix4":
+                float(mu_all @ mu_ncp / (np.linalg.norm(mu_all) * np.linalg.norm(mu_ncp) + EPS)),
+            "prompt_anchor_norm_all": float(np.linalg.norm(mup_all)),
+            "prompt_anchor_norm_no_sink4": float(np.linalg.norm(mup_ns)),
+            "prompt_anchor_cos_all_vs_no_sink4":
+                float(mup_all @ mup_ns / (np.linalg.norm(mup_all) * np.linalg.norm(mup_ns) + EPS))}
     return scal, diag
 
 
-PER_HEAD = ["pre_rope_key_norm", "euclidean_distance_all", "euclidean_distance_no_sink",
-            "angular_distance_all", "angular_distance_no_sink", "euclidean_percentile_all",
-            "euclidean_percentile_no_sink", "angular_percentile_all", "angular_percentile_no_sink",
+PER_HEAD = ["pre_rope_key_norm",
+            "euclidean_distance_all", "euclidean_distance_no_context_prefix4",
+            "angular_distance_all", "angular_distance_no_context_prefix4",
+            "euclidean_percentile_all", "euclidean_percentile_no_context_prefix4",
+            "angular_percentile_all", "angular_percentile_no_context_prefix4",
+            "euclidean_percentile_prompt_anchor_all", "euclidean_percentile_prompt_anchor_no_sink4",
+            "angular_percentile_prompt_anchor_all", "angular_percentile_prompt_anchor_no_sink4",
             "received_mass_raw", "received_mass_strict_future", "received_mass_opportunity_normalized",
-            "received_mass_odd", "received_mass_even"]
+            "received_mass_odd", "received_mass_even",
+            "received_mass_odd_opportunity_normalized", "received_mass_even_opportunity_normalized"]
 
 
 def capture_document(model, cfg_cap, prompt_ids, cs, ce):
@@ -104,34 +147,41 @@ def capture_document(model, cfg_cap, prompt_ids, cs, ce):
     inc = rec.to_kv_heads(rec.inclusive); dg = rec.to_kv_heads(rec.diag)
     odd = rec.to_kv_heads(rec.odd); evn = rec.to_kv_heads(rec.even)
     abs_pos = cs + np.arange(n_ctx)
-    n_elig = (N_prompt - abs_pos).astype(np.float64)
+    n_elig = (N_prompt - abs_pos).astype(np.float64)             # inclusive eligible queries
+    # odd/even eligible-query counts in [abs_pos, N_prompt-1] (deterministic from abs_pos)
+    odd_elig = (N_prompt // 2 - abs_pos // 2).astype(np.float64)
+    even_elig = ((N_prompt + 1) // 2 - (abs_pos + 1) // 2).astype(np.float64)
 
     per_head = {m: np.zeros((n_ctx, n_layers, Hkv), np.float32) for m in PER_HEAD}
     R_E = np.zeros((n_ctx, n_layers), np.float32)
     R_A = np.zeros((n_ctx, n_layers), np.float32)
-    doc_diag = {"cone": np.zeros((n_layers, Hkv), np.float32),
-                "anchor_norm_all": np.zeros((n_layers, Hkv), np.float32),
-                "anchor_norm_no_sink": np.zeros((n_layers, Hkv), np.float32),
-                "anchor_cos_all_vs_no_sink": np.zeros((n_layers, Hkv), np.float32)}
+    DIAG_KEYS = ["cone", "anchor_norm_all", "anchor_norm_no_context_prefix4",
+                 "anchor_cos_all_vs_no_context_prefix4", "prompt_anchor_norm_all",
+                 "prompt_anchor_norm_no_sink4", "prompt_anchor_cos_all_vs_no_sink4"]
+    doc_diag = {k: np.zeros((n_layers, Hkv), np.float32) for k in DIAG_KEYS}
     for l in range(n_layers):
         pre = caps[l]["pre"][0]                                   # [Hkv, N_prompt, d] CPU bf16
-        kctx = pre[:, cs:ce + 1, :].float().numpy()              # [Hkv, n_ctx, d]
         eperc, aperc = [], []
         for h in range(Hkv):
-            scal, diag = _head_scalars(kctx[h])
+            kfull = pre[h].float().numpy()                       # [N_prompt, d] full prompt keys
+            scal, diag = _head_scalars(kfull, cs, ce)
             for m in scal:
                 per_head[m][:, l, h] = scal[m]
             M = inc[l][h, cs:ce + 1].cpu().numpy().astype(np.float64)
             strict = M - dg[l][h, cs:ce + 1].cpu().numpy().astype(np.float64)
+            Mo = odd[l][h, cs:ce + 1].cpu().numpy().astype(np.float64)
+            Me = evn[l][h, cs:ce + 1].cpu().numpy().astype(np.float64)
             per_head["received_mass_raw"][:, l, h] = M
             per_head["received_mass_strict_future"][:, l, h] = strict
             per_head["received_mass_opportunity_normalized"][:, l, h] = M / (group * n_elig + EPS)
-            per_head["received_mass_odd"][:, l, h] = odd[l][h, cs:ce + 1].cpu().numpy()
-            per_head["received_mass_even"][:, l, h] = evn[l][h, cs:ce + 1].cpu().numpy()
+            per_head["received_mass_odd"][:, l, h] = Mo
+            per_head["received_mass_even"][:, l, h] = Me
+            per_head["received_mass_odd_opportunity_normalized"][:, l, h] = Mo / (group * odd_elig + EPS)
+            per_head["received_mass_even_opportunity_normalized"][:, l, h] = Me / (group * even_elig + EPS)
             eperc.append(scal["euclidean_percentile_all"]); aperc.append(scal["angular_percentile_all"])
-            for dk in doc_diag:
+            for dk in DIAG_KEYS:
                 doc_diag[dk][l, h] = diag[dk]
-        R_E[:, l] = np.median(np.stack(eperc), axis=0)           # median over KV heads
+        R_E[:, l] = np.median(np.stack(eperc), axis=0)           # median over KV heads (context anchor)
         R_A[:, l] = np.median(np.stack(aperc), axis=0)
         del caps[l]                                              # discard keys immediately
 
@@ -142,7 +192,8 @@ def capture_document(model, cfg_cap, prompt_ids, cs, ce):
     flat["relative_position"] = torch.from_numpy((np.arange(n_ctx) / max(n_ctx - 1, 1)).astype(np.float32))
     flat["abs_position"] = torch.from_numpy(abs_pos.astype(np.int64))
     flat["n_eligible"] = torch.from_numpy(n_elig.astype(np.float32))
-    flat["sink_indicator"] = torch.from_numpy((np.arange(n_ctx) < N_SINK).astype(np.int64))
+    flat["context_prefix4_indicator"] = torch.from_numpy((np.arange(n_ctx) < N_SINK).astype(np.int64))
+    flat["prompt_sink_indicator"] = torch.from_numpy((abs_pos < N_SINK).astype(np.int64))  # abs pos 0-3
     flat["recent_indicator"] = torch.from_numpy((np.arange(n_ctx) >= n_ctx - N_RECENT).astype(np.int64))
     for dk, v in doc_diag.items():
         flat[f"doc__{dk}"] = torch.from_numpy(v)
@@ -173,6 +224,15 @@ def run(config_path: str) -> dict:
     docs = [d for d in manifest["documents"] if d["split"] == "validation"]
     if cfg.get("dry_run_docs"):
         docs = docs[: cfg["dry_run_docs"]]
+
+    # archive the context_token_start distribution (why context-prefix vs prompt-sink differ)
+    cs_vals = sorted(d["context_token_start"] for d in docs)
+    cs_dist = {"context_token_start_values": cs_vals, "min": int(cs_vals[0]), "max": int(cs_vals[-1]),
+               "median": float(np.median(cs_vals)), "n_gt_4": int(sum(v > 4 for v in cs_vals)),
+               "n_total": len(cs_vals)}
+    json.dump(cs_dist, open(os.path.join(out_root, "context_token_start_distribution.json"), "w"), indent=2)
+    print(f"context_token_start: min={cs_dist['min']} max={cs_dist['max']} median={cs_dist['median']} "
+          f"n>4={cs_dist['n_gt_4']}/{cs_dist['n_total']} (prompt-sink vs context-prefix matters when >4)")
 
     captured = []
     for doc in docs:
