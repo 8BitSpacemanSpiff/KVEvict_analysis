@@ -42,3 +42,4 @@ results/**/*.log
 *.log
 results/**/anisotropy_raw.jsonl
 results/**/keydiff_reconcile_raw.jsonl
+results/**/simbin_offline_raw.jsonl

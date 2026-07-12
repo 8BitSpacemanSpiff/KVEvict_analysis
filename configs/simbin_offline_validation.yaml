@@ -1,0 +1,23 @@
+# Phase F/G — offline SimBin-style mechanism factorial (handoff §17). Validation-only,
+# CPU-only, over the recovered bit-exact capture; pre-RoPE reconstructed offline.
+# No generation, no eval.
+experiment: simbin_offline
+protocol_version: "1.3"
+mode: validation
+
+capture_run: results/g1_longbench_capture/20260712T054705Z
+
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+
+capture:
+  layers: [2, 8, 15, 22, 29]
+  kv_heads: [0, 2, 4, 6]
+
+budgets_frac: [0.25, 0.125]          # retained fraction (evict 75% / 87.5%)
+bin_scales: [small, primary, large]  # ~sqrt(T)/2, sqrt(T), 2*sqrt(T) possible bins
+hyperplane_seeds: [0, 1, 2]          # frozen SVD-hyperplane seeds (median-collapsed)
+
+n_jobs: 24
+output_dir: results/simbin_offline_validation
