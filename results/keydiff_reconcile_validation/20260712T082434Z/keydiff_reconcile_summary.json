@@ -4,7 +4,7 @@
   "split": "validation",
   "mode": "validation",
   "eval_scored": false,
-  "created_at": "2026-07-12T07:43:31Z",
+  "created_at": "2026-07-12T08:24:51Z",
   "capture_run": "results/g1_longbench_capture/20260712T054705Z",
   "n_docs": 32,
   "note_importance": "KeyDiff score POSITIVE corr \u21d2 keeps important (agrees). Only the combined decode oracle (A\u00d7\u2016vW_O\u2016, sum+max) is captured; pure max/sum future attention and projected-value-norm (handoff D.1 \u00a76 a-c) require a separate small component capture and are NOT included here.",
@@ -24,25 +24,25 @@
   },
   "corr_metric_vs_importance": {
     "oracle_sum": {
-      "pairwise_kd": {
+      "pairwise_objective_score": {
         "point": 0.27819675496521473,
         "ci_low": 0.25060159258078657,
         "ci_high": 0.3058211336960147,
         "bootstrap_sd": 0.014129749839075882
       },
-      "normalized_anchor_kd": {
+      "normalized_anchor_exact_objective": {
         "point": 0.27819675496521473,
         "ci_low": 0.25060159258078657,
         "ci_high": 0.3058211336960147,
         "bootstrap_sd": 0.014129749839075882
       },
-      "raw_anchor_kd": {
+      "raw_anchor_paper_evaluated_variant": {
         "point": 0.28611301708803627,
         "ci_low": 0.25836298923113293,
         "ci_high": 0.3140468543066977,
         "bootstrap_sd": 0.014183567003725873
       },
-      "block_local_kd": {
+      "isolated_block_anchor_keydiff": {
         "point": 0.25112379077833885,
         "ci_low": 0.23950632650802087,
         "ci_high": 0.262831233939104,
@@ -62,25 +62,25 @@
       }
     },
     "oracle_max": {
-      "pairwise_kd": {
+      "pairwise_objective_score": {
         "point": 0.2725457738551544,
         "ci_low": 0.24532472609563608,
         "ci_high": 0.2996808960085638,
         "bootstrap_sd": 0.013826562846879347
       },
-      "normalized_anchor_kd": {
+      "normalized_anchor_exact_objective": {
         "point": 0.2725457738551544,
         "ci_low": 0.24532472609563608,
         "ci_high": 0.2996808960085638,
         "bootstrap_sd": 0.013826562846879347
       },
-      "raw_anchor_kd": {
+      "raw_anchor_paper_evaluated_variant": {
         "point": 0.27994105233513056,
         "ci_low": 0.2527260638424674,
         "ci_high": 0.3072334890723319,
         "bootstrap_sd": 0.013881538254738585
       },
-      "block_local_kd": {
+      "isolated_block_anchor_keydiff": {
         "point": 0.24524689184127563,
         "ci_low": 0.2339703863561587,
         "ci_high": 0.25666164889444726,
@@ -120,9 +120,30 @@
       "bootstrap_sd": 0.005048751521173465
     }
   },
+  "abs_partial_norm_minus_angular": {
+    "point": 0.017474281022538514,
+    "ci_low": 0.003806114402295619,
+    "ci_high": 0.029422097337705354,
+    "bootstrap_sd": 0.006587756345728557
+  },
+  "collinearity": {
+    "note": "rank-based diagnostics for the three partial-correlation predictors (angular=normalized_anchor_exact_objective, euclidean, key_norm), mean over units",
+    "vif_mean": {
+      "angular": 7.088512713279012,
+      "euclidean": 22.428037620990988,
+      "key_norm": 19.232419783908718
+    },
+    "condition_number_mean": 9.343793121247653,
+    "condition_number_max": 18.642914428294006,
+    "predictor_corr_mean": {
+      "angular_euclidean": 0.3733826927182503,
+      "angular_key_norm": -0.1721739771228561,
+      "euclidean_key_norm": 0.8049435891610557
+    }
+  },
   "config_hash": "4b4715e251dab568e28b99bbd8df45c00cc441e73cfd81a0087878e4efd660cc",
   "provenance": {
-    "git_commit": "f342cf2c8e128ef95db5afd602cada8370a90427",
+    "git_commit": "ef5e5c452cff7a31b43d5c05d9fe9f54424d1634",
     "git_dirty": false,
     "canonical": true,
     "allow_dirty": false

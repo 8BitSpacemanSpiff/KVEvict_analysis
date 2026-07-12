@@ -11,7 +11,7 @@ Date: 2026-07-12 · Validation-only · Branch: feature/geometry-simbin-study
 |---|---|---|---|---|
 | mean_resultant_length | +0.841 [+0.839, +0.843] | +0.687 [+0.682, +0.692] | +0.024 [+0.023, +0.024] | +0.010 [+0.010, +0.011] |
 | mean_pairwise_cosine | +0.709 [+0.706, +0.712] | +0.476 [+0.469, +0.483] | +0.001 [+0.000, +0.001] | +0.000 [+0.000, +0.001] |
-| mean_axis_alignment | +0.841 [+0.838, +0.843] | +0.687 [+0.682, +0.692] | +0.000 [+0.000, +0.001] | -0.000 [-0.000, +0.000] |
+| mean_axis_alignment | +0.841 [+0.838, +0.843] | +0.687 [+0.682, +0.692] | NA | NA |
 | uncentered_top1 | +0.718 [+0.714, +0.721] | +0.480 [+0.473, +0.487] | +0.119 [+0.116, +0.122] | +0.066 [+0.064, +0.068] |
 | uncentered_effective_rank | +5.767 [+5.682, +5.867] | +19.954 [+19.269, +20.664] | +49.009 [+48.191, +49.790] | +76.184 [+75.462, +76.926] |
 | centered_top1 | +0.119 [+0.116, +0.122] | +0.066 [+0.064, +0.068] | +0.119 [+0.116, +0.122] | +0.066 [+0.064, +0.068] |
@@ -57,9 +57,9 @@ Spearman over each unit, mean across units with example-clustered bootstrap 95% 
 
 | metric | Spearman ρ | sign | quintile(low−high) | posn-matched(low−high) |
 |---|---|---|---|---|
-| distance_to_mean | -0.211 [-0.224, -0.197] | － | +1.015 [+0.952, +1.073] | +0.748 [+0.713, +0.784] |
+| distance_to_mean | -0.211 [-0.224, -0.197] | － | +1.015 [+0.952, +1.073] | +0.749 [+0.713, +0.785] |
 | axis_alignment | -0.285 [-0.314, -0.258] | － | +0.036 [+0.032, +0.039] | +0.017 [+0.016, +0.019] |
-| key_norm | -0.396 [-0.414, -0.377] | － | +2.573 [+2.452, +2.693] | +1.613 [+1.550, +1.679] |
+| key_norm | -0.396 [-0.414, -0.377] | － | +2.573 [+2.452, +2.693] | +1.613 [+1.550, +1.678] |
 | raw_margin | -0.094 [-0.099, -0.088] | － | +0.069 [+0.064, +0.073] | +0.052 [+0.050, +0.054] |
 | normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 | minimum_margin | +0.002 [+0.000, +0.003] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
@@ -68,29 +68,29 @@ Spearman over each unit, mean across units with example-clustered bootstrap 95% 
 
 | metric | Spearman ρ | sign | quintile(low−high) | posn-matched(low−high) |
 |---|---|---|---|---|
-| distance_to_mean | -0.218 [-0.231, -0.203] | － | +1.041 [+0.977, +1.101] | +0.747 [+0.709, +0.785] |
+| distance_to_mean | -0.218 [-0.231, -0.203] | － | +1.041 [+0.977, +1.101] | +0.750 [+0.713, +0.787] |
 | axis_alignment | -0.280 [-0.308, -0.253] | － | +0.035 [+0.032, +0.038] | +0.017 [+0.016, +0.019] |
-| key_norm | -0.398 [-0.416, -0.380] | － | +2.590 [+2.466, +2.712] | +1.614 [+1.550, +1.679] |
-| raw_margin | -0.097 [-0.102, -0.091] | － | +0.070 [+0.066, +0.074] | +0.052 [+0.049, +0.054] |
-| normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, -0.000] |
+| key_norm | -0.398 [-0.416, -0.380] | － | +2.590 [+2.466, +2.712] | +1.611 [+1.548, +1.677] |
+| raw_margin | -0.097 [-0.102, -0.091] | － | +0.070 [+0.066, +0.074] | +0.052 [+0.050, +0.054] |
+| normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 | minimum_margin | +0.001 [+0.000, +0.003] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 
 ### Condition: ex_both
 
 | metric | Spearman ρ | sign | quintile(low−high) | posn-matched(low−high) |
 |---|---|---|---|---|
-| distance_to_mean | -0.218 [-0.231, -0.203] | － | +1.041 [+0.977, +1.101] | +0.748 [+0.711, +0.786] |
-| axis_alignment | -0.280 [-0.308, -0.252] | － | +0.035 [+0.031, +0.038] | +0.017 [+0.016, +0.019] |
-| key_norm | -0.398 [-0.416, -0.379] | － | +2.583 [+2.459, +2.705] | +1.612 [+1.549, +1.678] |
-| raw_margin | -0.097 [-0.102, -0.091] | － | +0.070 [+0.066, +0.074] | +0.052 [+0.049, +0.054] |
-| normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, -0.000] |
+| distance_to_mean | -0.218 [-0.231, -0.203] | － | +1.041 [+0.977, +1.101] | +0.750 [+0.714, +0.787] |
+| axis_alignment | -0.280 [-0.308, -0.252] | － | +0.035 [+0.031, +0.038] | +0.017 [+0.016, +0.018] |
+| key_norm | -0.398 [-0.416, -0.379] | － | +2.583 [+2.459, +2.705] | +1.609 [+1.546, +1.675] |
+| raw_margin | -0.097 [-0.102, -0.091] | － | +0.070 [+0.066, +0.074] | +0.052 [+0.050, +0.054] |
+| normalized_margin | +0.005 [+0.002, +0.008] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 | minimum_margin | +0.001 [+0.000, +0.003] | ＋ | -0.000 [-0.000, -0.000] | -0.000 [-0.000, +0.000] |
 
 ## Headline finding (radial vs angular — see Phase D.1 for the KeyDiff verdict)
 
 Two DISTINCT geometric axes relate to oracle importance, and they must not be conflated (this reconciliation is Phase D.1):
 
-- **Radial (magnitude):** importance ∝ −key-norm (ρ=-0.396 [-0.414, -0.378]) and −Euclidean distance-to-mean (ρ=-0.211 [-0.224, -0.197]). Important tokens are small-norm and central. Partial correlations (D.1) show **key norm is the single strongest independent signal** (partial ρ≈−0.12); Euclidean distance adds ~nothing beyond norm.
+- **Radial (magnitude):** importance ∝ −key-norm (ρ=-0.396 [-0.414, -0.378]) and −Euclidean distance-to-mean (ρ=-0.211 [-0.224, -0.197]). Important tokens are small-norm and central. Partial correlations (D.1) show **key norm has the largest absolute partial correlation among the three tested variables** (partial ρ≈−0.12), though the radial predictors are collinear (see D.1 collinearity diagnostics); Euclidean distance adds ~nothing beyond norm.
 - **Angular (direction / cosine):** importance ∝ −axis-alignment (ρ=-0.286 [-0.314, -0.258]) — important tokens point in more distinctive directions. This is the axis KeyDiff uses.
 
 > **RETRACTION.** A previous version of this doc claimed "KeyDiff keeps the less-important outliers." That was drawn from the RADIAL Euclidean/distance metric and does NOT describe KeyDiff, which ranks by ANGULAR cosine dissimilarity. The exact KeyDiff score is reconciled in Phase D.1 below: it in fact **agrees weakly-positively** with importance (ρ≈+0.28). No causal KeyDiff-vs-SimBin claim is made here; that is deferred to Phases F–G.
@@ -118,10 +118,10 @@ Separates KeyDiff's ANGULAR cosine score from RADIAL magnitude metrics, and asks
 
 | metric | vs oracle_sum | vs oracle_max | family |
 |---|---|---|---|
-| pairwise_kd | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular |
-| normalized_anchor_kd | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular (exact KeyDiff) |
-| raw_anchor_kd | +0.286 [+0.258, +0.314] | +0.280 [+0.253, +0.307] | angular |
-| block_local_kd | +0.251 [+0.240, +0.263] | +0.245 [+0.234, +0.257] | angular (B=128) |
+| pairwise_objective_score | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular (pairwise objective) |
+| normalized_anchor_exact_objective | +0.278 [+0.251, +0.306] | +0.273 [+0.245, +0.300] | angular (exact upstream KeyDiff) |
+| raw_anchor_paper_evaluated_variant | +0.286 [+0.258, +0.314] | +0.280 [+0.253, +0.307] | angular (paper raw-mean variant) |
+| isolated_block_anchor_keydiff | +0.251 [+0.240, +0.263] | +0.245 [+0.234, +0.257] | angular (isolated 128-blocks) |
 | euclidean_residual | -0.211 [-0.224, -0.197] | -0.194 [-0.207, -0.180] | radial |
 | key_norm | -0.396 [-0.414, -0.378] | -0.374 [-0.392, -0.355] | radial |
 
@@ -133,12 +133,25 @@ Separates KeyDiff's ANGULAR cosine score from RADIAL magnitude metrics, and asks
 | Euclidean distance \| (angular, norm) | +0.008 [+0.000, +0.014] | ~none |
 | key norm \| (angular, Euclidean) | -0.115 [-0.124, -0.104] | yes (−, strongest) |
 
+### Collinearity diagnostics for the three partial-correlation predictors
+
+Rank-based, mean over units (predictors: angular = normalized_anchor_exact_objective, euclidean_residual, key_norm).
+
+| predictor pair | mean Spearman | | predictor | mean VIF |
+|---|---|---|---|---|
+| angular–euclidean | +0.373 | | angular | 7.09 |
+| angular–key_norm | -0.172 | | euclidean | 22.43 |
+| euclidean–key_norm | +0.805 | | key_norm | 19.23 |
+
+Condition number of the rank-correlation design: mean 9.34, max 18.64.
+
 ### Corrected reading (no causal claim)
 
-- The **exact KeyDiff score AGREES weakly-positively** with decode-oracle importance (normalized-anchor ρ = +0.278 [+0.251, +0.306]; block-local B=128 ρ = +0.251 [+0.240, +0.263]). KeyDiff keeps the (weakly) more important tokens; it does NOT preferentially keep the less-important ones.
-- **Key norm is the strongest independent predictor** of importance (partial ρ = -0.115 [-0.124, -0.104], small norm ⇒ important). Angular distinctiveness adds a weak independent positive signal (+0.089 [+0.076, +0.103]); Euclidean distance adds ~nothing once norm is controlled.
-- **Observation (hypothesis for F–G, not a causal claim):** KeyDiff normalizes keys and is therefore blind to key norm — the single strongest importance signal here. Whether preserving radial/recency information explains any SimBin-style advantage is tested offline in Phases F–G, not asserted here.
-- **Not yet done (handoff D.1 §6a-c, §8-exact):** correlations with the SEPARATE importance components — max future attention, summed future attention, projected-value norm — need a small decode-oracle *component* capture (only the combined A×‖vW_O‖ oracle is stored); and the exact upstream BlockPress eviction trajectory (the B=128 result above uses per-block anchors as an offline approximation).
+- The **exact KeyDiff score AGREES weakly-positively** with decode-oracle importance (normalized-anchor ρ = +0.278 [+0.251, +0.306]; isolated-block B=128 ρ = +0.251 [+0.240, +0.263]). KeyDiff keeps the (weakly) more important tokens; it does NOT preferentially keep the less-important ones.
+- Among the three tested variables, **key norm has the largest absolute partial correlation** with importance (partial ρ = -0.115 [-0.124, -0.104], small norm ⇒ important); angular distinctiveness adds a weak independent positive signal (+0.089 [+0.076, +0.103]); Euclidean distance adds ~nothing once norm is controlled. The gap in magnitudes |partial_norm| − |partial_angular| = +0.017 [+0.004, +0.029] (example-clustered bootstrap). Interpret alongside the collinearity diagnostics above (radial predictors are correlated).
+- **Observation (hypothesis for F–G, not a causal claim):** KeyDiff normalizes keys and is therefore blind to key norm — the variable with the largest partial correlation here. Whether preserving radial/recency information explains any SimBin-style advantage is tested offline in Phases F–G, not asserted here.
+- **Isolated-block statistic, NOT a trajectory.** The B=128 row uses an independent anchor within each contiguous 128-token slice; it is NOT a model of the operational KeyDiff cache eviction trajectory.
+- **Not yet done (handoff D.1 §6a-c, exact §8):** correlations with the SEPARATE importance components — max future attention, summed future attention, projected-value norm — need a small decode-oracle *component* capture (only the combined A×‖vW_O‖ oracle, sum+max, is stored); and the exact upstream BlockPress eviction trajectory (distinct from the isolated-block statistic above).
 
 ### Eval status
 - No eval data loaded or scored (`eval_scored=False`). Eval remains locked.
