@@ -1,0 +1,27 @@
+experiment: simbin_sink_protection
+mode: validation
+capture_run: results/g1_longbench_capture/20260712T054705Z
+model:
+  id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+capture:
+  layers:
+  - 2
+  - 8
+  - 15
+  - 22
+  - 29
+  kv_heads:
+  - 0
+  - 2
+  - 4
+  - 6
+budgets_frac:
+- 0.25
+- 0.125
+hyperplane_seeds:
+- 0
+- 1
+- 2
+n_jobs: 24
+output_dir: results/simbin_sink_protection
