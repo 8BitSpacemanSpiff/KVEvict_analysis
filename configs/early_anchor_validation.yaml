@@ -1,0 +1,8 @@
+# Early-Established Anchor analysis (frozen). Validation-only, CPU-only.
+experiment: early_anchor_validation
+protocol_version: "1.3"
+mode: validation
+capture_run: results/early_anchor_capture/20260712T134608Z
+oracle_run: results/g1_longbench_capture/20260712T054705Z
+n_jobs: 24
+output_dir: results/early_anchor_validation

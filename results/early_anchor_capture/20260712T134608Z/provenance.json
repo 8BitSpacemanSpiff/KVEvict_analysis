@@ -1,0 +1,17 @@
+{
+  "run_id": "20260712T134608Z",
+  "created_at": "2026-07-12T14:01:40Z",
+  "config_hash": "05ce7eca664c1a1c4a9137ac16eb0f70c35f77c5bc494ae5e7c7f99fe46520fa",
+  "data_manifest": "data_manifests/g1_longbench_v1.json",
+  "source_dataset_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+  "prompt_template_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "transformers": "4.53.0",
+  "capture": "early_established_anchor",
+  "n_documents": 32,
+  "git_commit": "10351a7ec93bbd43e42403f369e666612fa475ad",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}
