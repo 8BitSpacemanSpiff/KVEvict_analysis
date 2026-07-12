@@ -1,0 +1,18 @@
+{
+  "run_id": "20260712T063652Z",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "importance_key": "oracle_sum",
+  "n_docs": 32,
+  "allocators": [
+    "A0_occupancy",
+    "A1_equal",
+    "A2_oracle_mass",
+    "A3_oracle_optimal",
+    "A4_keydiff"
+  ],
+  "config_hash": "d4a807d1aacedd5ac38dcb8f262e30abd254783efc11b328e6552e25dfc1f73f",
+  "git_commit": "95fa7239994d3a383e15334a1cffdd6e0de5c207",
+  "git_dirty": false,
+  "canonical": true,
+  "allow_dirty": false
+}

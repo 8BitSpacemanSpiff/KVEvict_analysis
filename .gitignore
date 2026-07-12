@@ -14,6 +14,9 @@ venv/
 # results & captures are large + run-specific (provenance tracked separately)
 /results/*/captures/
 *.safetensors
+# large per-unit study rows (archived to artifacts; summaries are committed)
+results/**/allocation_raw.jsonl
+results/**/allocation_seedcollapsed.jsonl
 
 # caches
 .pytest_cache/
