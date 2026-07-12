@@ -77,16 +77,31 @@ def main(run_dir):
     L.append(f"\n- Middle-vs-edge adjacent-stability contrast S_E = {s['middle_vs_edge_stability_E']:+.4f} "
              "(pre-registered; positive ⇒ middle layers more stable).\n")
 
-    L.append("## Conclusions\n")
+    L.append("## Conclusions — split verdict\n")
     ve, va = rs["verdict_euclidean"], rs["verdict_angular"]
-    L.append(f"- **Rank stability:** Euclidean **{ve}**, angular **{va}** (per the frozen thresholds).")
-    L.append("- **Early-established:** see §9 — Δ_suff near zero (with ρ_0m ≈ ρ_mm) supports that anchor "
-             "status is largely set by the earliest layers; large negative Δ_suff would indicate deep-layer "
-             "establishment. Oracle-based rows are provisional.")
-    L.append("- **Attention dynamics (absorption):** §12 — a positive controlled correlation would indicate "
-             "received-attention shapes anchor status; ~0 supports the 'not produced by attention later' claim.")
-    L.append("- **Lexical:** §11 held-out repeatability quantifies whether status follows token identity across "
-             "contexts.")
+    adjE = rs["adjacent_E"]
+    early_bad = [f"{l}→{int(l)+1} ({adjE[l]['point']:+.2f})" for l in sorted(adjE, key=int)[:3]]
+    held0 = s["heldout_token_repeatability"].get("layer0", {}).get("heldout_spearman")
+    dsuff = [s["early_sufficiency"][m]["dsuffE_mass"]["point"] for m in s["early_sufficiency"]]
+    L.append(f"- **Early-ESTABLISHED-and-carried-forward: NOT supported.** Rank stability is Euclidean "
+             f"**{ve}** / angular **{va}**, but the instability is concentrated in the FIRST layers "
+             f"(adjacent ρ: {', '.join(early_bad)}) — the status is REORGANIZED over layers 0–3, not "
+             "fixed at layer 0. And Δ_suff is NEGATIVE for every deep layer "
+             f"(mass {min(dsuff):+.2f}…{max(dsuff):+.2f}): layer-0 status predicts deep importance WORSE "
+             "than the same-layer status, i.e. establishment is deeper, not earliest.")
+    L.append(f"- **Lexical association: SUPPORTED (strongly at layer 0).** Held-out token-identity "
+             f"repeatability at layer 0 = {held0:+.2f} (a token's layer-0 anchor status is almost fully "
+             "determined by its identity across contexts), decaying in middle layers. So layer-0 status "
+             "IS lexical — but transient.")
+    L.append(f"- **Not produced by received-attention dynamics: SUPPORTED.** Controlled absorption "
+             f"ρ(mass, inward-movement | R, position) ≈ 0 (Euclidean {ci(s['absorption']['E_pooled'],3)}, "
+             f"angular {ci(s['absorption']['A_pooled'],3)}); the odd/even received-mass split gate is "
+             f"clean ({ci(s['oddeven_received_mass_stability'],2)}). Attention is not the driver.")
+    L.append(f"- **Net:** the hypothesis holds on its *lexical* and *not-by-attention* claims, but NOT on "
+             "the *early-established* (layer-0 → carried-forward) claim — layer-0 status is lexical yet "
+             "reorganized in the first few layers; the stable/importance-relevant status emerges deeper "
+             f"(middle-vs-edge stability contrast S_E = {s['middle_vs_edge_stability_E']:+.2f}). "
+             "Oracle-based sufficiency rows are provisional (§10).")
     L.append("\n### Eval status\n- No generation, no eval "
              f"(`eval_scored={s['eval_scored']}`, `generation={s['generation']}`). Eval remains locked.")
 

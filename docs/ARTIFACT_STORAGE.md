@@ -71,3 +71,12 @@ tar --zstd -tf g1_longbench_capture_20260712T054705Z.tar.zst | grep -c g1.safete
   (171 MB) SHA `f9ec53d435a7ceda6a6278789f3004933aeef0c0205f3ac8c01765b7a15642b2`; per-file sums in `..._SHA256SUMS.txt`. Schema: docs/PHASE_E_CAPTURE_SCHEMA.md.
 - Analysis run: **`20260712T113803Z`** (`results/stability_validation/20260712T113803Z/`) — E1–E4; archived
   `artifacts/stability_validation_20260712T113803Z.tar.zst`. Result: docs/CROSS_LAYER_STABILITY_RESULT.md (NOT SUPPORTED).
+
+## Early-Established Anchor Status (added 2026-07-12)
+
+- Capture run **`20260712T134608Z`** (`results/early_anchor_capture/20260712T134608Z/`) — 32 docs, scalar-only
+  (per token×layer×head anchor distances/percentiles + received mass), no key tensors. Archive
+  `artifacts/early_anchor_capture_20260712T134608Z.tar.zst` (4.9 GB) SHA `740fba86c9722f57317809b3d1d633d9c1af3fd2c3d1796d66ab217a8e637272`; per-file sums in
+  `..._SHA256SUMS.txt`. Schema docs/EARLY_ESTABLISHED_ANCHOR_CAPTURE_SCHEMA.md.
+- Analysis run **`20260712T140257Z`** — archived `artifacts/early_anchor_validation_20260712T140257Z.tar.zst`.
+  Result docs/EARLY_ESTABLISHED_ANCHOR_RESULT.md (split verdict).
