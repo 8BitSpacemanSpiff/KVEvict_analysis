@@ -193,13 +193,14 @@ def run(config_path: str) -> dict:
     for frac in budgets:
         for scale in bin_scales:
             sub = [r for r in recs if r["budget_frac"] == frac and r["bin_scale"] == scale]
-            block = {"n_docs": len({r["doc"] for r in sub}), "arms": {}, "vs_global_keydiff": {},
-                     "bin_stats": {}, "recent_retention": _agg(sub, docs, "recent_retention"),
+            block = {"n_docs": len({r["doc"] for r in sub}), "arms": {}, "arms_oracle_max": {},
+                     "vs_global_keydiff": {}, "bin_stats": {},
+                     "recent_retention": _agg(sub, docs, "recent_retention"),
                      "sink_retention": _agg(sub, docs, "sink_retention")}
             for arm in ALL_ARMS:
-                block["arms"][arm] = _agg(sub, docs, f"f_sum__{arm}")
-                # paired difference vs global KeyDiff (per-unit), clustered bootstrap
-                by_doc = defaultdict(list)
+                block["arms"][arm] = _agg(sub, docs, f"f_sum__{arm}")               # oracle_sum fraction
+                block["arms_oracle_max"][arm] = _agg(sub, docs, f"f_max__{arm}")    # oracle_max fraction
+                by_doc = defaultdict(list)                                          # paired vs global KeyDiff
                 for r in sub:
                     by_doc[r["doc"]].append(r[f"f_sum__{arm}"] - r["f_sum__global_keydiff"])
                 block["vs_global_keydiff"][arm] = _clustered_bootstrap_ci(by_doc, docs, 10000, 0)
@@ -208,6 +209,20 @@ def run(config_path: str) -> dict:
                 block["bin_stats"][k] = _agg(sub, docs, f"binstat__{k}")
             per_config[f"budget{frac}_{scale}"] = block
 
+    # primary-vs-KeyDiff broken out by layer and by head (primary bin scale)
+    breakdown = {"by_layer": {}, "by_head": {}}
+    for frac in budgets:
+        psub = [r for r in recs if r["budget_frac"] == frac and r["bin_scale"] == "primary"]
+        for dim, field in (("by_layer", "layer"), ("by_head", "head")):
+            breakdown[dim][f"budget{frac}"] = {}
+            for val in sorted({r[field] for r in psub}):
+                vsub = [r for r in psub if r[field] == val]
+                by_doc = defaultdict(list)
+                for r in vsub:
+                    by_doc[r["doc"]].append(r[f"f_sum__{PRIMARY}"] - r["f_sum__global_keydiff"])
+                breakdown[dim][f"budget{frac}"][str(val)] = _clustered_bootstrap_ci(
+                    by_doc, sorted({r["doc"] for r in vsub}), 10000, 0)
+
     out = {
         "phase": "FG-simbin-offline", "protocol_version": "1.3", "split": "validation",
         "mode": "validation", "eval_scored": False, "generation": False,
@@ -215,7 +230,8 @@ def run(config_path: str) -> dict:
         "capture_run": capture_run, "n_docs": len(docs), "arms": ALL_ARMS,
         "layers": layers, "kv_heads": heads, "budgets_frac": budgets, "bin_scales": bin_scales,
         "hyperplane_seeds": hp_seeds, "primary_arm": PRIMARY,
-        "per_config": per_config, "config_hash": sha256_json(cfg), "provenance": stamp,
+        "per_config": per_config, "breakdown_primary_vs_keydiff": breakdown,
+        "config_hash": sha256_json(cfg), "provenance": stamp,
     }
     with open(os.path.join(out_dir, "simbin_offline_raw.jsonl"), "w") as f:
         for r in recs:
