@@ -1,0 +1,293 @@
+{
+  "run_id": "20260712T113415Z",
+  "captured": [
+    {
+      "document_id": "qasper_4k_0012658ce2",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_4k_0012658ce2",
+      "n_context_tokens": 4493,
+      "tensor_sha256": "9a96e133f62a1b9e8fcf742bc0118ee2d191c255e18c50aeb63e24d78df72f13"
+    },
+    {
+      "document_id": "multifieldqa_en_4k_048c123578",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_4k_048c123578",
+      "n_context_tokens": 5661,
+      "tensor_sha256": "9ccd675aad95a8238f11d4f3d04f012ce1fadd1e0c07f7300e0c0e1231317f8a"
+    },
+    {
+      "document_id": "hotpotqa_4k_1fd7df3ba2",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_4k_1fd7df3ba2",
+      "n_context_tokens": 3424,
+      "tensor_sha256": "c59906e92f2bc96deeb353881198f67e43cef5b2f19080742530224aea3d4978"
+    },
+    {
+      "document_id": "2wikimqa_4k_018c9c2d78",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_4k_018c9c2d78",
+      "n_context_tokens": 4534,
+      "tensor_sha256": "19cf85777dc4fd1657a605e313e76eb0fb9fa0c8e0ead4a250ba488927bb2ac9"
+    },
+    {
+      "document_id": "qasper_4k_021d8b5371",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_4k_021d8b5371",
+      "n_context_tokens": 3030,
+      "tensor_sha256": "10ad95f74212a0e9b52cc216a813d022925b64df03b6818472672e92dcb8a4d8"
+    },
+    {
+      "document_id": "multifieldqa_en_4k_0e2b2bc815",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_4k_0e2b2bc815",
+      "n_context_tokens": 2984,
+      "tensor_sha256": "810232107c7f6b835f4f037bded6a51266509f9536027cad9cf9b359d197fef5"
+    },
+    {
+      "document_id": "hotpotqa_4k_3a75aba6bc",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_4k_3a75aba6bc",
+      "n_context_tokens": 5064,
+      "tensor_sha256": "f70585c39821cbef6549f4ca223aa3bca1af4562fd8695be0c05996b0e9aa18f"
+    },
+    {
+      "document_id": "2wikimqa_4k_059802de84",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_4k_059802de84",
+      "n_context_tokens": 5445,
+      "tensor_sha256": "d8e52e25e5c4ba6da10ffbca588839df7233c32848d51f899cc7ae43b4463df0"
+    },
+    {
+      "document_id": "qasper_4k_036bfbdbff",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_4k_036bfbdbff",
+      "n_context_tokens": 4753,
+      "tensor_sha256": "71ab59b96cb5aca403b111c7c54de7bd0b2bf9c71ab57a5df756e6df837296b7"
+    },
+    {
+      "document_id": "multifieldqa_en_4k_101225d103",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_4k_101225d103",
+      "n_context_tokens": 3655,
+      "tensor_sha256": "4e6e658a1b96097834b6ae4610bc8b2f6cb8099aff463fe53e847c4f9b1c5fe2"
+    },
+    {
+      "document_id": "hotpotqa_4k_4567b6935b",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_4k_4567b6935b",
+      "n_context_tokens": 4165,
+      "tensor_sha256": "5682a8a2c654c5023a6fc339ce57868b88a2b0a934dd916e4c99e352763e7efa"
+    },
+    {
+      "document_id": "2wikimqa_4k_0a64d88734",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_4k_0a64d88734",
+      "n_context_tokens": 3246,
+      "tensor_sha256": "b00bb386e5a5148da490c3a52a4ac21c3de142e069c0e1d99153f4c29836c40d"
+    },
+    {
+      "document_id": "qasper_4k_03ac54754b",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_4k_03ac54754b",
+      "n_context_tokens": 5704,
+      "tensor_sha256": "b7633f254d11cd756e696f5fac680cafe891fc84e894816202c4c65999165e50"
+    },
+    {
+      "document_id": "multifieldqa_en_4k_191c14b84f",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_4k_191c14b84f",
+      "n_context_tokens": 4943,
+      "tensor_sha256": "1201cee557bfb94282e3ff449a24c977f5a2a7d1a3cb3bf65acccc3af65096b5"
+    },
+    {
+      "document_id": "hotpotqa_4k_4670f2a542",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_4k_4670f2a542",
+      "n_context_tokens": 4093,
+      "tensor_sha256": "13b79cec29d4612a500f2f40b200bf273d07be1d3044a26daa19fa71b3de4e49"
+    },
+    {
+      "document_id": "2wikimqa_4k_0cf27c6814",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "4k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_4k_0cf27c6814",
+      "n_context_tokens": 4552,
+      "tensor_sha256": "c9057df3efb1463230995d9187d661913f3f5082bc85a7b6407eeeaf868f17af"
+    },
+    {
+      "document_id": "narrativeqa_16k_00e523b3da",
+      "dataset": "narrativeqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/narrativeqa_16k_00e523b3da",
+      "n_context_tokens": 13410,
+      "tensor_sha256": "19f8031e3c51a81414738c837d672ae1a9ed89ccd1e9b28bc9cd6155d74cc5d0"
+    },
+    {
+      "document_id": "qasper_16k_c47ca982b6",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_16k_c47ca982b6",
+      "n_context_tokens": 15396,
+      "tensor_sha256": "188574f5f274751f5902a8b405ebf9eb5b9f4d72e6949d3bdf41f0e689b0055e"
+    },
+    {
+      "document_id": "multifieldqa_en_16k_0da7747b16",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_16k_0da7747b16",
+      "n_context_tokens": 14341,
+      "tensor_sha256": "e91b9bd0534f6483e672dcb9ec0306aa0cf6af45c91109466021d23380dce5ce"
+    },
+    {
+      "document_id": "hotpotqa_16k_0118217cf8",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_16k_0118217cf8",
+      "n_context_tokens": 15541,
+      "tensor_sha256": "6499a9e7a2f916a1412e79a594ba585a0bc0972218b7d9308aae71de7e5ed519"
+    },
+    {
+      "document_id": "2wikimqa_16k_0c15fb826a",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_16k_0c15fb826a",
+      "n_context_tokens": 12738,
+      "tensor_sha256": "84f89aa1384d77d6f482e1dc7165b8732f81c88c85a417532543a74580e3d09b"
+    },
+    {
+      "document_id": "musique_16k_011cb0e253",
+      "dataset": "musique",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/musique_16k_011cb0e253",
+      "n_context_tokens": 15869,
+      "tensor_sha256": "3f59013764045e2b8d6d190d182760056b334019fbbb6a0ce433c4c04f19033f"
+    },
+    {
+      "document_id": "narrativeqa_16k_0431126a12",
+      "dataset": "narrativeqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/narrativeqa_16k_0431126a12",
+      "n_context_tokens": 13410,
+      "tensor_sha256": "2d3be3d5bb2afdd7b49970a431e38c7963c265c34b3d01df897fcd62715d53e0"
+    },
+    {
+      "document_id": "qasper_16k_f27a64d129",
+      "dataset": "qasper",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/qasper_16k_f27a64d129",
+      "n_context_tokens": 17463,
+      "tensor_sha256": "7faecd9ead92f9aa8484549463d2efa13d33f7887ed958ec47c2a6bb1acc8d9c"
+    },
+    {
+      "document_id": "multifieldqa_en_16k_25d54c0a14",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_16k_25d54c0a14",
+      "n_context_tokens": 12777,
+      "tensor_sha256": "cba6624a60e4b8676b2dde3e8693ac7b62e74f5defdd6b52eca80a061d3be36b"
+    },
+    {
+      "document_id": "hotpotqa_16k_01aff89f9c",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_16k_01aff89f9c",
+      "n_context_tokens": 15459,
+      "tensor_sha256": "ecc43bc3c6902ff42987780e3d3bc051e879e7dee4772da6d00f4127689396a4"
+    },
+    {
+      "document_id": "2wikimqa_16k_0c8d9e5734",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_16k_0c8d9e5734",
+      "n_context_tokens": 13787,
+      "tensor_sha256": "2246314e12f48fc32ead96c40faef427df66d32d682f506d0e9ad41e4171b6f7"
+    },
+    {
+      "document_id": "musique_16k_0140a933ee",
+      "dataset": "musique",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/musique_16k_0140a933ee",
+      "n_context_tokens": 16262,
+      "tensor_sha256": "afa275fbf055ac49551e14877b2791b3a381a43fd241857df16162346e05f025"
+    },
+    {
+      "document_id": "narrativeqa_16k_04f150c4bf",
+      "dataset": "narrativeqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/narrativeqa_16k_04f150c4bf",
+      "n_context_tokens": 11955,
+      "tensor_sha256": "f5223b9c9d9cce8166e962e103e07214efab31a634b15b958ea5df9c40a79ad4"
+    },
+    {
+      "document_id": "multifieldqa_en_16k_2646315b41",
+      "dataset": "multifieldqa_en",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/multifieldqa_en_16k_2646315b41",
+      "n_context_tokens": 14947,
+      "tensor_sha256": "72d484b24cd6e410dd777bc320da562b3024e7986a3a180995b37fbf75e2969f"
+    },
+    {
+      "document_id": "hotpotqa_16k_02c6e6b95d",
+      "dataset": "hotpotqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/hotpotqa_16k_02c6e6b95d",
+      "n_context_tokens": 14137,
+      "tensor_sha256": "105ddd0d37e8dea589cd2f4f033cb0d20bf1c1755df0b2c3b4f1de71dd514f5c"
+    },
+    {
+      "document_id": "2wikimqa_16k_1edc61803f",
+      "dataset": "2wikimqa",
+      "split": "validation",
+      "stratum": "16k",
+      "dir": "results/stability_capture/20260712T113415Z/captures/2wikimqa_16k_1edc61803f",
+      "n_context_tokens": 15956,
+      "tensor_sha256": "6f6e537a773829a8d5972e993fd538e0490d0f1be2207a5e9e95059c6d5b782e"
+    }
+  ]
+}

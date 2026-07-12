@@ -33,10 +33,9 @@ def test_pure_rescaling_zero_direction_nonzero_magnitude():
 
 
 def test_pure_rotation_gives_direction_change():
-    n, d = 5, 4
+    n, d = 5, 2                                    # 2-D so a 90° rotation is fully orthogonal
     h = torch.randn(n, d)
-    # rotate each vector 90° in the (0,1) plane -> orthogonal -> direction_change ~ 1
-    r = h.clone(); r[:, 0], r[:, 1] = -h[:, 1], h[:, 0]
+    r = torch.stack([-h[:, 1], h[:, 0]], dim=1)    # 90° rotation -> cos == 0
     out = _feed([h, r])
     assert torch.allclose(out["direction_change"][0], torch.ones(n), atol=1e-4)    # cos ~ 0
     assert torch.allclose(out["output_norm"][0], out["input_norm"][0], atol=1e-4)  # norm preserved
