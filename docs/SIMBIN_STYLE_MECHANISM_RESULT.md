@@ -101,6 +101,8 @@ Paired per-example difference; example-clustered bootstrap 95% CI. ＋ = A>B (CI
 | 25.0% | +0.000 [+0.000, +0.000] | +0.994 [+0.990, +0.997] |
 | 12.5% | +0.000 [+0.000, +0.000] | +0.938 [+0.919, +0.956] |
 
+> **Follow-up — does protecting sinks help?** No (`docs/SIMBIN_SINK_PROTECTION_RESULT.md`). Adding sink4 protection to this offline arm raises retained oracle utility by only +0.0017 (25%) / +0.0021 (12.5%), and sink4+recent128 by +0.004–0.006. With **matched** protection on both, SimBin still trails KeyDiff by −0.151 / −0.150 — unchanged from the −0.153 / −0.152 gap here. Sink eviction was not the driver; the oldest-within-bin selector is. (The operational downstream SimBin already protects sink4+recent128.)
+
 ## 6. Primary − KeyDiff by layer and head (primary scale)
 
 ### Budget 25.0%

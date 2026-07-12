@@ -1,0 +1,251 @@
+{
+  "phase": "simbin-sink-protection",
+  "split": "validation",
+  "eval_scored": false,
+  "created_at": "2026-07-12T18:01:08Z",
+  "capture_run": "results/g1_longbench_capture/20260712T054705Z",
+  "n_docs": 32,
+  "arms": [
+    "simbin_oldest",
+    "simbin_oldest_sink4",
+    "simbin_oldest_sink4_recent128",
+    "global_keydiff",
+    "global_keydiff_sink4",
+    "global_keydiff_sink4_recent128"
+  ],
+  "hp_seeds": [
+    0,
+    1,
+    2
+  ],
+  "regime_note": "budget_frac = RETAINED fraction (evict 75%/87.5%); offline oracle-utility",
+  "per_budget": {
+    "0.25": {
+      "f": {
+        "simbin_oldest": {
+          "point": 0.4382132665128231,
+          "ci_low": 0.40849989280606336,
+          "ci_high": 0.47073453520288383,
+          "bootstrap_sd": 0.015804068970901575
+        },
+        "simbin_oldest_sink4": {
+          "point": 0.4398741922246273,
+          "ci_low": 0.4102059909452522,
+          "ci_high": 0.47224979806249134,
+          "bootstrap_sd": 0.01575641505792579
+        },
+        "simbin_oldest_sink4_recent128": {
+          "point": 0.44224676063227186,
+          "ci_low": 0.41193596306861185,
+          "ci_high": 0.4753365240520624,
+          "bootstrap_sd": 0.016062481519233222
+        },
+        "global_keydiff": {
+          "point": 0.5911320580997471,
+          "ci_low": 0.5663274454100107,
+          "ci_high": 0.6155464054109973,
+          "bootstrap_sd": 0.012424768591249762
+        },
+        "global_keydiff_sink4": {
+          "point": 0.5911952022707223,
+          "ci_low": 0.5663873269719333,
+          "ci_high": 0.6156265094365435,
+          "bootstrap_sd": 0.01242185596992741
+        },
+        "global_keydiff_sink4_recent128": {
+          "point": 0.6036166950231726,
+          "ci_low": 0.5791259906251109,
+          "ci_high": 0.627915675454768,
+          "bootstrap_sd": 0.01242908797903945
+        }
+      },
+      "sink_retention": {
+        "simbin_oldest": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "simbin_oldest_sink4": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "simbin_oldest_sink4_recent128": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_keydiff": {
+          "point": 0.928515625,
+          "ci_low": 0.916796875,
+          "ci_high": 0.940234375,
+          "bootstrap_sd": 0.005975702140764236
+        },
+        "global_keydiff_sink4": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_keydiff_sink4_recent128": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        }
+      },
+      "contrasts": {
+        "sink4_effect_simbin": {
+          "point": 0.001660925711804161,
+          "ci_low": 0.0011910890087789147,
+          "ci_high": 0.002225617478900416,
+          "bootstrap_sd": 0.0002627500900810145
+        },
+        "sink4recent_effect_simbin": {
+          "point": 0.00403349411944871,
+          "ci_low": 0.002779800270548976,
+          "ci_high": 0.005400885878093086,
+          "bootstrap_sd": 0.000669198355799066
+        },
+        "simbin_sink4_minus_keydiff_sink4": {
+          "point": -0.15132101004609505,
+          "ci_low": -0.18192102877898642,
+          "ci_high": -0.11981680724332511,
+          "bootstrap_sd": 0.015801925807889264
+        },
+        "simbin_sink4recent_minus_keydiff_sink4recent": {
+          "point": -0.1613699343909008,
+          "ci_low": -0.19088008948731044,
+          "ci_high": -0.1311060660738449,
+          "bootstrap_sd": 0.015224145187582755
+        },
+        "simbin_sink4_minus_keydiff_unprot": {
+          "point": -0.15125786587511986,
+          "ci_low": -0.1818476290477723,
+          "ci_high": -0.1197664877028923,
+          "bootstrap_sd": 0.015800165339884494
+        }
+      }
+    },
+    "0.125": {
+      "f": {
+        "simbin_oldest": {
+          "point": 0.31645938539959445,
+          "ci_low": 0.29215794427086894,
+          "ci_high": 0.3436212189943041,
+          "bootstrap_sd": 0.013184525985044479
+        },
+        "simbin_oldest_sink4": {
+          "point": 0.31851872905560363,
+          "ci_low": 0.2943472886230884,
+          "ci_high": 0.3454112129494684,
+          "bootstrap_sd": 0.013069038983500805
+        },
+        "simbin_oldest_sink4_recent128": {
+          "point": 0.32244509340536004,
+          "ci_low": 0.2970422613783758,
+          "ci_high": 0.35108996703787054,
+          "bootstrap_sd": 0.013836033931850768
+        },
+        "global_keydiff": {
+          "point": 0.4681114962889227,
+          "ci_low": 0.4447605264735671,
+          "ci_high": 0.49148925149520845,
+          "bootstrap_sd": 0.01195933182100715
+        },
+        "global_keydiff_sink4": {
+          "point": 0.4682247588707183,
+          "ci_low": 0.4448856744638242,
+          "ci_high": 0.491619313018503,
+          "bootstrap_sd": 0.011958118869627726
+        },
+        "global_keydiff_sink4_recent128": {
+          "point": 0.4846059972584264,
+          "ci_low": 0.4591588687402822,
+          "ci_high": 0.5109393984560322,
+          "bootstrap_sd": 0.013168481624568644
+        }
+      },
+      "sink_retention": {
+        "simbin_oldest": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "bootstrap_sd": 0.0
+        },
+        "simbin_oldest_sink4": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "simbin_oldest_sink4_recent128": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_keydiff": {
+          "point": 0.87265625,
+          "ci_low": 0.853125,
+          "ci_high": 0.893359375,
+          "bootstrap_sd": 0.010341729992701576
+        },
+        "global_keydiff_sink4": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        },
+        "global_keydiff_sink4_recent128": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "bootstrap_sd": 0.0
+        }
+      },
+      "contrasts": {
+        "sink4_effect_simbin": {
+          "point": 0.0020593436560091593,
+          "ci_low": 0.0014976970329359707,
+          "ci_high": 0.002700593439050323,
+          "bootstrap_sd": 0.00030760609687465124
+        },
+        "sink4recent_effect_simbin": {
+          "point": 0.005985708005765534,
+          "ci_low": 0.0036100078828296715,
+          "ci_high": 0.008474589051214343,
+          "bootstrap_sd": 0.0012278927079245477
+        },
+        "simbin_sink4_minus_keydiff_sink4": {
+          "point": -0.1497060298151146,
+          "ci_low": -0.1759485966831398,
+          "ci_high": -0.12272632144616151,
+          "bootstrap_sd": 0.013575232888182336
+        },
+        "simbin_sink4recent_minus_keydiff_sink4recent": {
+          "point": -0.16216090385306642,
+          "ci_low": -0.1851278756708971,
+          "ci_high": -0.13773826523430335,
+          "bootstrap_sd": 0.01211415054213571
+        },
+        "simbin_sink4_minus_keydiff_unprot": {
+          "point": -0.1495927672333191,
+          "ci_low": -0.17571836874821048,
+          "ci_high": -0.12263281116879764,
+          "bootstrap_sd": 0.013564676724786276
+        }
+      }
+    }
+  },
+  "config_hash": "ab2556e3c36ddd16df12834cb56c2baf82c124d216a5500c7031b0eaadd43d9d",
+  "provenance": {
+    "git_commit": "e3ceab003a8df4898e3dba271ad87a8b3fb8f85c",
+    "git_dirty": false,
+    "canonical": true,
+    "allow_dirty": false
+  }
+}
