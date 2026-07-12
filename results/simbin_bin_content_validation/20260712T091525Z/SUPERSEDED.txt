@@ -1,0 +1,2 @@
+SUPERSEDED by the corrected F.1 v2 run (F.1 review fixes: effective-key semantic eval,
+joint-position control, paired delta_PC label, per-stratum probe). See newer run + git log.
